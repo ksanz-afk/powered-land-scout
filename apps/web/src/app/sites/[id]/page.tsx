@@ -10,7 +10,7 @@ import { Panel } from "@/components/section";
 import { SitesMap } from "@/components/sites-map";
 import { StatGrid } from "@/components/stat-grid";
 import { getCounty, getIssues, getProposalsBySite, getSentiment, getSite, getSites } from "@/lib/data";
-import { pct, titleCase } from "@/lib/format";
+import { pct, waterRiskLabel } from "@/lib/format";
 import { communityScore } from "@/lib/scores";
 
 export async function generateStaticParams() {
@@ -75,7 +75,7 @@ export default async function ParcelPage(props: PageProps<"/sites/[id]">) {
             },
             { label: "Parcel size", value: show(site.acres, "acres") },
             { label: "Fiber", value: show(site.fiber_km, "km"), hint: "Distance to fiber service" },
-            { label: "Water risk", value: titleCase(site.water_risk), hint: "Baseline water stress" },
+            { label: "Water risk", value: waterRiskLabel(site), hint: "Baseline water stress" },
             { label: "Zoning", value: site.zoning.replace(/\s*\(illustrative\)/i, "") },
           ]}
         />

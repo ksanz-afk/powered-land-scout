@@ -156,8 +156,8 @@
     "is_sample": true
   },
   {
-    "id": "prop-48441-a",
-    "site_id": "site-48441-a",
+    "id": "prop-48441-72151",
+    "site_id": "site-48441-72151",
     "issue_ids": [
       "iss-48441-1",
       "iss-48441-3"
@@ -171,17 +171,17 @@
       "Local-hiring target for construction and operations, reported publicly"
     ],
     "rationale": [
-      "South Abilene Tract scores 83 (strong): 345 kV substation 2.5 km away, 400 acres.",
+      "Survey 227, Block 64 scores 82 (strong): 345 kV substation 0.9 km away, 658 acres.",
       "Residents rank water supply reliability as a top local issue (salience 60%). Commitment: closed-loop or air-cooled design with near-zero water draw for cooling.",
       "Residents rank local jobs and training as a top local issue (salience 60%). Commitment: skilled-trades apprenticeship program with local colleges."
     ],
     "community_fit": 80,
     "status": "draft",
-    "is_sample": true
+    "is_sample": false
   },
   {
-    "id": "prop-48441-b",
-    "site_id": "site-48441-b",
+    "id": "prop-48441-33606",
+    "site_id": "site-48441-33606",
     "issue_ids": [
       "iss-48441-3",
       "iss-48441-4"
@@ -195,12 +195,12 @@
       "Housing support for construction crews so they don't strain rentals"
     ],
     "rationale": [
-      "West Taylor Ranchland scores 55 (mixed): 138 kV substation 9.0 km away, 650 acres.",
+      "Survey 158, Block 64 scores 82 (strong): 345 kV substation 0.8 km away, 501 acres.",
       "Residents rank local jobs and training as a top local issue (salience 60%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "Residents rank housing affordability as a top local issue (salience 30%). Commitment: contribution to a local workforce-housing fund."
     ],
     "community_fit": 60,
     "status": "draft",
-    "is_sample": true
+    "is_sample": false
   }
 ]

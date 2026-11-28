@@ -120,9 +120,9 @@ export default async function CommunityPage(props: PageProps<"/explore/[fips]/co
 
       <section className="space-y-5">
         <div>
-          <h2 className="text-2xl font-semibold">{reviewedTaylor ? "Sample proposals for Taylor County" : "Potential projects"}</h2>
+          <h2 className="text-2xl font-semibold">{reviewedTaylor ? "Proposals for Taylor County" : "Potential projects"}</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            {reviewedTaylor ? "Compare the proposed terms for South Abilene with the local concerns above." : "Strong parcels paired with commitments on what this community cares about"}
+            {reviewedTaylor ? "Real parcels paired with the local concerns above. Compare each project's terms." : "Strong parcels paired with commitments on what this community cares about"}
           </p>
         </div>
         {proposals.length === 0 ? (

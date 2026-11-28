@@ -3,6 +3,9 @@
     python run.py --check                         validate the app fixture
     python run.py score inputs/sample_candidates.json
                                                   score candidates and write the fixture
+    python run.py build-candidates <parcels.shp> --fips 48441 --substations ../../data/osm_48441.json \\
+        --out inputs/taylor_candidates.json
+                                                  real parcels -> top candidates for one county
     python run.py enrich-substations inputs/x.json S W N E
                                                   fill substation distance/kV from OSM
 
@@ -34,15 +37,66 @@ def check(rows):
     print(f"OK: {len(rows)} sites match the contract")
 
 
-def score(path):
+def score(paths):
     config = load_config()
-    candidates = json.loads(Path(path).read_text())
+    candidates = [c for path in paths for c in json.loads(Path(path).read_text())]
     sites, excluded = score_run(candidates, config)
     check(sites)
     FIXTURE.write_text(json.dumps(sites, indent=2) + "\n")
     print(f"Scored {len(sites)} sites; excluded {len(excluded)}")
     for e in excluded:
         print(f"  excluded {e['id']}: {', '.join(e['reasons'])}")
+
+
+def build_candidates(shp, fips, substations_cache, out, min_acres, max_km, min_kv, top):
+    """Real parcels -> scored candidate features for one county (top N kept)."""
+    from sources.geo import nearest
+    from sources.osm_substations import parse_overpass
+    from sources.txgio_parcels import load_parcels
+
+    config = load_config()
+    subs = parse_overpass(json.loads(Path(substations_cache).read_text()))
+    candidates = []
+    for p in load_parcels(shp, min_acres):
+        hit = nearest(p["lat"], p["lng"], subs, min_kv=min_kv)
+        if not hit or hit[0] > max_km:
+            continue
+        use = p["use"] or {}
+        candidates.append({
+            "id": f"site-{fips}-{p['prop_id']}",
+            "fips": fips,
+            "name": p["name"],
+            "lat": p["lat"],
+            "lng": p["lng"],
+            "acres": p["acres"],
+            "nearest_substation_km": round(hit[0], 1),
+            "substation_kv": hit[1]["kv"],
+            "substation_source": f"osm:{hit[1]['osm_id']}",
+            "county_queue_gw": None,
+            "land_cover": use.get("land_cover"),
+            "fiber_km": None,
+            "water_stress": None,
+            "flood_zone": None,
+            "zoning_status": use.get("zoning_status"),
+            "zoning_label": use.get("label") or "Unknown land use",
+            "protected_land": False,
+            "is_sample": False,
+            "notes": (f"TxGIO StratMap 2026 parcel {p['prop_id']}. Substation from OpenStreetMap. "
+                      "Fiber, water stress and flood risk not yet sourced, so they count as neutral."),
+        })
+    scored, _ = score_run(candidates, config)
+    # One parcel per named tract, so the shortlist covers different areas.
+    keep, names = set(), set()
+    for site in scored:
+        if site["name"] in names:
+            continue
+        keep.add(site["id"])
+        names.add(site["name"])
+        if len(keep) == top:
+            break
+    chosen = [c for c in candidates if c["id"] in keep]
+    Path(out).write_text(json.dumps(chosen, indent=2) + "\n")
+    print(f"{len(candidates)} parcels passed the screen; kept top {len(chosen)} in {out}")
 
 
 def enrich_substations(path, bbox, min_kv, cache=None):
@@ -66,7 +120,16 @@ if __name__ == "__main__":
     parser.add_argument("--check", action="store_true")
     sub = parser.add_subparsers(dest="cmd")
     s = sub.add_parser("score")
-    s.add_argument("path")
+    s.add_argument("paths", nargs="+")
+    b = sub.add_parser("build-candidates")
+    b.add_argument("shp")
+    b.add_argument("--fips", required=True)
+    b.add_argument("--substations", required=True, help="cached Overpass response")
+    b.add_argument("--out", required=True)
+    b.add_argument("--min-acres", type=float, default=100)
+    b.add_argument("--max-km", type=float, default=10)
+    b.add_argument("--min-kv", type=float, default=115)
+    b.add_argument("--top", type=int, default=8)
     e = sub.add_parser("enrich-substations")
     e.add_argument("path")
     e.add_argument("bbox", nargs=4, type=float, metavar=("S", "W", "N", "E"))
@@ -76,7 +139,10 @@ if __name__ == "__main__":
     if args.check:
         check(json.loads(FIXTURE.read_text()))
     elif args.cmd == "score":
-        score(args.path)
+        score(args.paths)
+    elif args.cmd == "build-candidates":
+        build_candidates(args.shp, args.fips, args.substations, args.out, args.min_acres,
+                         args.max_km, args.min_kv, args.top)
     elif args.cmd == "enrich-substations":
         enrich_substations(args.path, args.bbox, args.min_kv, args.cache)
     else:
