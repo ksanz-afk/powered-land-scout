@@ -59,6 +59,19 @@ python run.py enrich-substations inputs/x.json S W N E --cache ../../data/osm_<f
 `enrich-substations` needs Python 3.10+ (macOS's built-in 3.9 fails the TLS
 handshake with Overpass). Cache every Overpass response; the server is shared.
 
+## Real data: Taylor County
+
+```
+python run.py build-candidates ../../data/txgio/<unzipped>/shp/<file>.shp \
+  --fips 48441 --substations ../../data/osm_48441.json --out inputs/taylor_candidates.json
+python run.py score inputs/sample_candidates.json inputs/taylor_candidates.json
+```
+
+Screen: 100+ acres, not residential or tax-exempt, within 10 km of a
+115 kV+ substation. Top 8 by score, one per named tract. Fiber, water stress
+and flood risk aren't sourced yet, so they score neutral and confidence shows
+70%. Locations are parcel bounding-box centers.
+
 ## Validating it
 
 Weights are guesses until checked. Two checks, in order:

@@ -60,8 +60,10 @@ class ReviewedCaseTests(unittest.TestCase):
             actual = json.loads((FIXTURES / name).read_text())
             self.assertEqual([r for r in actual if r["fips"] == "48441"], expected)
         proposals = json.loads((FIXTURES / "proposals.json").read_text())
-        proposal = next(p for p in proposals if p["id"] == "prop-48441-a")
-        self.assertTrue(set(proposal["issue_ids"]) <= {i["id"] for i in generated[2]})
+        taylor = [p for p in proposals if p["id"].startswith("prop-48441-")]
+        self.assertTrue(taylor)
+        for proposal in taylor:
+            self.assertTrue(set(proposal["issue_ids"]) <= {i["id"] for i in generated[2]})
 
 
 if __name__ == "__main__":

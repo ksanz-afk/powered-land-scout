@@ -8,7 +8,7 @@ import { Panel } from "@/components/section";
 import { SitesMap } from "@/components/sites-map";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { getCounty, getSitesByCounty } from "@/lib/data";
-import { pct, titleCase } from "@/lib/format";
+import { pct, waterRiskLabel } from "@/lib/format";
 import { energyScore, factorSummary } from "@/lib/scores";
 
 export async function generateMetadata(props: PageProps<"/explore/[fips]/energy">): Promise<Metadata> {
@@ -22,7 +22,6 @@ export default async function EnergyPage(props: PageProps<"/explore/[fips]/energ
   const sites = await getSitesByCounty(fips);
   const score = energyScore(sites);
   const factors = factorSummary(sites);
-  const totalMw = sites.reduce((sum, s) => sum + s.est_available_mw, 0);
 
   return (
     <div className="space-y-8">
@@ -38,7 +37,7 @@ export default async function EnergyPage(props: PageProps<"/explore/[fips]/energ
             items={factors.map((f) => ({
               key: f.key,
               label: `${f.label} (${Math.round(f.weight * 100)}%)`,
-              value: f.average,
+              value: f.known === 0 ? 0 : f.average,
               note: f.known === 0 ? "No data yet" : pct(f.average),
             }))}
           />
@@ -48,7 +47,12 @@ export default async function EnergyPage(props: PageProps<"/explore/[fips]/energ
       <div className="grid gap-6 sm:grid-cols-3">
         {[
           { label: "Candidate parcels", value: sites.length.toString() },
-          { label: "Power proxy, all parcels", value: `~${totalMw.toLocaleString()} MW` },
+          {
+            label: "Closest substation",
+            value: sites.some((s) => s.nearest_substation_km !== null)
+              ? `${Math.min(...sites.map((s) => s.nearest_substation_km ?? Infinity))} km`
+              : "—",
+          },
           {
             label: "Highest-voltage substation",
             value: `${Math.max(0, ...sites.map((s) => s.substation_kv ?? 0)) || "—"} kV`,
@@ -93,8 +97,10 @@ export default async function EnergyPage(props: PageProps<"/explore/[fips]/energ
                 <TableCell className="text-right tabular-nums">
                   {site.substation_kv ?? "—"} kV · {site.nearest_substation_km ?? "?"} km
                 </TableCell>
-                <TableCell className="text-right tabular-nums">{site.fiber_km ?? "—"} km</TableCell>
-                <TableCell>{titleCase(site.water_risk)}</TableCell>
+                <TableCell className="text-right tabular-nums">
+                  {site.fiber_km === null ? "—" : `${site.fiber_km} km`}
+                </TableCell>
+                <TableCell>{waterRiskLabel(site)}</TableCell>
               </TableRow>
             ))}
           </TableBody>
