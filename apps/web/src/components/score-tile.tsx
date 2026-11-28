@@ -1,5 +1,6 @@
 import Link from "next/link";
 
+import { CountUp, GrowBar } from "@/components/motion";
 import { scoreLabel } from "@/lib/scores";
 
 type Tone = "energy" | "community";
@@ -33,7 +34,7 @@ export function ScoreTile({
       </div>
       <div className="mt-8">
         <div className="flex items-baseline gap-3">
-          <span className="text-6xl font-semibold tracking-tight">{score ?? "—"}</span>
+          <span className="text-6xl font-semibold tracking-tight">{score === null ? "—" : <CountUp value={score} />}</span>
           <span className="text-lg font-medium text-foreground/70">{scoreLabel(score)}</span>
         </div>
         <div
@@ -45,7 +46,7 @@ export function ScoreTile({
           aria-valuemax={100}
           aria-valuenow={score ?? undefined}
         >
-          <div className="h-full rounded-full" style={{ width: `${score ?? 0}%`, background: colors.fill }} />
+          <GrowBar percent={score ?? 0} color={colors.fill} />
         </div>
         <p className="mt-4 text-sm text-muted-foreground">{caption}</p>
       </div>

@@ -74,6 +74,18 @@
           "annual_musd": 0
         }
       ],
+      "local_equivalents": [
+        {
+          "label": "teacher salaries a year",
+          "value": 150,
+          "from": "local tax"
+        },
+        {
+          "label": "miles of road resurfaced a year",
+          "value": 9,
+          "from": "local tax"
+        }
+      ],
       "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
@@ -84,7 +96,117 @@
         "Local tax: 1.2% of project cost per year, before abatements.",
         "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
         "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
-      ]
+      ],
+      "package": {
+        "options": [
+          {
+            "commitment": "Annual county road-repair fund, sized to the project's tax contribution",
+            "category": "infrastructure",
+            "upfront_musd": 0,
+            "annual_musd": 1.0,
+            "selected": true
+          },
+          {
+            "commitment": "Construction traffic plan that keeps trucks off residential roads",
+            "category": "infrastructure",
+            "upfront_musd": 0.5,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Technical-education partnership with local high schools",
+            "category": "education",
+            "upfront_musd": 0,
+            "annual_musd": 0.4,
+            "selected": true
+          },
+          {
+            "commitment": "Paid internships for students in the program",
+            "category": "education",
+            "upfront_musd": 0,
+            "annual_musd": 0.2,
+            "selected": true
+          },
+          {
+            "commitment": "Sound walls and low-noise cooling on residential edges",
+            "category": "concern:noise",
+            "upfront_musd": 4.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Intersection upgrades at the site entrance before construction starts",
+            "category": "infrastructure",
+            "upfront_musd": 2.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Contribution to school capacity tied to the project's tax revenue",
+            "category": "education",
+            "upfront_musd": 3.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Pay the full cost of grid upgrades the project requires",
+            "category": "energy_costs",
+            "upfront_musd": 0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Accept a large-load tariff so residential rates don't absorb the project",
+            "category": "energy_costs",
+            "upfront_musd": 0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Reduce load during grid peaks when the utility asks",
+            "category": "energy_costs",
+            "upfront_musd": 0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Published noise limits with independent monitoring",
+            "category": "concern:noise",
+            "upfront_musd": 0,
+            "annual_musd": 0.08,
+            "selected": false
+          },
+          {
+            "commitment": "Route new lines along existing corridors where possible, with public input on routing",
+            "category": "concern:transmission lines",
+            "upfront_musd": 0,
+            "annual_musd": 0,
+            "selected": false
+          }
+        ],
+        "top_issues": [
+          {
+            "category": "infrastructure",
+            "issue": "Traffic and road capacity",
+            "salience": 0.8
+          },
+          {
+            "category": "education",
+            "issue": "School capacity",
+            "salience": 0.6
+          },
+          {
+            "category": "energy_costs",
+            "issue": "Electricity rates",
+            "salience": 0.5
+          }
+        ],
+        "base": {
+          "capex_ex_community_musd": 773.6,
+          "revenue_musd": 100.8,
+          "operating_cost_musd": 25.2
+        }
+      }
     },
     "timeline": {
       "phases": [
@@ -208,6 +330,18 @@
           "annual_musd": 0
         }
       ],
+      "local_equivalents": [
+        {
+          "label": "teacher salaries a year",
+          "value": 140,
+          "from": "local tax"
+        },
+        {
+          "label": "miles of road resurfaced a year",
+          "value": 9,
+          "from": "local tax"
+        }
+      ],
       "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
@@ -218,7 +352,117 @@
         "Local tax: 1.2% of project cost per year, before abatements.",
         "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
         "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
-      ]
+      ],
+      "package": {
+        "options": [
+          {
+            "commitment": "Technical-education partnership with local high schools",
+            "category": "education",
+            "upfront_musd": 0,
+            "annual_musd": 0.4,
+            "selected": true
+          },
+          {
+            "commitment": "Paid internships for students in the program",
+            "category": "education",
+            "upfront_musd": 0,
+            "annual_musd": 0.2,
+            "selected": true
+          },
+          {
+            "commitment": "Pay the full cost of grid upgrades the project requires",
+            "category": "energy_costs",
+            "upfront_musd": 0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Accept a large-load tariff so residential rates don't absorb the project",
+            "category": "energy_costs",
+            "upfront_musd": 0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Sound walls and low-noise cooling on residential edges",
+            "category": "concern:noise",
+            "upfront_musd": 4.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Annual county road-repair fund, sized to the project's tax contribution",
+            "category": "infrastructure",
+            "upfront_musd": 0,
+            "annual_musd": 1.0,
+            "selected": false
+          },
+          {
+            "commitment": "Construction traffic plan that keeps trucks off residential roads",
+            "category": "infrastructure",
+            "upfront_musd": 0.5,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Intersection upgrades at the site entrance before construction starts",
+            "category": "infrastructure",
+            "upfront_musd": 2.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Contribution to school capacity tied to the project's tax revenue",
+            "category": "education",
+            "upfront_musd": 3.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Reduce load during grid peaks when the utility asks",
+            "category": "energy_costs",
+            "upfront_musd": 0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Published noise limits with independent monitoring",
+            "category": "concern:noise",
+            "upfront_musd": 0,
+            "annual_musd": 0.08,
+            "selected": false
+          },
+          {
+            "commitment": "Route new lines along existing corridors where possible, with public input on routing",
+            "category": "concern:transmission lines",
+            "upfront_musd": 0,
+            "annual_musd": 0,
+            "selected": false
+          }
+        ],
+        "top_issues": [
+          {
+            "category": "infrastructure",
+            "issue": "Traffic and road capacity",
+            "salience": 0.8
+          },
+          {
+            "category": "education",
+            "issue": "School capacity",
+            "salience": 0.6
+          },
+          {
+            "category": "energy_costs",
+            "issue": "Electricity rates",
+            "salience": 0.5
+          }
+        ],
+        "base": {
+          "capex_ex_community_musd": 729.4,
+          "revenue_musd": 84.0,
+          "operating_cost_musd": 21.0
+        }
+      }
     },
     "timeline": {
       "phases": [
@@ -342,6 +586,18 @@
           "annual_musd": 0
         }
       ],
+      "local_equivalents": [
+        {
+          "label": "teacher salaries a year",
+          "value": 220,
+          "from": "local tax"
+        },
+        {
+          "label": "miles of road resurfaced a year",
+          "value": 14,
+          "from": "local tax"
+        }
+      ],
       "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
@@ -352,7 +608,110 @@
         "Local tax: 1.2% of project cost per year, before abatements.",
         "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
         "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
-      ]
+      ],
+      "package": {
+        "options": [
+          {
+            "commitment": "No on-site combustion generation; grid power with battery backup",
+            "category": "health",
+            "upfront_musd": 12.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Independent air-quality monitoring near the site, published online",
+            "category": "health",
+            "upfront_musd": 0,
+            "annual_musd": 0.15,
+            "selected": true
+          },
+          {
+            "commitment": "Skilled-trades apprenticeship program with local colleges",
+            "category": "jobs",
+            "upfront_musd": 0,
+            "annual_musd": 0.6,
+            "selected": true
+          },
+          {
+            "commitment": "Local-hiring target for construction and operations, reported publicly",
+            "category": "jobs",
+            "upfront_musd": 0,
+            "annual_musd": 0.05,
+            "selected": true
+          },
+          {
+            "commitment": "Sound walls and low-noise cooling on residential edges",
+            "category": "concern:noise",
+            "upfront_musd": 4.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Community health liaison with quarterly public updates",
+            "category": "health",
+            "upfront_musd": 0,
+            "annual_musd": 0.1,
+            "selected": false
+          },
+          {
+            "commitment": "Hiring pipeline for program graduates",
+            "category": "jobs",
+            "upfront_musd": 0,
+            "annual_musd": 0.1,
+            "selected": false
+          },
+          {
+            "commitment": "Annual county road-repair fund, sized to the project's tax contribution",
+            "category": "infrastructure",
+            "upfront_musd": 0,
+            "annual_musd": 1.0,
+            "selected": false
+          },
+          {
+            "commitment": "Construction traffic plan that keeps trucks off residential roads",
+            "category": "infrastructure",
+            "upfront_musd": 0.5,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Intersection upgrades at the site entrance before construction starts",
+            "category": "infrastructure",
+            "upfront_musd": 2.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Published noise limits with independent monitoring",
+            "category": "concern:noise",
+            "upfront_musd": 0,
+            "annual_musd": 0.08,
+            "selected": false
+          }
+        ],
+        "top_issues": [
+          {
+            "category": "health",
+            "issue": "Air quality",
+            "salience": 0.9
+          },
+          {
+            "category": "jobs",
+            "issue": "Local job training",
+            "salience": 0.7
+          },
+          {
+            "category": "infrastructure",
+            "issue": "Road repair backlog",
+            "salience": 0.5
+          }
+        ],
+        "base": {
+          "capex_ex_community_musd": 1139.4,
+          "revenue_musd": 168.0,
+          "operating_cost_musd": 42.0
+        }
+      }
     },
     "timeline": {
       "phases": [
@@ -423,7 +782,7 @@
       "Residents rank road repair backlog as a top local issue (salience 50%). Commitment: annual county road-repair fund, sized to the project's tax contribution.",
       "\u201cAir quality\u201d is one of the most-raised concerns about data centers here. Commitment: no on-site combustion generation; grid power with battery backup."
     ],
-    "community_fit": 57,
+    "community_fit": 100,
     "economics": {
       "it_capacity_mw": 90,
       "phase1_mw": 40,
@@ -476,6 +835,18 @@
           "annual_musd": 0
         }
       ],
+      "local_equivalents": [
+        {
+          "label": "teacher salaries a year",
+          "value": 200,
+          "from": "local tax"
+        },
+        {
+          "label": "miles of road resurfaced a year",
+          "value": 13,
+          "from": "local tax"
+        }
+      ],
       "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
@@ -486,7 +857,110 @@
         "Local tax: 1.2% of project cost per year, before abatements.",
         "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
         "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
-      ]
+      ],
+      "package": {
+        "options": [
+          {
+            "commitment": "Skilled-trades apprenticeship program with local colleges",
+            "category": "jobs",
+            "upfront_musd": 0,
+            "annual_musd": 0.6,
+            "selected": true
+          },
+          {
+            "commitment": "Local-hiring target for construction and operations, reported publicly",
+            "category": "jobs",
+            "upfront_musd": 0,
+            "annual_musd": 0.05,
+            "selected": true
+          },
+          {
+            "commitment": "Annual county road-repair fund, sized to the project's tax contribution",
+            "category": "infrastructure",
+            "upfront_musd": 0,
+            "annual_musd": 1.0,
+            "selected": true
+          },
+          {
+            "commitment": "Construction traffic plan that keeps trucks off residential roads",
+            "category": "infrastructure",
+            "upfront_musd": 0.5,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "No on-site combustion generation; grid power with battery backup",
+            "category": "health",
+            "upfront_musd": 12.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Independent air-quality monitoring near the site, published online",
+            "category": "health",
+            "upfront_musd": 0,
+            "annual_musd": 0.15,
+            "selected": false
+          },
+          {
+            "commitment": "Community health liaison with quarterly public updates",
+            "category": "health",
+            "upfront_musd": 0,
+            "annual_musd": 0.1,
+            "selected": false
+          },
+          {
+            "commitment": "Hiring pipeline for program graduates",
+            "category": "jobs",
+            "upfront_musd": 0,
+            "annual_musd": 0.1,
+            "selected": false
+          },
+          {
+            "commitment": "Intersection upgrades at the site entrance before construction starts",
+            "category": "infrastructure",
+            "upfront_musd": 2.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Sound walls and low-noise cooling on residential edges",
+            "category": "concern:noise",
+            "upfront_musd": 4.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Published noise limits with independent monitoring",
+            "category": "concern:noise",
+            "upfront_musd": 0,
+            "annual_musd": 0.08,
+            "selected": false
+          }
+        ],
+        "top_issues": [
+          {
+            "category": "health",
+            "issue": "Air quality",
+            "salience": 0.9
+          },
+          {
+            "category": "jobs",
+            "issue": "Local job training",
+            "salience": 0.7
+          },
+          {
+            "category": "infrastructure",
+            "issue": "Road repair backlog",
+            "salience": 0.5
+          }
+        ],
+        "base": {
+          "capex_ex_community_musd": 1039.3,
+          "revenue_musd": 151.2,
+          "operating_cost_musd": 37.8
+        }
+      }
     },
     "timeline": {
       "phases": [
@@ -610,6 +1084,23 @@
           "annual_musd": 0
         }
       ],
+      "local_equivalents": [
+        {
+          "label": "teacher salaries a year",
+          "value": 290,
+          "from": "local tax"
+        },
+        {
+          "label": "miles of road resurfaced a year",
+          "value": 18,
+          "from": "local tax"
+        },
+        {
+          "label": "households' yearly water use saved",
+          "value": 3500,
+          "from": "near-zero-water cooling vs. evaporative (~379M gallons a year)"
+        }
+      ],
       "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
@@ -620,7 +1111,110 @@
         "Local tax: 1.2% of project cost per year, before abatements.",
         "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
         "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
-      ]
+      ],
+      "package": {
+        "options": [
+          {
+            "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+            "category": "water",
+            "upfront_musd": 6.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Public, real-time water-use dashboard",
+            "category": "water",
+            "upfront_musd": 0.3,
+            "annual_musd": 0.1,
+            "selected": true
+          },
+          {
+            "commitment": "Technical-education partnership with local high schools",
+            "category": "education",
+            "upfront_musd": 0,
+            "annual_musd": 0.4,
+            "selected": true
+          },
+          {
+            "commitment": "Paid internships for students in the program",
+            "category": "education",
+            "upfront_musd": 0,
+            "annual_musd": 0.2,
+            "selected": true
+          },
+          {
+            "commitment": "Sound walls and low-noise cooling on residential edges",
+            "category": "concern:noise",
+            "upfront_musd": 4.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Fund local water-supply resilience projects",
+            "category": "water",
+            "upfront_musd": 0,
+            "annual_musd": 0.5,
+            "selected": false
+          },
+          {
+            "commitment": "Contribution to school capacity tied to the project's tax revenue",
+            "category": "education",
+            "upfront_musd": 3.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Contribution to a local workforce-housing fund",
+            "category": "housing",
+            "upfront_musd": 5.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Housing support for construction crews so they don't strain rentals",
+            "category": "housing",
+            "upfront_musd": 3.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Partnership with the county on housing near the site",
+            "category": "housing",
+            "upfront_musd": 0,
+            "annual_musd": 0.2,
+            "selected": false
+          },
+          {
+            "commitment": "Published noise limits with independent monitoring",
+            "category": "concern:noise",
+            "upfront_musd": 0,
+            "annual_musd": 0.08,
+            "selected": false
+          }
+        ],
+        "top_issues": [
+          {
+            "category": "water",
+            "issue": "Groundwater and aquifer levels",
+            "salience": 0.9
+          },
+          {
+            "category": "education",
+            "issue": "School funding",
+            "salience": 0.6
+          },
+          {
+            "category": "housing",
+            "issue": "Affordable housing",
+            "salience": 0.5
+          }
+        ],
+        "base": {
+          "capex_ex_community_musd": 1467.9,
+          "revenue_musd": 218.4,
+          "operating_cost_musd": 54.6
+        }
+      }
     },
     "timeline": {
       "phases": [
@@ -695,7 +1289,7 @@
       "Residents rank affordable housing as a top local issue (salience 50%). Commitment: contribution to a local workforce-housing fund.",
       "\u201cWater use\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
     ],
-    "community_fit": 55,
+    "community_fit": 100,
     "economics": {
       "it_capacity_mw": 50,
       "phase1_mw": 20,
@@ -748,6 +1342,23 @@
           "annual_musd": 0
         }
       ],
+      "local_equivalents": [
+        {
+          "label": "teacher salaries a year",
+          "value": 110,
+          "from": "local tax"
+        },
+        {
+          "label": "miles of road resurfaced a year",
+          "value": 7,
+          "from": "local tax"
+        },
+        {
+          "label": "households' yearly water use saved",
+          "value": 1300,
+          "from": "near-zero-water cooling vs. evaporative (~146M gallons a year)"
+        }
+      ],
       "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
@@ -758,7 +1369,110 @@
         "Local tax: 1.2% of project cost per year, before abatements.",
         "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
         "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
-      ]
+      ],
+      "package": {
+        "options": [
+          {
+            "commitment": "Technical-education partnership with local high schools",
+            "category": "education",
+            "upfront_musd": 0,
+            "annual_musd": 0.4,
+            "selected": true
+          },
+          {
+            "commitment": "Paid internships for students in the program",
+            "category": "education",
+            "upfront_musd": 0,
+            "annual_musd": 0.2,
+            "selected": true
+          },
+          {
+            "commitment": "Contribution to a local workforce-housing fund",
+            "category": "housing",
+            "upfront_musd": 5.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Housing support for construction crews so they don't strain rentals",
+            "category": "housing",
+            "upfront_musd": 3.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+            "category": "water",
+            "upfront_musd": 6.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Public, real-time water-use dashboard",
+            "category": "water",
+            "upfront_musd": 0.3,
+            "annual_musd": 0.1,
+            "selected": false
+          },
+          {
+            "commitment": "Fund local water-supply resilience projects",
+            "category": "water",
+            "upfront_musd": 0,
+            "annual_musd": 0.5,
+            "selected": false
+          },
+          {
+            "commitment": "Contribution to school capacity tied to the project's tax revenue",
+            "category": "education",
+            "upfront_musd": 3.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Partnership with the county on housing near the site",
+            "category": "housing",
+            "upfront_musd": 0,
+            "annual_musd": 0.2,
+            "selected": false
+          },
+          {
+            "commitment": "Sound walls and low-noise cooling on residential edges",
+            "category": "concern:noise",
+            "upfront_musd": 4.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Published noise limits with independent monitoring",
+            "category": "concern:noise",
+            "upfront_musd": 0,
+            "annual_musd": 0.08,
+            "selected": false
+          }
+        ],
+        "top_issues": [
+          {
+            "category": "water",
+            "issue": "Groundwater and aquifer levels",
+            "salience": 0.9
+          },
+          {
+            "category": "education",
+            "issue": "School funding",
+            "salience": 0.6
+          },
+          {
+            "category": "housing",
+            "issue": "Affordable housing",
+            "salience": 0.5
+          }
+        ],
+        "base": {
+          "capex_ex_community_musd": 579.3,
+          "revenue_musd": 84.0,
+          "operating_cost_musd": 21.0
+        }
+      }
     },
     "timeline": {
       "phases": [
@@ -833,7 +1547,7 @@
       "Residents rank local jobs and training as a top local issue (salience 60%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "\u201cHousing\u201d is one of the most-raised concerns about data centers here. Commitment: contribution to a local workforce-housing fund."
     ],
-    "community_fit": 80,
+    "community_fit": 100,
     "economics": {
       "it_capacity_mw": 300,
       "phase1_mw": 120,
@@ -886,6 +1600,23 @@
           "annual_musd": 0
         }
       ],
+      "local_equivalents": [
+        {
+          "label": "teacher salaries a year",
+          "value": 650,
+          "from": "local tax"
+        },
+        {
+          "label": "miles of road resurfaced a year",
+          "value": 40,
+          "from": "local tax"
+        },
+        {
+          "label": "households' yearly water use saved",
+          "value": 8000,
+          "from": "near-zero-water cooling vs. evaporative (~875M gallons a year)"
+        }
+      ],
       "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
@@ -896,7 +1627,96 @@
         "Local tax: 1.2% of project cost per year, before abatements.",
         "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
         "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
-      ]
+      ],
+      "package": {
+        "options": [
+          {
+            "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+            "category": "water",
+            "upfront_musd": 6.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Public, real-time water-use dashboard",
+            "category": "water",
+            "upfront_musd": 0.3,
+            "annual_musd": 0.1,
+            "selected": true
+          },
+          {
+            "commitment": "Skilled-trades apprenticeship program with local colleges",
+            "category": "jobs",
+            "upfront_musd": 0,
+            "annual_musd": 0.6,
+            "selected": true
+          },
+          {
+            "commitment": "Local-hiring target for construction and operations, reported publicly",
+            "category": "jobs",
+            "upfront_musd": 0,
+            "annual_musd": 0.05,
+            "selected": true
+          },
+          {
+            "commitment": "Contribution to a local workforce-housing fund",
+            "category": "housing",
+            "upfront_musd": 5.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Fund local water-supply resilience projects",
+            "category": "water",
+            "upfront_musd": 0,
+            "annual_musd": 0.5,
+            "selected": false
+          },
+          {
+            "commitment": "Hiring pipeline for program graduates",
+            "category": "jobs",
+            "upfront_musd": 0,
+            "annual_musd": 0.1,
+            "selected": false
+          },
+          {
+            "commitment": "Housing support for construction crews so they don't strain rentals",
+            "category": "housing",
+            "upfront_musd": 3.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Partnership with the county on housing near the site",
+            "category": "housing",
+            "upfront_musd": 0,
+            "annual_musd": 0.2,
+            "selected": false
+          }
+        ],
+        "top_issues": [
+          {
+            "category": "water",
+            "issue": "Water supply reliability",
+            "salience": 0.6
+          },
+          {
+            "category": "jobs",
+            "issue": "Local jobs and training",
+            "salience": 0.6
+          },
+          {
+            "category": "housing",
+            "issue": "Housing affordability",
+            "salience": 0.3
+          }
+        ],
+        "base": {
+          "capex_ex_community_musd": 3330.3,
+          "revenue_musd": 504.0,
+          "operating_cost_musd": 126.0
+        }
+      }
     },
     "timeline": {
       "phases": [
@@ -967,7 +1787,7 @@
       "Residents rank housing affordability as a top local issue (salience 30%). Commitment: contribution to a local workforce-housing fund.",
       "\u201cWater\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
     ],
-    "community_fit": 60,
+    "community_fit": 100,
     "economics": {
       "it_capacity_mw": 300,
       "phase1_mw": 120,
@@ -1020,6 +1840,23 @@
           "annual_musd": 0
         }
       ],
+      "local_equivalents": [
+        {
+          "label": "teacher salaries a year",
+          "value": 650,
+          "from": "local tax"
+        },
+        {
+          "label": "miles of road resurfaced a year",
+          "value": 40,
+          "from": "local tax"
+        },
+        {
+          "label": "households' yearly water use saved",
+          "value": 8000,
+          "from": "near-zero-water cooling vs. evaporative (~875M gallons a year)"
+        }
+      ],
       "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
@@ -1030,7 +1867,96 @@
         "Local tax: 1.2% of project cost per year, before abatements.",
         "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
         "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
-      ]
+      ],
+      "package": {
+        "options": [
+          {
+            "commitment": "Skilled-trades apprenticeship program with local colleges",
+            "category": "jobs",
+            "upfront_musd": 0,
+            "annual_musd": 0.6,
+            "selected": true
+          },
+          {
+            "commitment": "Local-hiring target for construction and operations, reported publicly",
+            "category": "jobs",
+            "upfront_musd": 0,
+            "annual_musd": 0.05,
+            "selected": true
+          },
+          {
+            "commitment": "Contribution to a local workforce-housing fund",
+            "category": "housing",
+            "upfront_musd": 5.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Housing support for construction crews so they don't strain rentals",
+            "category": "housing",
+            "upfront_musd": 3.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+            "category": "water",
+            "upfront_musd": 6.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Public, real-time water-use dashboard",
+            "category": "water",
+            "upfront_musd": 0.3,
+            "annual_musd": 0.1,
+            "selected": false
+          },
+          {
+            "commitment": "Fund local water-supply resilience projects",
+            "category": "water",
+            "upfront_musd": 0,
+            "annual_musd": 0.5,
+            "selected": false
+          },
+          {
+            "commitment": "Hiring pipeline for program graduates",
+            "category": "jobs",
+            "upfront_musd": 0,
+            "annual_musd": 0.1,
+            "selected": false
+          },
+          {
+            "commitment": "Partnership with the county on housing near the site",
+            "category": "housing",
+            "upfront_musd": 0,
+            "annual_musd": 0.2,
+            "selected": false
+          }
+        ],
+        "top_issues": [
+          {
+            "category": "water",
+            "issue": "Water supply reliability",
+            "salience": 0.6
+          },
+          {
+            "category": "jobs",
+            "issue": "Local jobs and training",
+            "salience": 0.6
+          },
+          {
+            "category": "housing",
+            "issue": "Housing affordability",
+            "salience": 0.3
+          }
+        ],
+        "base": {
+          "capex_ex_community_musd": 3329.4,
+          "revenue_musd": 504.0,
+          "operating_cost_musd": 126.0
+        }
+      }
     },
     "timeline": {
       "phases": [

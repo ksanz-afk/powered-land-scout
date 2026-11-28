@@ -111,6 +111,8 @@ def run(candidates, config):
             "acres": c.get("acres"),
             "nearest_substation_km": c.get("nearest_substation_km"),
             "substation_kv": c.get("substation_kv"),
+            "substation_lat": c.get("substation_lat"),
+            "substation_lng": c.get("substation_lng"),
             "est_available_mw": estimate_mw(c.get("substation_kv"), config),
             "fiber_km": c.get("fiber_km"),
             "water_risk": water_risk(c.get("water_stress")),

@@ -10,15 +10,27 @@
   },
   "capex": {
     "building_musd_per_mw": 11.0,
-    "building_range": [9.0, 13.0],
+    "building_range": [
+      9.0,
+      13.0
+    ],
     "substation_musd": 25.0,
     "line_musd_per_km": 3.0,
-    "land_usd_per_acre": {"TX": 4000, "WA": 20000, "TN": 40000, "VA": 1000000, "default": 25000},
+    "land_usd_per_acre": {
+      "TX": 4000,
+      "WA": 20000,
+      "TN": 40000,
+      "VA": 1000000,
+      "default": 25000
+    },
     "source": "Shell, core and electrical/mechanical fit-out per MW of IT load (excludes servers); substation and high-voltage line costs vary widely with distance and utility requirements."
   },
   "revenue": {
     "lease_usd_per_kw_month": 140,
-    "lease_range": [110, 180],
+    "lease_range": [
+      110,
+      180
+    ],
     "opex_share_of_revenue": 0.25,
     "source": "Wholesale powered-shell lease to a hyperscale or AI tenant; power is passed through to the tenant and excluded."
   },
@@ -30,10 +42,21 @@
   },
   "timeline_months": {
     "site_control": 6,
-    "studies_permits": {"TX": 12, "default": 18},
+    "studies_permits": {
+      "TX": 12,
+      "default": 18
+    },
     "phase1_construction": 18,
     "phase2_construction": 24,
     "source": "Indicative durations. Interconnection studies often set the critical path; unzoned Texas counties usually permit faster."
   },
-  "horizon_years": 10
+  "horizon_years": 10,
+  "equivalents": {
+    "teacher_salary_usd": 62000,
+    "road_resurface_usd_per_mile": 1000000,
+    "evaporative_wue_l_per_kwh": 1.8,
+    "it_load_factor": 0.7,
+    "household_gal_per_day": 300,
+    "source": "Planning figures: an average Texas teacher salary, rural two-lane resurfacing cost per mile, a typical evaporative-cooling water use of about 1.8 liters per kWh, and EPA WaterSense's ~300 gallons per day for an average family."
+  }
 }

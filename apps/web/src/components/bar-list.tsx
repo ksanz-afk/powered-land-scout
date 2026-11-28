@@ -1,3 +1,4 @@
+import { GrowBar } from "@/components/motion";
 import { pct } from "@/lib/format";
 
 export type BarItem = { key: string; label: string; value: number; note?: string };
@@ -16,7 +17,7 @@ export function BarList({ items, empty }: { items: BarItem[]; empty?: string }) 
             <span className="text-sm text-muted-foreground">{item.note ?? pct(item.value)}</span>
           </div>
           <div className="h-1.5 w-full overflow-hidden rounded-full" style={{ background: "var(--viz-bar-track)" }}>
-            <div className="h-full rounded-full" style={{ width: pct(item.value), background: "var(--viz-bar)" }} />
+            <GrowBar percent={item.value * 100} color="var(--viz-bar)" />
           </div>
         </li>
       ))}

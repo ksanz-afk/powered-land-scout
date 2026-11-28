@@ -80,6 +80,7 @@ def project_economics(site, county, commitments, playbook, econ):
              "annual_musd": costs.get(c, {}).get("annual", 0)}
             for c in commitments
         ],
+        "local_equivalents": local_equivalents(mw, total_capex * loc["tax_share_of_capex_per_year"], commitments, playbook, econ),
         "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
         "assumptions": [
             f"Capacity: {cap['mw_per_acre']} MW of IT load per acre, capped by the substation's voltage class; "
@@ -98,6 +99,62 @@ def project_economics(site, county, commitments, playbook, econ):
             "(e.g. grid upgrades in power infrastructure) or rate design rather than spending.",
         ],
     }
+
+
+def local_equivalents(mw, local_tax_musd, commitments, playbook, econ):
+    """Translate headline numbers into things residents recognize."""
+    q = econ["equivalents"]
+    out = [
+        {"label": "teacher salaries a year", "value": int(round(local_tax_musd * 1e6 / q["teacher_salary_usd"], -1)),
+         "from": "local tax"},
+        {"label": "miles of road resurfaced a year", "value": int(round(local_tax_musd * 1e6 / q["road_resurface_usd_per_mile"])),
+         "from": "local tax"},
+    ]
+    water_rule = playbook["site_rules"]["high_water_risk_commitment"]
+    if water_rule in commitments:
+        liters = mw * 1000 * 8760 * q["it_load_factor"] * q["evaporative_wue_l_per_kwh"]
+        gallons = liters / 3.785
+        homes = gallons / (q["household_gal_per_day"] * 365)
+        out.append({"label": "households' yearly water use saved", "value": int(round(homes, -2)),
+                    "from": f"near-zero-water cooling vs. evaporative (~{gallons / 1e6:,.0f}M gallons a year)"})
+    return out
+
+
+def commitment_category(commitment, playbook):
+    for name, cat in playbook["categories"].items():
+        if commitment in cat["commitments"]:
+            return name
+    for concern, items in playbook["concerns"].items():
+        if commitment in items:
+            return "concern:" + concern
+    return "other"
+
+
+def package_options(commitments, county_issues, sentiment, playbook):
+    """Commitments the package builder can toggle: the proposal's own (selected),
+    plus alternatives for the county's top issues and concerns."""
+    costs = playbook["commitment_costs_musd"]
+    pool = list(commitments)
+    for issue in county_issues[:3]:
+        pool += category(playbook, issue["category"])["commitments"]
+    for concern in (sentiment or {}).get("top_concerns", [])[:2]:
+        pool += concern_commitments(concern, playbook)[:2]
+    seen, options = set(), []
+    for c in pool:
+        if c in seen:
+            continue
+        seen.add(c)
+        options.append({"commitment": c, "category": commitment_category(c, playbook),
+                        "upfront_musd": costs.get(c, {}).get("upfront", 0),
+                        "annual_musd": costs.get(c, {}).get("annual", 0),
+                        "selected": c in commitments})
+    return options[:12]
+
+
+def covered_issues(commitments, top_issues, playbook):
+    """Top issues whose category at least one commitment answers."""
+    cats = {commitment_category(c, playbook) for c in commitments}
+    return [i for i in top_issues if i["category"] in cats]
 
 
 def project_timeline(county, mw, phase1_mw, econ):
@@ -260,6 +317,14 @@ def propose_for_site(site, index, county, issues, sentiment, playbook, econ=None
     economics = project_economics(site, county, commitments, playbook, econ)
     timeline = project_timeline(county, economics["it_capacity_mw"], economics["phase1_mw"], econ)
     risks = project_risks(site, sentiment, commitments, playbook)
+    economics["package"] = {
+        "options": package_options(commitments, issues, sentiment, playbook),
+        "top_issues": [{"category": i["category"], "issue": clean(i["issue"]), "salience": i["salience"]}
+                       for i in issues[:3]],
+        "base": {"capex_ex_community_musd": round(economics["capex_musd"]["total"] - economics["capex_musd"]["community"], 1),
+                 "revenue_musd": economics["annual_musd"]["revenue"],
+                 "operating_cost_musd": economics["annual_musd"]["operating_cost"]},
+    }
     return {
         "id": "prop-" + site["id"].removeprefix("site-"),
         "site_id": site["id"],
@@ -268,7 +333,7 @@ def propose_for_site(site, index, county, issues, sentiment, playbook, econ=None
         "pitch": pitch,
         "commitments": commitments,
         "rationale": rationale,
-        "community_fit": community_fit(paired, issues[:3]),
+        "community_fit": community_fit(covered_issues(commitments, issues[:3], playbook), issues[:3]),
         "economics": economics,
         "timeline": timeline,
         "risks": risks,

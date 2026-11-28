@@ -72,6 +72,8 @@ def build_candidates(shp, fips, substations_cache, out, min_acres, max_km, min_k
             "nearest_substation_km": round(hit[0], 1),
             "substation_kv": hit[1]["kv"],
             "substation_source": f"osm:{hit[1]['osm_id']}",
+            "substation_lat": round(hit[1]["lat"], 6),
+            "substation_lng": round(hit[1]["lng"], 6),
             "county_queue_gw": None,
             "land_cover": use.get("land_cover"),
             "fiber_km": None,
