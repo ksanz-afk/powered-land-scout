@@ -23,6 +23,19 @@ Rule-based on purpose: every line traces to site or community data, and
 output is stable for the demo. An LLM drafting step can be added later on
 top of the same pairing.
 
+## Economics, timeline and risks
+
+Each proposal also carries planning estimates from `economics.json` (never
+quotes): IT capacity (0.75 MW per acre, capped by the substation-voltage
+proxy; Phase 1 = 40%), capital cost (building and fit-out per MW, substation
+and lines, land by state, one-time community commitments), annual lease
+revenue, operating cost, operating income, simple payback, local tax before
+abatements, construction and permanent jobs, and the cost of each commitment
+(`commitment_costs_musd` in `playbook.json`). The timeline has site control,
+studies and permits (shorter in Texas), Phase 1 construction and Phase 2.
+Risks come from unsourced site data, interconnection timing, water stress
+and the county's top concerns. Every assumption is printed on the page.
+
 ## Running it
 
 ```

@@ -146,3 +146,11 @@
     letter-spacing: -0.022em;
   }
 }
+
+/* Print / Save as PDF: drop site chrome, keep cards on one page each. */
+@media print {
+  header.sticky, footer { display: none !important; }
+  body { background: #fff; }
+  main { padding-top: 0 !important; }
+  section, .break-inside-avoid { break-inside: avoid; }
+}
