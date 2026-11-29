@@ -46,6 +46,8 @@ export function CountUp({ value, format }: { value: number; format?: "int" | "de
       if (t < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
+    // Safety net: if animation frames are paused, still land on the final value.
+    setTimeout(() => setShown(value), 1100);
   });
   const fmt = (n: number) => (format === "decimal" ? n.toFixed(1) : Math.round(n).toLocaleString());
   return (
