@@ -15,9 +15,6 @@ export function SiteHeader() {
           <Link href="/" className="transition-colors hover:text-foreground">
             Explore
           </Link>
-          <Link href="/texas" className="transition-colors hover:text-foreground">
-            Texas
-          </Link>
           <Link href="/compare" className="transition-colors hover:text-foreground">
             Compare
           </Link>

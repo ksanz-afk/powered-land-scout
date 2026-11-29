@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CompareColumns } from "@/components/compare-columns";
+import { Fold } from "@/components/fold";
 import { QuadrantChart } from "@/components/quadrant-chart";
 import { Panel } from "@/components/section";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
@@ -68,7 +69,7 @@ export default async function ComparePage() {
             }))}
           />
         </Panel>
-        <Panel title="Table view">
+        <Fold title="Table view" hint="Every county's scores and verdict">
           <Table>
             <TableHeader>
               <TableRow>
@@ -102,7 +103,7 @@ export default async function ComparePage() {
             </TableBody>
           </Table>
           <p className="mt-3 text-xs text-muted-foreground">* Provisional, from public reporting.</p>
-        </Panel>
+        </Fold>
       </section>
     </div>
   );

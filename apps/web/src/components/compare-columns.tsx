@@ -3,9 +3,9 @@
 import Link from "next/link";
 import { useEffect, useState } from "react";
 
+import { Fold } from "@/components/fold";
 import { PublicRecord } from "@/components/public-record";
 import { ScoreTile } from "@/components/score-tile";
-import { Panel } from "@/components/section";
 import { VerdictCard } from "@/components/verdict-card";
 import type { CountyEvent } from "@/lib/types";
 import type { Verdict } from "@/lib/verdict";
@@ -79,9 +79,9 @@ function Column({ item }: { item: CompareItem }) {
         </Link>
       ) : null}
       {item.events.length ? (
-        <Panel title="Public record">
+        <Fold title="Public record" hint={`${item.events.length} documented events`}>
           <PublicRecord events={item.events} />
-        </Panel>
+        </Fold>
       ) : null}
     </div>
   );

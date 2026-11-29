@@ -69,6 +69,19 @@ export default async function HomePage() {
         <HomeMap counties={pins} />
       </Reveal>
 
+      <Reveal>
+        <Link
+          href="/texas"
+          className="flex flex-wrap items-center justify-between gap-4 rounded-[28px] bg-gradient-to-br from-[#f4f8fd] to-[#f1faf5] p-7 ring-1 ring-black/5 transition hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
+        >
+          <span>
+            <span className="block text-xl font-semibold">See all 254 Texas counties</span>
+            <span className="mt-1 block text-[15px] text-muted-foreground">A statewide scan of where the powered land is.</span>
+          </span>
+          <span className="text-sm font-medium">Open the map →</span>
+        </Link>
+      </Reveal>
+
       <section className="space-y-10">
         <Reveal>
           <h2 className="text-center text-3xl font-semibold">How it works</h2>
