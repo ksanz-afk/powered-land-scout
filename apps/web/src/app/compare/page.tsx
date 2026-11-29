@@ -1,11 +1,8 @@
 import type { Metadata } from "next";
-import Link from "next/link";
 
 import { CompareColumns } from "@/components/compare-columns";
 import { QuadrantChart } from "@/components/quadrant-chart";
 import { Panel } from "@/components/section";
-import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { VerdictPill } from "@/components/verdict-card";
 import { getAllCountySummaries } from "@/lib/county-summary";
 
 export const metadata: Metadata = { title: "Compare counties" };
@@ -68,41 +65,7 @@ export default async function ComparePage() {
             }))}
           />
         </Panel>
-        <Panel title="Table view">
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>County</TableHead>
-                <TableHead className="text-right">Energy</TableHead>
-                <TableHead className="text-right">Community</TableHead>
-                <TableHead className="text-right">Best fit</TableHead>
-                <TableHead>Verdict</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {all.map((s) => (
-                <TableRow key={s.county.fips}>
-                  <TableCell>
-                    <Link href={`/explore/${s.county.fips}`} className="font-medium hover:underline">
-                      {s.county.name}, {s.county.state}
-                    </Link>
-                    {s.sample ? <span className="ml-2 text-xs text-muted-foreground">sample data</span> : null}
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">{s.energy ?? "—"}</TableCell>
-                  <TableCell className="text-right tabular-nums">
-                    {s.community ?? "—"}
-                    {s.provisional ? "*" : ""}
-                  </TableCell>
-                  <TableCell className="text-right tabular-nums">{s.bestFit ?? "—"}</TableCell>
-                  <TableCell>
-                    <VerdictPill verdict={s.verdict} />
-                  </TableCell>
-                </TableRow>
-              ))}
-            </TableBody>
-          </Table>
-          <p className="mt-3 text-xs text-muted-foreground">* Provisional, from public reporting.</p>
-        </Panel>
+
       </section>
     </div>
   );

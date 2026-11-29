@@ -79,8 +79,8 @@ function Column({ item }: { item: CompareItem }) {
         </Link>
       ) : null}
       {item.events.length ? (
-        <Panel title="Public record">
-          <PublicRecord events={item.events} />
+        <Panel title="Most recent public record">
+          <PublicRecord events={item.events.slice(-2)} />
         </Panel>
       ) : null}
     </div>
