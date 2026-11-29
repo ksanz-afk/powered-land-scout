@@ -1,3 +1,5 @@
+import Link from "next/link";
+
 import { CountySearch } from "@/components/county-search";
 import { HomeMap } from "@/components/home-map";
 import { Reveal } from "@/components/motion";
@@ -55,6 +57,12 @@ export default async function HomePage() {
         <div className="relative mt-12 w-full max-w-2xl">
           <CountySearch counties={options} />
         </div>
+        <Link
+          href="/?tour=0"
+          className="relative mt-6 inline-flex items-center gap-2 rounded-full bg-foreground px-5 py-2 text-sm font-medium text-background transition hover:opacity-85"
+        >
+          Take the 2-minute tour →
+        </Link>
       </section>
 
       <Reveal>

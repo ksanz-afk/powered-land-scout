@@ -18,9 +18,24 @@ only, no personal data.
 | [TxGIO StratMap land parcels](https://www.geographic.texas.gov/stratmap/land-parcels.html) | Parcels, acreage, land use (Texas) | Texas, most counties | Free; download the county zip from the TxGIO DataHub in a browser (the CDN blocks scripted downloads). Owner and mailing fields are never read. | **In use** for Taylor (2026 release, `stratmap26-landparcels_48441_lp`) via `sources/txgio_parcels.py` | 72,654 Taylor parcels; 1,343 pass the screen (100+ acres, not residential or exempt, within 10 km of a 115 kV+ substation); top 8, one per survey tract, go to the app. Land use from the state tax category, or the county's ag class (e.g. 1P = pasture) when missing. |
 | [FCC National Broadband Map](https://broadbandmap.fcc.gov) | Fiber-to-the-premises availability | National | Public downloads and APIs | Candidate | Proxy for fiber proximity, not long-haul routes. |
 | [WRI Aqueduct 4.0](https://www.wri.org/data/aqueduct-global-maps-40-data) | Baseline water stress (0-5) | Global | CC BY 4.0, "Source: WRI Aqueduct, accessed on [date]" | Candidate | Basin-level; join to parcel by location. |
-| FEMA National Flood Hazard Layer | Flood zones | National (where mapped) | Public | Candidate | Not verified in this pass. |
+| [FEMA National Flood Hazard Layer](https://hazards.fema.gov/arcgis/rest/services/public/NFHL/MapServer) | Flood zones | National (where mapped) | Public REST service | **In use** (`sources/fema_flood.py`, `build-candidates --flood`) | Looked up for each county's top 24 candidates; parcels in a 1% annual-chance zone are excluded. |
 | USGS NLCD | Land cover | National | Public domain | Candidate | Not verified in this pass. |
 | [Dominion hosting capacity maps](https://www.dominionenergy.com/HostingCapacity) | Distribution hosting capacity | Dominion territory | Public web tool | Candidate (limited) | Built for solar/EV, not large loads; no public large-load capacity map found for Dominion, ERCOT or TVA. |
+
+| [US Census cartographic boundaries](https://www2.census.gov/geo/tiger/GENZ2023/shp/) | County polygons (1:20M) | National | Public domain | **In use** (`statewide.py`) | Assigns substations to counties for the statewide scan. |
+| OpenStreetMap substations, statewide | All Texas substations with a voltage tag | Texas | ODbL | **In use** (`statewide.py`) | 5,517 substations; screening index per county. Overpass may be busy: retry with backoff. |
+| [USGS National Map imagery](https://basemap.nationalmap.gov/arcgis/rest/services/USGSImageryOnly/MapServer) | Aerial imagery | National | Public domain | **In use** (proposal aerial view) | Attribution: USGS The National Map. |
+
+## County public record
+
+| Source | Used for |
+|---|---|
+| [Earthjustice (Oct 2024)](https://earthjustice.org/press/2024/granbury-residents-sue-local-bitcoin-mine-over-health-threatening-noise-pollution) | Hood County: noise lawsuit against a bitcoin mine |
+| [Texas Tribune (Feb and Jun 2026)](https://www.texastribune.org/2026/06/02/texas-data-centers-hood-county-local-control-rural-water-power/) | Hood County: moratorium votes, rule changes, eight proposals over 7,600 acres |
+| [KERA (Jun 2026)](https://www.keranews.org/government/2026-06-09/hood-county-approves-comanche-circle-data-center-without-conditions-after-contentious-meeting) | Hood County: Comanche Circle approval amid opposition |
+| [Texas Public Radio (Oct 2026)](https://www.tpr.org/news/2026-10-13/hood-county-rejects-comanche-circle-data-center-settlement-permit-appeal) | Hood County: settlement rejected, permit appeal denied |
+
+Hood County's community sentiment and issues are provisional, derived from this reporting, until reviewed comments replace them.
 
 ## Community scrubber (Dhruv)
 

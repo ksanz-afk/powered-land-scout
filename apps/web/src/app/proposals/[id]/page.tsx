@@ -103,7 +103,15 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
           ) : (
             <span />
           )}
-          <PrintButton />
+          <div className="flex items-center gap-2">
+            <Link
+              href={`/proposals/${proposal.id}/letter`}
+              className="rounded-full px-4 py-1.5 text-sm font-medium ring-1 ring-black/10 transition hover:bg-black/[0.04]"
+            >
+              Draft letter to the county
+            </Link>
+            <PrintButton />
+          </div>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
           <span className="font-medium uppercase tracking-wider">Project proposal</span>

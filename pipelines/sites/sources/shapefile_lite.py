@@ -76,3 +76,38 @@ def is_geographic(prj_path):
     """True if the .prj describes lat/lng (GEOGCS without PROJCS)."""
     text = Path(prj_path).read_text(errors="ignore") if Path(prj_path).exists() else ""
     return text.startswith("GEOGCS") or ("GEOGCS" in text and "PROJCS" not in text)
+
+
+def read_shp_polygons(path):
+    """Yield polygons per record as lists of rings [(x, y), ...], or None for null shapes."""
+    with open(path, "rb") as f:
+        f.seek(100)
+        while True:
+            head = f.read(8)
+            if len(head) < 8:
+                return
+            _, content_len_words = struct.unpack(">ii", head)
+            content = f.read(content_len_words * 2)
+            shape_type = struct.unpack("<i", content[:4])[0]
+            if shape_type not in (5, 15, 25):  # Polygon, PolygonZ, PolygonM
+                yield None
+                continue
+            n_parts, n_points = struct.unpack("<2i", content[36:44])
+            parts = list(struct.unpack(f"<{n_parts}i", content[44:44 + 4 * n_parts]))
+            start = 44 + 4 * n_parts
+            pts = [struct.unpack("<2d", content[start + 16 * i:start + 16 * i + 16]) for i in range(n_points)]
+            parts.append(n_points)
+            yield [pts[parts[i]:parts[i + 1]] for i in range(n_parts)]
+
+
+def point_in_rings(x, y, rings):
+    """Even-odd rule across all rings (handles holes and multipart polygons)."""
+    inside = False
+    for ring in rings:
+        n = len(ring)
+        for i in range(n):
+            x1, y1 = ring[i]
+            x2, y2 = ring[(i + 1) % n]
+            if (y1 > y) != (y2 > y) and x < (x2 - x1) * (y - y1) / (y2 - y1) + x1:
+                inside = not inside
+    return inside

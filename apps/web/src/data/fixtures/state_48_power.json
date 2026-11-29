@@ -1,0 +1,2292 @@
+{
+ "state": "48",
+ "substations": 5517,
+ "counties": [
+  {
+   "fips": "48187",
+   "name": "Guadalupe",
+   "power_index": 100,
+   "substations_345kv": 6,
+   "substations_230kv": 6,
+   "substations_115kv": 29,
+   "max_kv": 345
+  },
+  {
+   "fips": "48303",
+   "name": "Lubbock",
+   "power_index": 100,
+   "substations_345kv": 6,
+   "substations_230kv": 16,
+   "substations_115kv": 31,
+   "max_kv": 345
+  },
+  {
+   "fips": "48207",
+   "name": "Haskell",
+   "power_index": 100,
+   "substations_345kv": 12,
+   "substations_230kv": 12,
+   "substations_115kv": 16,
+   "max_kv": 345
+  },
+  {
+   "fips": "48003",
+   "name": "Andrews",
+   "power_index": 100,
+   "substations_345kv": 7,
+   "substations_230kv": 8,
+   "substations_115kv": 41,
+   "max_kv": 345
+  },
+  {
+   "fips": "48481",
+   "name": "Wharton",
+   "power_index": 100,
+   "substations_345kv": 8,
+   "substations_230kv": 8,
+   "substations_115kv": 22,
+   "max_kv": 345
+  },
+  {
+   "fips": "48427",
+   "name": "Starr",
+   "power_index": 100,
+   "substations_345kv": 8,
+   "substations_230kv": 8,
+   "substations_115kv": 18,
+   "max_kv": 345
+  },
+  {
+   "fips": "48479",
+   "name": "Webb",
+   "power_index": 100,
+   "substations_345kv": 8,
+   "substations_230kv": 9,
+   "substations_115kv": 35,
+   "max_kv": 345
+  },
+  {
+   "fips": "48415",
+   "name": "Scurry",
+   "power_index": 100,
+   "substations_345kv": 8,
+   "substations_230kv": 8,
+   "substations_115kv": 31,
+   "max_kv": 345
+  },
+  {
+   "fips": "48331",
+   "name": "Milam",
+   "power_index": 100,
+   "substations_345kv": 10,
+   "substations_230kv": 10,
+   "substations_115kv": 20,
+   "max_kv": 345
+  },
+  {
+   "fips": "48173",
+   "name": "Glasscock",
+   "power_index": 100,
+   "substations_345kv": 9,
+   "substations_230kv": 9,
+   "substations_115kv": 22,
+   "max_kv": 345
+  },
+  {
+   "fips": "48157",
+   "name": "Fort Bend",
+   "power_index": 100,
+   "substations_345kv": 10,
+   "substations_230kv": 10,
+   "substations_115kv": 32,
+   "max_kv": 345
+  },
+  {
+   "fips": "48027",
+   "name": "Bell",
+   "power_index": 100,
+   "substations_345kv": 12,
+   "substations_230kv": 12,
+   "substations_115kv": 49,
+   "max_kv": 345
+  },
+  {
+   "fips": "48121",
+   "name": "Denton",
+   "power_index": 100,
+   "substations_345kv": 8,
+   "substations_230kv": 8,
+   "substations_115kv": 76,
+   "max_kv": 345
+  },
+  {
+   "fips": "48071",
+   "name": "Chambers",
+   "power_index": 100,
+   "substations_345kv": 5,
+   "substations_230kv": 6,
+   "substations_115kv": 38,
+   "max_kv": 345
+  },
+  {
+   "fips": "48277",
+   "name": "Lamar",
+   "power_index": 100,
+   "substations_345kv": 7,
+   "substations_230kv": 7,
+   "substations_115kv": 19,
+   "max_kv": 345
+  },
+  {
+   "fips": "48113",
+   "name": "Dallas",
+   "power_index": 100,
+   "substations_345kv": 15,
+   "substations_230kv": 15,
+   "substations_115kv": 216,
+   "max_kv": 345
+  },
+  {
+   "fips": "48201",
+   "name": "Harris",
+   "power_index": 100,
+   "substations_345kv": 15,
+   "substations_230kv": 16,
+   "substations_115kv": 257,
+   "max_kv": 345
+  },
+  {
+   "fips": "48409",
+   "name": "San Patricio",
+   "power_index": 100,
+   "substations_345kv": 8,
+   "substations_230kv": 8,
+   "substations_115kv": 33,
+   "max_kv": 345
+  },
+  {
+   "fips": "48439",
+   "name": "Tarrant",
+   "power_index": 100,
+   "substations_345kv": 14,
+   "substations_230kv": 14,
+   "substations_115kv": 117,
+   "max_kv": 345
+  },
+  {
+   "fips": "48353",
+   "name": "Nolan",
+   "power_index": 100,
+   "substations_345kv": 9,
+   "substations_230kv": 9,
+   "substations_115kv": 20,
+   "max_kv": 345
+  },
+  {
+   "fips": "48065",
+   "name": "Carson",
+   "power_index": 100,
+   "substations_345kv": 8,
+   "substations_230kv": 8,
+   "substations_115kv": 19,
+   "max_kv": 345
+  },
+  {
+   "fips": "48371",
+   "name": "Pecos",
+   "power_index": 100,
+   "substations_345kv": 9,
+   "substations_230kv": 9,
+   "substations_115kv": 49,
+   "max_kv": 345
+  },
+  {
+   "fips": "48105",
+   "name": "Crockett",
+   "power_index": 99,
+   "substations_345kv": 8,
+   "substations_230kv": 8,
+   "substations_115kv": 14,
+   "max_kv": 345
+  },
+  {
+   "fips": "48021",
+   "name": "Bastrop",
+   "power_index": 95,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 21,
+   "max_kv": 345
+  },
+  {
+   "fips": "48217",
+   "name": "Hill",
+   "power_index": 95,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 16,
+   "max_kv": 345
+  },
+  {
+   "fips": "48029",
+   "name": "Bexar",
+   "power_index": 95,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 104,
+   "max_kv": 345
+  },
+  {
+   "fips": "48039",
+   "name": "Brazoria",
+   "power_index": 95,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 81,
+   "max_kv": 345
+  },
+  {
+   "fips": "48487",
+   "name": "Wilbarger",
+   "power_index": 95,
+   "substations_345kv": 9,
+   "substations_230kv": 9,
+   "substations_115kv": 11,
+   "max_kv": 345
+  },
+  {
+   "fips": "48349",
+   "name": "Navarro",
+   "power_index": 95,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 29,
+   "max_kv": 345
+  },
+  {
+   "fips": "48149",
+   "name": "Fayette",
+   "power_index": 95,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 20,
+   "max_kv": 345
+  },
+  {
+   "fips": "48309",
+   "name": "McLennan",
+   "power_index": 95,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 35,
+   "max_kv": 345
+  },
+  {
+   "fips": "48453",
+   "name": "Travis",
+   "power_index": 95,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 91,
+   "max_kv": 345
+  },
+  {
+   "fips": "48329",
+   "name": "Midland",
+   "power_index": 95,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 58,
+   "max_kv": 345
+  },
+  {
+   "fips": "48085",
+   "name": "Collin",
+   "power_index": 95,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 72,
+   "max_kv": 345
+  },
+  {
+   "fips": "48215",
+   "name": "Hidalgo",
+   "power_index": 95,
+   "substations_345kv": 4,
+   "substations_230kv": 5,
+   "substations_115kv": 59,
+   "max_kv": 345
+  },
+  {
+   "fips": "48449",
+   "name": "Titus",
+   "power_index": 93,
+   "substations_345kv": 6,
+   "substations_230kv": 6,
+   "substations_115kv": 10,
+   "max_kv": 345
+  },
+  {
+   "fips": "48261",
+   "name": "Kenedy",
+   "power_index": 92,
+   "substations_345kv": 7,
+   "substations_230kv": 7,
+   "substations_115kv": 9,
+   "max_kv": 345
+  },
+  {
+   "fips": "48275",
+   "name": "Knox",
+   "power_index": 92,
+   "substations_345kv": 6,
+   "substations_230kv": 6,
+   "substations_115kv": 9,
+   "max_kv": 345
+  },
+  {
+   "fips": "48055",
+   "name": "Caldwell",
+   "power_index": 92,
+   "substations_345kv": 6,
+   "substations_230kv": 6,
+   "substations_115kv": 9,
+   "max_kv": 345
+  },
+  {
+   "fips": "48033",
+   "name": "Borden",
+   "power_index": 92,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 13,
+   "max_kv": 345
+  },
+  {
+   "fips": "48489",
+   "name": "Willacy",
+   "power_index": 91,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 12,
+   "max_kv": 345
+  },
+  {
+   "fips": "48293",
+   "name": "Limestone",
+   "power_index": 91,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 12,
+   "max_kv": 345
+  },
+  {
+   "fips": "48321",
+   "name": "Matagorda",
+   "power_index": 90,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 17,
+   "max_kv": 345
+  },
+  {
+   "fips": "48139",
+   "name": "Ellis",
+   "power_index": 90,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 46,
+   "max_kv": 345
+  },
+  {
+   "fips": "48147",
+   "name": "Fannin",
+   "power_index": 90,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 21,
+   "max_kv": 345
+  },
+  {
+   "fips": "48401",
+   "name": "Rusk",
+   "power_index": 90,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 18,
+   "max_kv": 345
+  },
+  {
+   "fips": "48461",
+   "name": "Upton",
+   "power_index": 90,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 27,
+   "max_kv": 345
+  },
+  {
+   "fips": "48189",
+   "name": "Hale",
+   "power_index": 90,
+   "substations_345kv": 3,
+   "substations_230kv": 5,
+   "substations_115kv": 11,
+   "max_kv": 345
+  },
+  {
+   "fips": "48061",
+   "name": "Cameron",
+   "power_index": 90,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 55,
+   "max_kv": 345
+  },
+  {
+   "fips": "48185",
+   "name": "Grimes",
+   "power_index": 90,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 20,
+   "max_kv": 345
+  },
+  {
+   "fips": "48305",
+   "name": "Lynn",
+   "power_index": 89,
+   "substations_345kv": 4,
+   "substations_230kv": 6,
+   "substations_115kv": 7,
+   "max_kv": 345
+  },
+  {
+   "fips": "48253",
+   "name": "Jones",
+   "power_index": 87,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 9,
+   "max_kv": 345
+  },
+  {
+   "fips": "48195",
+   "name": "Hansford",
+   "power_index": 85,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 11,
+   "max_kv": 345
+  },
+  {
+   "fips": "48117",
+   "name": "Deaf Smith",
+   "power_index": 85,
+   "substations_345kv": 3,
+   "substations_230kv": 4,
+   "substations_115kv": 11,
+   "max_kv": 345
+  },
+  {
+   "fips": "48227",
+   "name": "Howard",
+   "power_index": 85,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 20,
+   "max_kv": 345
+  },
+  {
+   "fips": "48441",
+   "name": "Taylor",
+   "power_index": 85,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 31,
+   "max_kv": 345
+  },
+  {
+   "fips": "48135",
+   "name": "Ector",
+   "power_index": 85,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 35,
+   "max_kv": 345
+  },
+  {
+   "fips": "48221",
+   "name": "Hood",
+   "power_index": 85,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 23,
+   "max_kv": 345
+  },
+  {
+   "fips": "48203",
+   "name": "Harrison",
+   "power_index": 85,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 15,
+   "max_kv": 345
+  },
+  {
+   "fips": "48097",
+   "name": "Cooke",
+   "power_index": 85,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 20,
+   "max_kv": 345
+  },
+  {
+   "fips": "48451",
+   "name": "Tom Green",
+   "power_index": 85,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 21,
+   "max_kv": 345
+  },
+  {
+   "fips": "48355",
+   "name": "Nueces",
+   "power_index": 85,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 53,
+   "max_kv": 345
+  },
+  {
+   "fips": "48423",
+   "name": "Smith",
+   "power_index": 85,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 31,
+   "max_kv": 345
+  },
+  {
+   "fips": "48151",
+   "name": "Fisher",
+   "power_index": 83,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 6,
+   "max_kv": 345
+  },
+  {
+   "fips": "48375",
+   "name": "Potter",
+   "power_index": 83,
+   "substations_345kv": 2,
+   "substations_230kv": 6,
+   "substations_115kv": 20,
+   "max_kv": 345
+  },
+  {
+   "fips": "48335",
+   "name": "Mitchell",
+   "power_index": 83,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 10,
+   "max_kv": 345
+  },
+  {
+   "fips": "48417",
+   "name": "Shackelford",
+   "power_index": 83,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 6,
+   "max_kv": 345
+  },
+  {
+   "fips": "48025",
+   "name": "Bee",
+   "power_index": 83,
+   "substations_345kv": 5,
+   "substations_230kv": 5,
+   "substations_115kv": 6,
+   "max_kv": 345
+  },
+  {
+   "fips": "48359",
+   "name": "Oldham",
+   "power_index": 82,
+   "substations_345kv": 4,
+   "substations_230kv": 5,
+   "substations_115kv": 5,
+   "max_kv": 345
+  },
+  {
+   "fips": "48081",
+   "name": "Coke",
+   "power_index": 81,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 8,
+   "max_kv": 345
+  },
+  {
+   "fips": "48237",
+   "name": "Jack",
+   "power_index": 79,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 7,
+   "max_kv": 345
+  },
+  {
+   "fips": "48431",
+   "name": "Sterling",
+   "power_index": 79,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 7,
+   "max_kv": 345
+  },
+  {
+   "fips": "48145",
+   "name": "Falls",
+   "power_index": 79,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 7,
+   "max_kv": 345
+  },
+  {
+   "fips": "48095",
+   "name": "Concho",
+   "power_index": 78,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 6,
+   "max_kv": 345
+  },
+  {
+   "fips": "48153",
+   "name": "Floyd",
+   "power_index": 78,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 6,
+   "max_kv": 345
+  },
+  {
+   "fips": "48125",
+   "name": "Dickens",
+   "power_index": 78,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 6,
+   "max_kv": 345
+  },
+  {
+   "fips": "48395",
+   "name": "Robertson",
+   "power_index": 78,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 10,
+   "max_kv": 345
+  },
+  {
+   "fips": "48059",
+   "name": "Callahan",
+   "power_index": 77,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 9,
+   "max_kv": 345
+  },
+  {
+   "fips": "48045",
+   "name": "Briscoe",
+   "power_index": 75,
+   "substations_345kv": 4,
+   "substations_230kv": 4,
+   "substations_115kv": 4,
+   "max_kv": 345
+  },
+  {
+   "fips": "48035",
+   "name": "Bosque",
+   "power_index": 74,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 7,
+   "max_kv": 345
+  },
+  {
+   "fips": "48133",
+   "name": "Eastland",
+   "power_index": 73,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 6,
+   "max_kv": 345
+  },
+  {
+   "fips": "48413",
+   "name": "Schleicher",
+   "power_index": 72,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 5,
+   "max_kv": 345
+  },
+  {
+   "fips": "48333",
+   "name": "Mills",
+   "power_index": 72,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 5,
+   "max_kv": 345
+  },
+  {
+   "fips": "48023",
+   "name": "Baylor",
+   "power_index": 69,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 3,
+   "max_kv": 345
+  },
+  {
+   "fips": "48447",
+   "name": "Throckmorton",
+   "power_index": 69,
+   "substations_345kv": 3,
+   "substations_230kv": 3,
+   "substations_115kv": 3,
+   "max_kv": 345
+  },
+  {
+   "fips": "48501",
+   "name": "Yoakum",
+   "power_index": 67,
+   "substations_345kv": 1,
+   "substations_230kv": 8,
+   "substations_115kv": 22,
+   "max_kv": 345
+  },
+  {
+   "fips": "48161",
+   "name": "Freestone",
+   "power_index": 63,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 18,
+   "max_kv": 345
+  },
+  {
+   "fips": "48475",
+   "name": "Ward",
+   "power_index": 63,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 27,
+   "max_kv": 345
+  },
+  {
+   "fips": "48257",
+   "name": "Kaufman",
+   "power_index": 63,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 32,
+   "max_kv": 345
+  },
+  {
+   "fips": "48491",
+   "name": "Williamson",
+   "power_index": 63,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 40,
+   "max_kv": 345
+  },
+  {
+   "fips": "48497",
+   "name": "Wise",
+   "power_index": 63,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 36,
+   "max_kv": 345
+  },
+  {
+   "fips": "48367",
+   "name": "Parker",
+   "power_index": 63,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 33,
+   "max_kv": 345
+  },
+  {
+   "fips": "48141",
+   "name": "El Paso",
+   "power_index": 63,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 43,
+   "max_kv": 345
+  },
+  {
+   "fips": "48485",
+   "name": "Wichita",
+   "power_index": 63,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 18,
+   "max_kv": 345
+  },
+  {
+   "fips": "48251",
+   "name": "Johnson",
+   "power_index": 63,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 35,
+   "max_kv": 345
+  },
+  {
+   "fips": "48351",
+   "name": "Newton",
+   "power_index": 61,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 13,
+   "max_kv": 500
+  },
+  {
+   "fips": "48069",
+   "name": "Castro",
+   "power_index": 60,
+   "substations_345kv": 2,
+   "substations_230kv": 3,
+   "substations_115kv": 9,
+   "max_kv": 345
+  },
+  {
+   "fips": "48037",
+   "name": "Bowie",
+   "power_index": 59,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 12,
+   "max_kv": 345
+  },
+  {
+   "fips": "48259",
+   "name": "Kendall",
+   "power_index": 59,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 12,
+   "max_kv": 345
+  },
+  {
+   "fips": "48223",
+   "name": "Hopkins",
+   "power_index": 58,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 11,
+   "max_kv": 345
+  },
+  {
+   "fips": "48381",
+   "name": "Randall",
+   "power_index": 57,
+   "substations_345kv": 1,
+   "substations_230kv": 4,
+   "substations_115kv": 21,
+   "max_kv": 345
+  },
+  {
+   "fips": "48289",
+   "name": "Leon",
+   "power_index": 57,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 10,
+   "max_kv": 345
+  },
+  {
+   "fips": "48503",
+   "name": "Young",
+   "power_index": 57,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 10,
+   "max_kv": 345
+  },
+  {
+   "fips": "48473",
+   "name": "Waller",
+   "power_index": 55,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 9,
+   "max_kv": 345
+  },
+  {
+   "fips": "48049",
+   "name": "Brown",
+   "power_index": 54,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 8,
+   "max_kv": 345
+  },
+  {
+   "fips": "48505",
+   "name": "Zapata",
+   "power_index": 53,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 7,
+   "max_kv": 345
+  },
+  {
+   "fips": "48093",
+   "name": "Comanche",
+   "power_index": 53,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 7,
+   "max_kv": 345
+  },
+  {
+   "fips": "48263",
+   "name": "Kent",
+   "power_index": 51,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 6,
+   "max_kv": 345
+  },
+  {
+   "fips": "48339",
+   "name": "Montgomery",
+   "power_index": 50,
+   "substations_345kv": 0,
+   "substations_230kv": 6,
+   "substations_115kv": 49,
+   "max_kv": 230
+  },
+  {
+   "fips": "48245",
+   "name": "Jefferson",
+   "power_index": 50,
+   "substations_345kv": 0,
+   "substations_230kv": 22,
+   "substations_115kv": 38,
+   "max_kv": 238
+  },
+  {
+   "fips": "48361",
+   "name": "Orange",
+   "power_index": 50,
+   "substations_345kv": 0,
+   "substations_230kv": 8,
+   "substations_115kv": 25,
+   "max_kv": 230
+  },
+  {
+   "fips": "48077",
+   "name": "Clay",
+   "power_index": 49,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 4,
+   "max_kv": 345
+  },
+  {
+   "fips": "48155",
+   "name": "Foard",
+   "power_index": 47,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 3,
+   "max_kv": 345
+  },
+  {
+   "fips": "48471",
+   "name": "Walker",
+   "power_index": 47,
+   "substations_345kv": 1,
+   "substations_230kv": 2,
+   "substations_115kv": 15,
+   "max_kv": 345
+  },
+  {
+   "fips": "48075",
+   "name": "Childress",
+   "power_index": 47,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 3,
+   "max_kv": 345
+  },
+  {
+   "fips": "48011",
+   "name": "Armstrong",
+   "power_index": 46,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 2,
+   "max_kv": 345
+  },
+  {
+   "fips": "48129",
+   "name": "Donley",
+   "power_index": 46,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 2,
+   "max_kv": 345
+  },
+  {
+   "fips": "48307",
+   "name": "McCulloch",
+   "power_index": 46,
+   "substations_345kv": 2,
+   "substations_230kv": 2,
+   "substations_115kv": 2,
+   "max_kv": 345
+  },
+  {
+   "fips": "48219",
+   "name": "Hockley",
+   "power_index": 45,
+   "substations_345kv": 0,
+   "substations_230kv": 6,
+   "substations_115kv": 11,
+   "max_kv": 230
+  },
+  {
+   "fips": "48301",
+   "name": "Loving",
+   "power_index": 42,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 16,
+   "max_kv": 345
+  },
+  {
+   "fips": "48213",
+   "name": "Henderson",
+   "power_index": 42,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 26,
+   "max_kv": 345
+  },
+  {
+   "fips": "48005",
+   "name": "Angelina",
+   "power_index": 42,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 16,
+   "max_kv": 345
+  },
+  {
+   "fips": "48317",
+   "name": "Martin",
+   "power_index": 42,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 20,
+   "max_kv": 345
+  },
+  {
+   "fips": "48389",
+   "name": "Reeves",
+   "power_index": 42,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 73,
+   "max_kv": 345
+  },
+  {
+   "fips": "48231",
+   "name": "Hunt",
+   "power_index": 42,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 26,
+   "max_kv": 345
+  },
+  {
+   "fips": "48091",
+   "name": "Comal",
+   "power_index": 42,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 23,
+   "max_kv": 345
+  },
+  {
+   "fips": "48041",
+   "name": "Brazos",
+   "power_index": 42,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 31,
+   "max_kv": 345
+  },
+  {
+   "fips": "48209",
+   "name": "Hays",
+   "power_index": 42,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 22,
+   "max_kv": 345
+  },
+  {
+   "fips": "48167",
+   "name": "Galveston",
+   "power_index": 42,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 34,
+   "max_kv": 345
+  },
+  {
+   "fips": "48073",
+   "name": "Cherokee",
+   "power_index": 40,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 14,
+   "max_kv": 345
+  },
+  {
+   "fips": "48291",
+   "name": "Liberty",
+   "power_index": 40,
+   "substations_345kv": 0,
+   "substations_230kv": 4,
+   "substations_115kv": 28,
+   "max_kv": 230
+  },
+  {
+   "fips": "48179",
+   "name": "Gray",
+   "power_index": 39,
+   "substations_345kv": 1,
+   "substations_230kv": 2,
+   "substations_115kv": 9,
+   "max_kv": 345
+  },
+  {
+   "fips": "48279",
+   "name": "Lamb",
+   "power_index": 38,
+   "substations_345kv": 1,
+   "substations_230kv": 3,
+   "substations_115kv": 5,
+   "max_kv": 345
+  },
+  {
+   "fips": "48115",
+   "name": "Dawson",
+   "power_index": 36,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 11,
+   "max_kv": 345
+  },
+  {
+   "fips": "48009",
+   "name": "Archer",
+   "power_index": 35,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 10,
+   "max_kv": 345
+  },
+  {
+   "fips": "48255",
+   "name": "Karnes",
+   "power_index": 35,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 10,
+   "max_kv": 345
+  },
+  {
+   "fips": "48383",
+   "name": "Reagan",
+   "power_index": 35,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 10,
+   "max_kv": 345
+  },
+  {
+   "fips": "48225",
+   "name": "Houston",
+   "power_index": 35,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 10,
+   "max_kv": 345
+  },
+  {
+   "fips": "48397",
+   "name": "Rockwall",
+   "power_index": 34,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 9,
+   "max_kv": 345
+  },
+  {
+   "fips": "48477",
+   "name": "Washington",
+   "power_index": 34,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 9,
+   "max_kv": 345
+  },
+  {
+   "fips": "48199",
+   "name": "Hardin",
+   "power_index": 33,
+   "substations_345kv": 1,
+   "substations_230kv": 2,
+   "substations_115kv": 5,
+   "max_kv": 500
+  },
+  {
+   "fips": "48357",
+   "name": "Ochiltree",
+   "power_index": 33,
+   "substations_345kv": 1,
+   "substations_230kv": 2,
+   "substations_115kv": 5,
+   "max_kv": 345
+  },
+  {
+   "fips": "48013",
+   "name": "Atascosa",
+   "power_index": 32,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 8,
+   "max_kv": 345
+  },
+  {
+   "fips": "48437",
+   "name": "Swisher",
+   "power_index": 32,
+   "substations_345kv": 1,
+   "substations_230kv": 2,
+   "substations_115kv": 4,
+   "max_kv": 345
+  },
+  {
+   "fips": "48369",
+   "name": "Parmer",
+   "power_index": 31,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 7,
+   "max_kv": 345
+  },
+  {
+   "fips": "48235",
+   "name": "Irion",
+   "power_index": 30,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 6,
+   "max_kv": 345
+  },
+  {
+   "fips": "48315",
+   "name": "Marion",
+   "power_index": 28,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 5,
+   "max_kv": 345
+  },
+  {
+   "fips": "48159",
+   "name": "Franklin",
+   "power_index": 27,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 4,
+   "max_kv": 345
+  },
+  {
+   "fips": "48107",
+   "name": "Crosby",
+   "power_index": 27,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 4,
+   "max_kv": 345
+  },
+  {
+   "fips": "48435",
+   "name": "Sutton",
+   "power_index": 27,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 4,
+   "max_kv": 345
+  },
+  {
+   "fips": "48083",
+   "name": "Coleman",
+   "power_index": 27,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 4,
+   "max_kv": 345
+  },
+  {
+   "fips": "48233",
+   "name": "Hutchinson",
+   "power_index": 25,
+   "substations_345kv": 0,
+   "substations_230kv": 2,
+   "substations_115kv": 11,
+   "max_kv": 230
+  },
+  {
+   "fips": "48165",
+   "name": "Gaines",
+   "power_index": 24,
+   "substations_345kv": 0,
+   "substations_230kv": 1,
+   "substations_115kv": 14,
+   "max_kv": 230
+  },
+  {
+   "fips": "48311",
+   "name": "McMullen",
+   "power_index": 24,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 2,
+   "max_kv": 345
+  },
+  {
+   "fips": "48391",
+   "name": "Refugio",
+   "power_index": 24,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 2,
+   "max_kv": 345
+  },
+  {
+   "fips": "48387",
+   "name": "Red River",
+   "power_index": 24,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 2,
+   "max_kv": 345
+  },
+  {
+   "fips": "48197",
+   "name": "Hardeman",
+   "power_index": 24,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 2,
+   "max_kv": 345
+  },
+  {
+   "fips": "48175",
+   "name": "Goliad",
+   "power_index": 24,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 2,
+   "max_kv": 345
+  },
+  {
+   "fips": "48393",
+   "name": "Roberts",
+   "power_index": 23,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 1,
+   "max_kv": 345
+  },
+  {
+   "fips": "48191",
+   "name": "Hall",
+   "power_index": 23,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 1,
+   "max_kv": 345
+  },
+  {
+   "fips": "48267",
+   "name": "Kimble",
+   "power_index": 23,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 1,
+   "max_kv": 345
+  },
+  {
+   "fips": "48425",
+   "name": "Somervell",
+   "power_index": 23,
+   "substations_345kv": 1,
+   "substations_230kv": 1,
+   "substations_115kv": 1,
+   "max_kv": 345
+  },
+  {
+   "fips": "48469",
+   "name": "Victoria",
+   "power_index": 20,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 16,
+   "max_kv": 138
+  },
+  {
+   "fips": "48347",
+   "name": "Nacogdoches",
+   "power_index": 20,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 18,
+   "max_kv": 138
+  },
+  {
+   "fips": "48467",
+   "name": "Van Zandt",
+   "power_index": 20,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 20,
+   "max_kv": 138
+  },
+  {
+   "fips": "48181",
+   "name": "Grayson",
+   "power_index": 20,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 34,
+   "max_kv": 138
+  },
+  {
+   "fips": "48495",
+   "name": "Winkler",
+   "power_index": 20,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 22,
+   "max_kv": 138
+  },
+  {
+   "fips": "48241",
+   "name": "Jasper",
+   "power_index": 20,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 16,
+   "max_kv": 138
+  },
+  {
+   "fips": "48001",
+   "name": "Anderson",
+   "power_index": 20,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 17,
+   "max_kv": 138
+  },
+  {
+   "fips": "48373",
+   "name": "Polk",
+   "power_index": 20,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 19,
+   "max_kv": 138
+  },
+  {
+   "fips": "48109",
+   "name": "Culberson",
+   "power_index": 20,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 23,
+   "max_kv": 138
+  },
+  {
+   "fips": "48265",
+   "name": "Kerr",
+   "power_index": 19,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 14,
+   "max_kv": 138
+  },
+  {
+   "fips": "48053",
+   "name": "Burnet",
+   "power_index": 17,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 13,
+   "max_kv": 138
+  },
+  {
+   "fips": "48341",
+   "name": "Moore",
+   "power_index": 16,
+   "substations_345kv": 0,
+   "substations_230kv": 1,
+   "substations_115kv": 8,
+   "max_kv": 230
+  },
+  {
+   "fips": "48103",
+   "name": "Crane",
+   "power_index": 15,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 11,
+   "max_kv": 138
+  },
+  {
+   "fips": "48017",
+   "name": "Bailey",
+   "power_index": 15,
+   "substations_345kv": 0,
+   "substations_230kv": 2,
+   "substations_115kv": 4,
+   "max_kv": 230
+  },
+  {
+   "fips": "48465",
+   "name": "Val Verde",
+   "power_index": 15,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 11,
+   "max_kv": 138
+  },
+  {
+   "fips": "48143",
+   "name": "Erath",
+   "power_index": 15,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 11,
+   "max_kv": 138
+  },
+  {
+   "fips": "48483",
+   "name": "Wheeler",
+   "power_index": 14,
+   "substations_345kv": 0,
+   "substations_230kv": 1,
+   "substations_115kv": 7,
+   "max_kv": 230
+  },
+  {
+   "fips": "48325",
+   "name": "Medina",
+   "power_index": 13,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 10,
+   "max_kv": 138
+  },
+  {
+   "fips": "48239",
+   "name": "Jackson",
+   "power_index": 13,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 10,
+   "max_kv": 138
+  },
+  {
+   "fips": "48111",
+   "name": "Dallam",
+   "power_index": 13,
+   "substations_345kv": 0,
+   "substations_230kv": 1,
+   "substations_115kv": 6,
+   "max_kv": 230
+  },
+  {
+   "fips": "48089",
+   "name": "Colorado",
+   "power_index": 13,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 10,
+   "max_kv": 138
+  },
+  {
+   "fips": "48323",
+   "name": "Maverick",
+   "power_index": 13,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 10,
+   "max_kv": 138
+  },
+  {
+   "fips": "48015",
+   "name": "Austin",
+   "power_index": 13,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 10,
+   "max_kv": 138
+  },
+  {
+   "fips": "48057",
+   "name": "Calhoun",
+   "power_index": 12,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 9,
+   "max_kv": 138
+  },
+  {
+   "fips": "48183",
+   "name": "Gregg",
+   "power_index": 12,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 9,
+   "max_kv": 138
+  },
+  {
+   "fips": "48123",
+   "name": "DeWitt",
+   "power_index": 12,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 9,
+   "max_kv": 138
+  },
+  {
+   "fips": "48171",
+   "name": "Gillespie",
+   "power_index": 11,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 8,
+   "max_kv": 138
+  },
+  {
+   "fips": "48067",
+   "name": "Cass",
+   "power_index": 11,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 8,
+   "max_kv": 138
+  },
+  {
+   "fips": "48163",
+   "name": "Frio",
+   "power_index": 11,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 8,
+   "max_kv": 138
+  },
+  {
+   "fips": "48285",
+   "name": "Lavaca",
+   "power_index": 11,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 8,
+   "max_kv": 138
+  },
+  {
+   "fips": "48283",
+   "name": "La Salle",
+   "power_index": 11,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 8,
+   "max_kv": 138
+  },
+  {
+   "fips": "48419",
+   "name": "Shelby",
+   "power_index": 11,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 8,
+   "max_kv": 138
+  },
+  {
+   "fips": "48281",
+   "name": "Lampasas",
+   "power_index": 9,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 7,
+   "max_kv": 138
+  },
+  {
+   "fips": "48407",
+   "name": "San Jacinto",
+   "power_index": 9,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 7,
+   "max_kv": 138
+  },
+  {
+   "fips": "48499",
+   "name": "Wood",
+   "power_index": 8,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 6,
+   "max_kv": 138
+  },
+  {
+   "fips": "48429",
+   "name": "Stephens",
+   "power_index": 8,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 6,
+   "max_kv": 138
+  },
+  {
+   "fips": "48463",
+   "name": "Uvalde",
+   "power_index": 8,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 6,
+   "max_kv": 138
+  },
+  {
+   "fips": "48297",
+   "name": "Live Oak",
+   "power_index": 8,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 6,
+   "max_kv": 138
+  },
+  {
+   "fips": "48271",
+   "name": "Kinney",
+   "power_index": 8,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 6,
+   "max_kv": 138
+  },
+  {
+   "fips": "48299",
+   "name": "Llano",
+   "power_index": 8,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 6,
+   "max_kv": 138
+  },
+  {
+   "fips": "48019",
+   "name": "Bandera",
+   "power_index": 8,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 6,
+   "max_kv": 138
+  },
+  {
+   "fips": "48205",
+   "name": "Hartley",
+   "power_index": 8,
+   "substations_345kv": 0,
+   "substations_230kv": 1,
+   "substations_115kv": 2,
+   "max_kv": 230
+  },
+  {
+   "fips": "48337",
+   "name": "Montague",
+   "power_index": 8,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 6,
+   "max_kv": 138
+  },
+  {
+   "fips": "48457",
+   "name": "Tyler",
+   "power_index": 8,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 6,
+   "max_kv": 138
+  },
+  {
+   "fips": "48363",
+   "name": "Palo Pinto",
+   "power_index": 8,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 6,
+   "max_kv": 138
+  },
+  {
+   "fips": "48493",
+   "name": "Wilson",
+   "power_index": 7,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 5,
+   "max_kv": 138
+  },
+  {
+   "fips": "48365",
+   "name": "Panola",
+   "power_index": 7,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 5,
+   "max_kv": 138
+  },
+  {
+   "fips": "48177",
+   "name": "Gonzales",
+   "power_index": 7,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 5,
+   "max_kv": 138
+  },
+  {
+   "fips": "48445",
+   "name": "Terry",
+   "power_index": 7,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 5,
+   "max_kv": 115
+  },
+  {
+   "fips": "48273",
+   "name": "Kleberg",
+   "power_index": 7,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 5,
+   "max_kv": 138
+  },
+  {
+   "fips": "48127",
+   "name": "Dimmit",
+   "power_index": 5,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 4,
+   "max_kv": 138
+  },
+  {
+   "fips": "48403",
+   "name": "Sabine",
+   "power_index": 5,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 4,
+   "max_kv": 138
+  },
+  {
+   "fips": "48079",
+   "name": "Cochran",
+   "power_index": 5,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 4,
+   "max_kv": 115
+  },
+  {
+   "fips": "48421",
+   "name": "Sherman",
+   "power_index": 5,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 4,
+   "max_kv": 115
+  },
+  {
+   "fips": "48411",
+   "name": "San Saba",
+   "power_index": 5,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 4,
+   "max_kv": 138
+  },
+  {
+   "fips": "48459",
+   "name": "Upshur",
+   "power_index": 5,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 4,
+   "max_kv": 138
+  },
+  {
+   "fips": "48099",
+   "name": "Coryell",
+   "power_index": 5,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 4,
+   "max_kv": 138
+  },
+  {
+   "fips": "48119",
+   "name": "Delta",
+   "power_index": 5,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 4,
+   "max_kv": 138
+  },
+  {
+   "fips": "48051",
+   "name": "Burleson",
+   "power_index": 4,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 3,
+   "max_kv": 138
+  },
+  {
+   "fips": "48405",
+   "name": "San Augustine",
+   "power_index": 4,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 3,
+   "max_kv": 138
+  },
+  {
+   "fips": "48031",
+   "name": "Blanco",
+   "power_index": 4,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 3,
+   "max_kv": 138
+  },
+  {
+   "fips": "48313",
+   "name": "Madison",
+   "power_index": 4,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 3,
+   "max_kv": 138
+  },
+  {
+   "fips": "48319",
+   "name": "Mason",
+   "power_index": 4,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 3,
+   "max_kv": 138
+  },
+  {
+   "fips": "48379",
+   "name": "Rains",
+   "power_index": 4,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 3,
+   "max_kv": 138
+  },
+  {
+   "fips": "48343",
+   "name": "Morris",
+   "power_index": 4,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 3,
+   "max_kv": 138
+  },
+  {
+   "fips": "48247",
+   "name": "Jim Hogg",
+   "power_index": 4,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 3,
+   "max_kv": 138
+  },
+  {
+   "fips": "48399",
+   "name": "Runnels",
+   "power_index": 3,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 2,
+   "max_kv": 138
+  },
+  {
+   "fips": "48047",
+   "name": "Brooks",
+   "power_index": 3,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 2,
+   "max_kv": 138
+  },
+  {
+   "fips": "48507",
+   "name": "Zavala",
+   "power_index": 3,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 2,
+   "max_kv": 138
+  },
+  {
+   "fips": "48087",
+   "name": "Collingsworth",
+   "power_index": 3,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 2,
+   "max_kv": 138
+  },
+  {
+   "fips": "48455",
+   "name": "Trinity",
+   "power_index": 3,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 2,
+   "max_kv": 138
+  },
+  {
+   "fips": "48287",
+   "name": "Lee",
+   "power_index": 3,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 2,
+   "max_kv": 138
+  },
+  {
+   "fips": "48063",
+   "name": "Camp",
+   "power_index": 3,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 2,
+   "max_kv": 138
+  },
+  {
+   "fips": "48229",
+   "name": "Hudspeth",
+   "power_index": 3,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 2,
+   "max_kv": 115
+  },
+  {
+   "fips": "48249",
+   "name": "Jim Wells",
+   "power_index": 3,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 2,
+   "max_kv": 138
+  },
+  {
+   "fips": "48327",
+   "name": "Menard",
+   "power_index": 1,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 1,
+   "max_kv": 138
+  },
+  {
+   "fips": "48131",
+   "name": "Duval",
+   "power_index": 1,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 1,
+   "max_kv": 138
+  },
+  {
+   "fips": "48433",
+   "name": "Stonewall",
+   "power_index": 1,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 1,
+   "max_kv": 138
+  },
+  {
+   "fips": "48007",
+   "name": "Aransas",
+   "power_index": 1,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 1,
+   "max_kv": 138
+  },
+  {
+   "fips": "48169",
+   "name": "Garza",
+   "power_index": 1,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 1,
+   "max_kv": 115
+  },
+  {
+   "fips": "48295",
+   "name": "Lipscomb",
+   "power_index": 1,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 1,
+   "max_kv": 115
+  },
+  {
+   "fips": "48101",
+   "name": "Cottle",
+   "power_index": 1,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 1,
+   "max_kv": 138
+  },
+  {
+   "fips": "48377",
+   "name": "Presidio",
+   "power_index": 1,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 1,
+   "max_kv": 138
+  },
+  {
+   "fips": "48137",
+   "name": "Edwards",
+   "power_index": 1,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 1,
+   "max_kv": 138
+  },
+  {
+   "fips": "48269",
+   "name": "King",
+   "power_index": 0,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 0,
+   "max_kv": 69
+  },
+  {
+   "fips": "48193",
+   "name": "Hamilton",
+   "power_index": 0,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 0,
+   "max_kv": 69
+  },
+  {
+   "fips": "48243",
+   "name": "Jeff Davis",
+   "power_index": 0,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 0,
+   "max_kv": 69
+  },
+  {
+   "fips": "48385",
+   "name": "Real",
+   "power_index": 0,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 0,
+   "max_kv": 69
+  },
+  {
+   "fips": "48345",
+   "name": "Motley",
+   "power_index": 0,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 0,
+   "max_kv": 69
+  },
+  {
+   "fips": "48443",
+   "name": "Terrell",
+   "power_index": 0,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 0,
+   "max_kv": 69
+  },
+  {
+   "fips": "48043",
+   "name": "Brewster",
+   "power_index": 0,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 0,
+   "max_kv": 69
+  },
+  {
+   "fips": "48211",
+   "name": "Hemphill",
+   "power_index": 0,
+   "substations_345kv": 0,
+   "substations_230kv": 0,
+   "substations_115kv": 0,
+   "max_kv": 69
+  }
+ ]
+}
