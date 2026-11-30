@@ -353,7 +353,7 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             href={county ? `/explore/${county.fips}/community` : undefined}
           />
           <ScoreTile
-            title="Community Fit"
+            title="Project Community Fit"
             tone="community"
             score={proposal.community_fit}
             caption="Share of top resident issues this project answers."

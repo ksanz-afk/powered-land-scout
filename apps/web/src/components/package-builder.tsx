@@ -90,7 +90,7 @@ export function PackageBuilder({ pkg, horizonYears }: { pkg: ProposalPackage; ho
 
       <div className="space-y-4 lg:sticky lg:top-20 lg:self-start">
         <div className="rounded-[28px] bg-white p-7 shadow-[0_2px_20px_rgba(0,0,0,0.05)] ring-1 ring-black/5">
-          <p className="text-[15px] font-medium text-muted-foreground">Community Fit</p>
+          <p className="text-[15px] font-medium text-muted-foreground">Project Community Fit</p>
           <p className="mt-3 text-6xl font-semibold tracking-tight">{stats.fit}</p>
           <div className="mt-4 h-2 w-full overflow-hidden rounded-full bg-[var(--viz-community-track)]">
             <div
