@@ -8,6 +8,8 @@
                                                   real parcels -> top candidates for one county
     python run.py enrich-substations inputs/x.json S W N E
                                                   fill substation distance/kV from OSM
+    python run.py enrich-queue inputs/taylor_candidates.json --gis ../../data/ercot/GIS_Report_October2026.xlsx
+                                                  fill county_queue_gw from ERCOT's GIS Report
 
 Candidates are dicts of raw features (see docs/scoring-engine.md). The engine
 filters and scores them; output rows match the `sites` table.
@@ -115,6 +117,29 @@ def build_candidates(shp, fips, substations_cache, out, min_acres, max_km, min_k
     print(f"{len(candidates)} parcels passed the screen; kept top {len(chosen)} in {out}")
 
 
+COUNTY_NAMES = ROOT / "data/census/cb_2023_us_county_20m.dbf"
+
+
+def enrich_queue(paths, gis):
+    """Set county_queue_gw (queued generation, GW) on each candidate from ERCOT's GIS Report."""
+    from sources.ercot_queue import queued_mw_by_county
+    from sources.shapefile_lite import read_dbf
+
+    queued = queued_mw_by_county(gis)
+    names = {r["geoid"]: r["name"] for r in read_dbf(COUNTY_NAMES, ["geoid", "name"]) if r}
+    label = Path(gis).stem.replace("_", " ")
+    for path in paths:
+        rows = json.loads(Path(path).read_text())
+        for c in rows:
+            county = names.get(c["fips"], "").title()
+            c["county_queue_gw"] = round(queued.get(county, 0.0) / 1000, 2)
+            note = f"Grid queue from ERCOT {label}."
+            if note not in c.get("notes", ""):
+                c["notes"] = f"{c.get('notes', '').rstrip()} {note}".strip()
+        Path(path).write_text(json.dumps(rows, indent=2) + "\n")
+        print(f"{path}: {len(rows)} candidates; queue {rows[0]['county_queue_gw'] if rows else '-'} GW")
+
+
 def enrich_substations(path, bbox, min_kv, cache=None):
     from sources.geo import nearest
     from sources.osm_substations import fetch_substations
@@ -147,6 +172,9 @@ if __name__ == "__main__":
     b.add_argument("--min-kv", type=float, default=115)
     b.add_argument("--top", type=int, default=8)
     b.add_argument("--flood", action="store_true", help="look up FEMA flood zones for the shortlist")
+    q = sub.add_parser("enrich-queue")
+    q.add_argument("paths", nargs="+")
+    q.add_argument("--gis", required=True, help="ERCOT GIS Report .xlsx")
     e = sub.add_parser("enrich-substations")
     e.add_argument("path")
     e.add_argument("bbox", nargs=4, type=float, metavar=("S", "W", "N", "E"))
@@ -160,6 +188,8 @@ if __name__ == "__main__":
     elif args.cmd == "build-candidates":
         build_candidates(args.shp, args.fips, args.substations, args.out, args.min_acres,
                          args.max_km, args.min_kv, args.top, args.flood)
+    elif args.cmd == "enrich-queue":
+        enrich_queue(args.paths, args.gis)
     elif args.cmd == "enrich-substations":
         enrich_substations(args.path, args.bbox, args.min_kv, args.cache)
     else:

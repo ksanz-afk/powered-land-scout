@@ -68,7 +68,11 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
       site.substation_kv ? `${site.substation_kv} kV, ${site.nearest_substation_km} km` : verify,
       src("OpenStreetMap power data"),
     ],
-    ["Grid queue congestion", b.grid_congestion?.known ? titleCase(String(b.grid_congestion.value)) : verify, src("Utility / ISO interconnection queue")],
+    [
+      "Grid queue congestion",
+      b.grid_congestion?.known ? `${b.grid_congestion.value} GW of generation queued in ${county.name}` : verify,
+      src(county.state === "TX" ? "ERCOT GIS Report, Oct 2026" : "Interconnection queue"),
+    ],
     ["Fiber", site.fiber_km !== null && site.fiber_km !== undefined ? `${site.fiber_km} km` : verify, src("Carrier route maps")],
     ["Water stress", waterValue, src("WRI Aqueduct / local utility")],
   ];

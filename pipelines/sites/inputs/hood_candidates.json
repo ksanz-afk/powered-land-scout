@@ -11,7 +11,7 @@
     "substation_source": "osm:way/171853245",
     "substation_lat": 32.335437,
     "substation_lng": -97.732226,
-    "county_queue_gw": null,
+    "county_queue_gw": 0.76,
     "land_cover": null,
     "fiber_km": null,
     "water_stress": null,
@@ -20,7 +20,7 @@
     "zoning_label": "Mostly undeveloped (no land-use code; improvements under $250K)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 47438. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "notes": "TxGIO StratMap 2026 parcel 47438. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral. Grid queue from ERCOT GIS Report October2026.",
     "fema_zone": "X"
   },
   {
@@ -35,7 +35,7 @@
     "substation_source": "osm:way/1441691892",
     "substation_lat": 32.392605,
     "substation_lng": -97.68577,
-    "county_queue_gw": null,
+    "county_queue_gw": 0.76,
     "land_cover": null,
     "fiber_km": null,
     "water_stress": null,
@@ -44,7 +44,7 @@
     "zoning_label": "Mostly undeveloped (no land-use code; improvements under $250K)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 103832. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "notes": "TxGIO StratMap 2026 parcel 103832. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral. Grid queue from ERCOT GIS Report October2026.",
     "fema_zone": "X"
   },
   {
@@ -59,7 +59,7 @@
     "substation_source": "osm:way/862801075",
     "substation_lat": 32.338004,
     "substation_lng": -97.733322,
-    "county_queue_gw": null,
+    "county_queue_gw": 0.76,
     "land_cover": null,
     "fiber_km": null,
     "water_stress": null,
@@ -68,7 +68,7 @@
     "zoning_label": "Mostly undeveloped (no land-use code; improvements under $250K)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 93921. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "notes": "TxGIO StratMap 2026 parcel 93921. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral. Grid queue from ERCOT GIS Report October2026.",
     "fema_zone": "X"
   },
   {
@@ -83,7 +83,7 @@
     "substation_source": "osm:way/39683503",
     "substation_lat": 32.297768,
     "substation_lng": -97.78986,
-    "county_queue_gw": null,
+    "county_queue_gw": 0.76,
     "land_cover": null,
     "fiber_km": null,
     "water_stress": null,
@@ -92,7 +92,7 @@
     "zoning_label": "Mostly undeveloped (no land-use code; improvements under $250K)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel r32835. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "notes": "TxGIO StratMap 2026 parcel r32835. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral. Grid queue from ERCOT GIS Report October2026.",
     "fema_zone": "X"
   },
   {
@@ -107,7 +107,7 @@
     "substation_source": "osm:way/39683503",
     "substation_lat": 32.297768,
     "substation_lng": -97.78986,
-    "county_queue_gw": null,
+    "county_queue_gw": 0.76,
     "land_cover": null,
     "fiber_km": null,
     "water_stress": null,
@@ -116,7 +116,7 @@
     "zoning_label": "Mostly undeveloped (no land-use code; improvements under $250K)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 111918. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "notes": "TxGIO StratMap 2026 parcel 111918. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral. Grid queue from ERCOT GIS Report October2026.",
     "fema_zone": "X"
   },
   {
@@ -131,7 +131,7 @@
     "substation_source": "osm:way/171853245",
     "substation_lat": 32.335437,
     "substation_lng": -97.732226,
-    "county_queue_gw": null,
+    "county_queue_gw": 0.76,
     "land_cover": null,
     "fiber_km": null,
     "water_stress": null,
@@ -140,7 +140,7 @@
     "zoning_label": "Mostly undeveloped (no land-use code; improvements under $250K)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 47431. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "notes": "TxGIO StratMap 2026 parcel 47431. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral. Grid queue from ERCOT GIS Report October2026.",
     "fema_zone": "X"
   },
   {
@@ -155,7 +155,7 @@
     "substation_source": "osm:way/1441691892",
     "substation_lat": 32.392605,
     "substation_lng": -97.68577,
-    "county_queue_gw": null,
+    "county_queue_gw": 0.76,
     "land_cover": null,
     "fiber_km": null,
     "water_stress": null,
@@ -164,7 +164,7 @@
     "zoning_label": "Mostly undeveloped (no land-use code; improvements under $250K)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 106354. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "notes": "TxGIO StratMap 2026 parcel 106354. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral. Grid queue from ERCOT GIS Report October2026.",
     "fema_zone": "X"
   },
   {
@@ -179,7 +179,7 @@
     "substation_source": "osm:way/862801075",
     "substation_lat": 32.338004,
     "substation_lng": -97.733322,
-    "county_queue_gw": null,
+    "county_queue_gw": 0.76,
     "land_cover": null,
     "fiber_km": null,
     "water_stress": null,
@@ -188,7 +188,7 @@
     "zoning_label": "Mostly undeveloped (no land-use code; improvements under $250K)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 46042. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "notes": "TxGIO StratMap 2026 parcel 46042. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral. Grid queue from ERCOT GIS Report October2026.",
     "fema_zone": "X"
   }
 ]

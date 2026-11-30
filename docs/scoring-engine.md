@@ -35,7 +35,7 @@ candidate parcels ──> features (power, land, fiber, water, hazard, zoning)
 |---|---|---|---|---|
 | Power proximity | 25% | `nearest_substation_km` | Closer (≤1 km best, 15 km = 0) | OSM substations (working); HIFLD to cross-check |
 | Power capacity | 20% | `substation_kv` | Higher voltage (345 kV+ best) | OSM `voltage` tag |
-| Grid congestion | 5% | `county_queue_gw` | Less queued capacity in the county | LBNL Queued Up |
+| Grid congestion | 5% | `county_queue_gw` | Less queued capacity in the county | ERCOT GIS Report (Texas); LBNL Queued Up elsewhere |
 | Land size | 15% | `acres` | Larger (250+ acres best) | State parcel data (TxGIO etc.) |
 | Land suitability | 5% | `land_cover` | Developed / barren / grassland | USGS NLCD |
 | Fiber | 10% | `fiber_km` | Closer to fiber | FCC National Broadband Map (proxy) |
