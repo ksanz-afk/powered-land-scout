@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 
-import { ConcernBox } from "@/components/concern-box";
+import { LearnHeader } from "@/components/learn-tabs";
 import { readMinutes, topicStyle, TopicTile } from "@/components/learn-topic";
 import { getCounties, getCounty, getEducation } from "@/lib/data";
 import type { EducationContent } from "@/lib/types";
@@ -30,19 +30,10 @@ export default async function LearnCountyPage(props: PageProps<"/learn/[fips]">)
 
   return (
     <div className="mx-auto max-w-5xl space-y-14">
-      <header className="space-y-3">
-        <Link href="/learn" className="text-sm text-muted-foreground hover:text-foreground">
-          ← Learn
-        </Link>
-        <p className="text-sm font-medium text-muted-foreground">
-          {county.name}, {county.state}
-        </p>
-        <h1 className="text-5xl font-semibold leading-tight">Learning center</h1>
-        <p className="max-w-2xl text-lg leading-relaxed text-foreground/75">
-          Plain-language guides to what a data center would mean here, and a place to ask questions or tell the county
-          what you&rsquo;d like to see.
-        </p>
-      </header>
+      <LearnHeader
+        county={county}
+        intro="Plain-language guides to what a data center would mean here, and what to ask before one is built."
+      />
 
       {featured ? (
         <section className="space-y-5">
@@ -56,20 +47,6 @@ export default async function LearnCountyPage(props: PageProps<"/learn/[fips]">)
           ) : null}
         </section>
       ) : null}
-
-      <ConcernBox
-        fips={fips}
-        countyName={county.name}
-        explainers={items.map(({ id, slug, title, concern, dek, body, topic, keywords }) => ({
-          id,
-          slug: slug ?? id,
-          title,
-          concern,
-          body: dek ?? body,
-          topic,
-          keywords,
-        }))}
-      />
     </div>
   );
 }

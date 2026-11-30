@@ -256,5 +256,308 @@
         ]
       }
     ]
+  },
+  {
+    "id": "edu-48221-water",
+    "slug": "water-and-lake-granbury",
+    "fips": "48221",
+    "topic": "water",
+    "title": "Data centers and Hood County's water",
+    "concern": "Will a data center take our water?",
+    "dek": "How much water these campuses really need, what's been proposed here, and what to ask for in writing.",
+    "sections": [
+      {
+        "heading": "Where data center water goes",
+        "paragraphs": [
+          "Computers turn electricity into heat. Most data center water use comes from evaporative cooling, where cooling towers evaporate water to carry that heat away and the lost water is replaced continuously. A closed-loop or air-cooled system instead circulates the same coolant through sealed pipes and releases heat to the air, so after the initial fill it needs only occasional top-ups."
+        ]
+      },
+      {
+        "heading": "What's been proposed here",
+        "paragraphs": [
+          "Eight data centers covering more than 7,600 acres have been proposed in Hood County. Reported water needs vary widely. The largest, Comanche Circle, was reported to need about 95 million gallons for its initial fill plus 150,000 gallons a day; the developer later said its three projects combined would use less than 50,000 gallons a day. A local water utility denied one project's water request.",
+          "Many proposals didn't say how much water they would use. Five of seven omitted water estimates, and six didn't name a water source."
+        ]
+      },
+      {
+        "heading": "What the county now requires",
+        "paragraphs": [
+          "In March 2026, commissioners unanimously required data center applicants to disclose where their water would come from and how much power they would use."
+        ]
+      },
+      {
+        "heading": "What it means for a project here",
+        "paragraphs": [
+          "The leading project proposed in this tool would use closed-loop cooling. Its planning estimate is about 671 million gallons a year less than an evaporative design, roughly what 6,100 households use in a year, and it commits to a public, real-time water-use dashboard."
+        ]
+      }
+    ],
+    "ask": [
+      "Will the campus use closed-loop or air cooling, and will that be written into an enforceable agreement?",
+      "How much water does the initial fill and yearly top-up need, and from which source?",
+      "Will metered water use be published, and how often?"
+    ],
+    "keywords": [
+      "water",
+      "lake",
+      "granbury",
+      "brazos",
+      "paluxy",
+      "aquifer",
+      "well",
+      "wells",
+      "drought",
+      "cooling",
+      "supply",
+      "gallons"
+    ],
+    "sources": [
+      {
+        "label": "Texas Tribune, Jun 2, 2026",
+        "url": "https://www.texastribune.org/2026/06/02/texas-data-centers-hood-county-local-control-rural-water-power/"
+      }
+    ],
+    "is_sample": false,
+    "body": "How much water these campuses really need, what's been proposed here, and what to ask for in writing."
+  },
+  {
+    "id": "edu-48221-noise",
+    "slug": "noise",
+    "fips": "48221",
+    "topic": "noise",
+    "title": "Noise: what to know, and what to ask for",
+    "concern": "Will it be loud?",
+    "dek": "Granbury has lived with an industrial computing site before. Here's what drives noise, and how a project can limit it.",
+    "sections": [
+      {
+        "heading": "What Granbury has already been through",
+        "paragraphs": [
+          "In October 2024, a residents' group sued the operator of a bitcoin mine at the Wolf Hollow gas plant over the constant roar of fans used to cool its computers. The suit alleges hearing loss, migraines, tinnitus and vertigo among neighbors. Those claims are allegations in an ongoing case."
+        ]
+      },
+      {
+        "heading": "Where the noise comes from",
+        "paragraphs": [
+          "Any large computing site makes noise mainly from cooling fans, chillers and backup generators. How loud it is at a neighbor's property depends on design: the type of cooling, whether equipment is enclosed, how far it sits from homes, and whether there are sound walls or berms."
+        ]
+      },
+      {
+        "heading": "What a project can commit to",
+        "paragraphs": [
+          "Useful commitments are specific and measurable: a maximum noise level at the property line, day and night; continuous monitoring with public results; setbacks from homes; and sound walls and low-noise fans along residential edges.",
+          "The leading project proposed in this tool includes sound walls and low-noise cooling on residential edges, estimated at $4 million."
+        ]
+      }
+    ],
+    "ask": [
+      "What is the maximum noise level at the property line, day and night, and how will it be measured?",
+      "Will noise monitoring be continuous and public?",
+      "How far will equipment sit from the nearest homes, and what will block the sound?",
+      "How often will backup generators run for testing, and at what hours?"
+    ],
+    "keywords": [
+      "noise",
+      "loud",
+      "sound",
+      "hum",
+      "fans",
+      "generator",
+      "generators",
+      "decibel",
+      "bitcoin",
+      "mine",
+      "quiet"
+    ],
+    "sources": [
+      {
+        "label": "Earthjustice, Oct 2024",
+        "url": "https://earthjustice.org/press/2024/granbury-residents-sue-local-bitcoin-mine-over-health-threatening-noise-pollution"
+      }
+    ],
+    "is_sample": false,
+    "body": "Granbury has lived with an industrial computing site before. Here's what drives noise, and how a project can limit it."
+  },
+  {
+    "id": "edu-48221-power",
+    "slug": "power-and-the-grid",
+    "fips": "48221",
+    "topic": "energy_costs",
+    "title": "Power, the grid and your bill",
+    "concern": "Will it strain the grid or raise my bill?",
+    "dek": "Texas changed the rules for very large power users in 2025. Here's what that means for a campus here.",
+    "sections": [
+      {
+        "heading": "How much power we're talking about",
+        "paragraphs": [
+          "Requests to connect to the Texas grid have surged. ERCOT has received requests totaling about 439 gigawatts, roughly five times the state's peak demand, and most come from data centers. One Hood County proposal, Comanche Circle, was described as up to 3 gigawatts, with an on-site gas plant plus power from the grid."
+        ]
+      },
+      {
+        "heading": "What the 2025 state law changed",
+        "paragraphs": [
+          "Texas Senate Bill 6, signed in June 2025, sets rules for users of 75 megawatts or more. It requires them to help pay the cost of connecting to the grid, and lets the grid operator require them to cut their use, or switch to their own backup power, during grid emergencies. The goal is that households aren't left carrying the cost or the risk."
+        ]
+      },
+      {
+        "heading": "What to look for in a project",
+        "paragraphs": [
+          "A project can bring its own generation, agree to reduce use during peak demand, and pay for the grid upgrades it needs. Each of those affects reliability and bills, so they belong in writing."
+        ]
+      }
+    ],
+    "ask": [
+      "Where will the power come from: the grid, an on-site plant, or both?",
+      "Will you cut your use during grid emergencies, and how quickly?",
+      "Who pays for new lines and substations?",
+      "If there's an on-site gas plant, what are its air permits and noise limits?"
+    ],
+    "keywords": [
+      "power",
+      "electric",
+      "electricity",
+      "grid",
+      "bill",
+      "bills",
+      "rates",
+      "outage",
+      "ercot",
+      "gas",
+      "plant",
+      "energy"
+    ],
+    "sources": [
+      {
+        "label": "Texas Tribune, Jun 2, 2026",
+        "url": "https://www.texastribune.org/2026/06/02/texas-data-centers-hood-county-local-control-rural-water-power/"
+      },
+      {
+        "label": "Texas SB 6 (2025), bill text",
+        "url": "https://capitol.texas.gov/tlodocs/89R/billtext/pdf/SB00006H.pdf"
+      }
+    ],
+    "is_sample": false,
+    "body": "Texas changed the rules for very large power users in 2025. Here's what that means for a campus here."
+  },
+  {
+    "id": "edu-48221-local-control",
+    "slug": "what-the-county-can-decide",
+    "fips": "48221",
+    "topic": "local_control",
+    "title": "What the county can and can't decide",
+    "concern": "Can the county stop it?",
+    "dek": "Texas counties have far less say over land use than cities. Here's what Hood County has tried, and which tools still work.",
+    "sections": [
+      {
+        "heading": "Why counties have limited power",
+        "paragraphs": [
+          "Unlike cities, Texas counties generally can't zone land, so they can't simply rule out a data center in a given area. Nearly half of planned Texas data centers are in unincorporated areas, where county rules are the main local check."
+        ]
+      },
+      {
+        "heading": "What Hood County has tried",
+        "paragraphs": [
+          "In February 2026, commissioners twice rejected a moratorium on new data centers, 3–2, after a state senator warned counties lack the authority to pass one. In March 2026, they unanimously required water and power disclosures and cut allowed building footprints from 50% to 10% of a property.",
+          "In October 2026, commissioners rejected a settlement on Comanche Circle that offered setbacks, cooling methods, light limits and road repairs, 3–1, and unanimously denied the developer's permit appeal. The dissenting commissioner argued for more talks, saying the county had been offered concessions it couldn't otherwise regulate."
+        ]
+      },
+      {
+        "heading": "Tools that still work",
+        "paragraphs": [
+          "Because counties can't require many protections by rule, the strongest ones come from written agreements a developer signs: development agreements or community benefits agreements with specific, enforceable terms and public reporting. Disclosure rules, permit conditions and road-use agreements also help."
+        ]
+      }
+    ],
+    "ask": [
+      "Will you sign an enforceable agreement covering water, noise, lighting and roads?",
+      "How will compliance be reported, and what happens if you miss a commitment?",
+      "Will you meet with residents before filing for permits?"
+    ],
+    "keywords": [
+      "stop",
+      "block",
+      "zoning",
+      "moratorium",
+      "county",
+      "commissioners",
+      "vote",
+      "permit",
+      "law",
+      "control",
+      "lawsuit",
+      "agreement"
+    ],
+    "sources": [
+      {
+        "label": "Texas Tribune, Feb 10, 2026",
+        "url": "https://www.texastribune.org/2026/02/10/texas-hood-county-rejects-data-center-development-pause-ai/"
+      },
+      {
+        "label": "Texas Tribune, Jun 2, 2026",
+        "url": "https://www.texastribune.org/2026/06/02/texas-data-centers-hood-county-local-control-rural-water-power/"
+      },
+      {
+        "label": "Texas Public Radio, Oct 13, 2026",
+        "url": "https://www.tpr.org/news/2026-10-13/hood-county-rejects-comanche-circle-data-center-settlement-permit-appeal"
+      }
+    ],
+    "is_sample": false,
+    "body": "Texas counties have far less say over land use than cities. Here's what Hood County has tried, and which tools still work."
+  },
+  {
+    "id": "edu-48221-roads",
+    "slug": "roads-and-traffic",
+    "fips": "48221",
+    "topic": "infrastructure",
+    "title": "Trucks, traffic and rural roads",
+    "concern": "What about traffic on our roads?",
+    "dek": "Construction traffic is temporary, but road wear isn't. Here's how to plan for it.",
+    "sections": [
+      {
+        "heading": "What to expect",
+        "paragraphs": [
+          "Building a campus brings heavy equipment, concrete trucks and deliveries for several years. One Hood County proposal reported a construction workforce peaking around 2,000 people. Once a campus is running, traffic drops to staff commutes and occasional deliveries."
+        ]
+      },
+      {
+        "heading": "Road-use agreements",
+        "paragraphs": [
+          "Counties can negotiate agreements that set truck routes and hours and require the developer to repair damage, sometimes backed by a bond. Road repairs were among the concessions offered in the Comanche Circle settlement."
+        ]
+      },
+      {
+        "heading": "What a project can commit to",
+        "paragraphs": [
+          "One project proposed in this tool includes an annual county road-repair fund, estimated at $1 million a year, and a construction traffic plan that keeps trucks off residential roads."
+        ]
+      }
+    ],
+    "ask": [
+      "Which roads will construction traffic use, and at what hours?",
+      "Will you sign a road-use and repair agreement with the county, backed by a bond?",
+      "Will you fund upgrades at intersections near the site?"
+    ],
+    "keywords": [
+      "road",
+      "roads",
+      "traffic",
+      "truck",
+      "trucks",
+      "highway",
+      "intersection",
+      "dust",
+      "commute"
+    ],
+    "sources": [
+      {
+        "label": "Texas Tribune, Jun 2, 2026",
+        "url": "https://www.texastribune.org/2026/06/02/texas-data-centers-hood-county-local-control-rural-water-power/"
+      },
+      {
+        "label": "Texas Public Radio, Oct 13, 2026",
+        "url": "https://www.tpr.org/news/2026-10-13/hood-county-rejects-comanche-circle-data-center-settlement-permit-appeal"
+      }
+    ],
+    "is_sample": false,
+    "body": "Construction traffic is temporary, but road wear isn't. Here's how to plan for it."
   }
 ]

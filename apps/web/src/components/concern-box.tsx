@@ -137,7 +137,7 @@ export function ConcernBox({ fips, countyName, explainers }: { fips: string; cou
               .
             </div>
           ) : null}
-          <p className="text-xs text-muted-foreground">Answers come from the guides above, not a live chatbot.</p>
+          <p className="text-xs text-muted-foreground">Answers come from the guides in the Learning center, not a live chatbot.</p>
         </div>
       ) : (
         <form className="mt-5 space-y-4" onSubmit={submit}>

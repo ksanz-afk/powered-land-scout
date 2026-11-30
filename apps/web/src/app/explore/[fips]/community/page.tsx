@@ -18,6 +18,7 @@ import {
 import { pct, titleCase } from "@/lib/format";
 import { communityScore } from "@/lib/scores";
 
+import { HoodEvidence } from "./hood-evidence";
 import { TaylorCommunity } from "./taylor-community";
 
 export async function generateMetadata(props: PageProps<"/explore/[fips]/community">): Promise<Metadata> {
@@ -46,6 +47,7 @@ export default async function CommunityPage(props: PageProps<"/explore/[fips]/co
         <TaylorCommunity signals={signals} issues={issues} score={score} />
       ) : (
         <>
+          {fips === "48221" ? <HoodEvidence /> : null}
           <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.4fr]">
             <div>
               <ScoreTile
@@ -55,9 +57,11 @@ export default async function CommunityPage(props: PageProps<"/explore/[fips]/co
                 caption={
                   !sentiment
                     ? "Not analyzed yet."
-                    : sentiment.signal_count === 0
-                      ? "Sample estimate until public signals are collected. 50 is balanced; higher is more supportive."
-                      : `Based on ${sentiment.signal_count} public signals. 50 is balanced; higher is more supportive.`
+                    : sentiment.basis
+                      ? `${sentiment.basis} 50 is balanced; higher is more supportive.`
+                      : sentiment.signal_count === 0
+                        ? "Sample estimate until public signals are collected. 50 is balanced; higher is more supportive."
+                        : `Based on ${sentiment.signal_count} public signals. 50 is balanced; higher is more supportive.`
                 }
               />
             </div>
