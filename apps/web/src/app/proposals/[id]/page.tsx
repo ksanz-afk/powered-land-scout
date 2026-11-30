@@ -286,6 +286,12 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             substationKm={site?.nearest_substation_km ?? null}
             categories={selected.map((o) => o.category)}
             commitments={proposal.commitments}
+            acres={site?.acres ?? null}
+            firstPowerMonth={t.first_power_month}
+            fullBuildMonth={t.full_build_month}
+            permanentJobs={e.jobs.permanent}
+            localTaxMusd={e.annual_musd.local_tax}
+            waterHouseholds={e.local_equivalents.find((q) => q.label.includes("water"))?.value ?? null}
           />
                 </Fold>
         <Fold title="Try a different package" hint="Toggle commitments and see fit, cost and payback change">
