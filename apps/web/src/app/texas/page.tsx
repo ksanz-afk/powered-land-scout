@@ -4,18 +4,32 @@ import Link from "next/link";
 import { Panel } from "@/components/section";
 import { StateMap } from "@/components/state-map";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { getCounties } from "@/lib/data";
+import { VerdictPill } from "@/components/verdict-card";
+import { getAllCountySummaries } from "@/lib/county-summary";
 import statewide from "@/data/fixtures/state_48_power.json";
 import { POWER_RAMP as RAMP } from "@/lib/ramp";
 
 export const metadata: Metadata = { title: "Texas power scan" };
 
-type Row = { fips: string; name: string; power_index: number; substations_345kv: number; substations_230kv: number; substations_115kv: number; max_kv: number };
+type Row = {
+  fips: string;
+  name: string;
+  power_index: number;
+  pop_density: number;
+  metro: boolean;
+  substations_345kv: number;
+  substations_230kv: number;
+  substations_115kv: number;
+  max_kv: number;
+};
 
 export default async function TexasPage() {
   const rows = statewide.counties as Row[];
-  const explorable = (await getCounties()).map((c) => c.fips);
-  const strong = rows.filter((r) => r.power_index >= 60).length;
+  const analyzed = (await getAllCountySummaries()).filter((c) => c.county.state === "TX");
+  const explorable = analyzed.map((c) => c.county.fips);
+  const rank = (fips: string) => rows.find((r) => r.fips === fips)?.power_index;
+  const next = rows.filter((r) => !r.metro && !explorable.includes(r.fips)).slice(0, 15);
+  const metros = rows.filter((r) => r.metro).length;
 
   return (
     <div className="space-y-12">
@@ -23,8 +37,8 @@ export default async function TexasPage() {
         <p className="text-sm font-medium text-muted-foreground">Statewide scan</p>
         <h1 className="max-w-3xl text-5xl font-semibold leading-[1.05]">Where is the powered land in Texas?</h1>
         <p className="max-w-2xl text-lg text-muted-foreground">
-          All 254 counties screened for high-voltage substations, the first filter before any parcel work. Darker
-          counties have more 345 kV and 230 kV substations.
+          Every county ranked on grid access: how many high-voltage substations it has. It&rsquo;s a first screen
+          before looking at individual parcels. Darker counties have more.
         </p>
       </header>
 
@@ -39,8 +53,8 @@ export default async function TexasPage() {
           <div className="grid gap-px overflow-hidden rounded-[28px] bg-black/5 ring-1 ring-black/5 sm:grid-cols-3">
             {[
               { k: "Counties screened", v: rows.length.toLocaleString() },
-              { k: "Substations analyzed", v: statewide.substations.toLocaleString() },
-              { k: "Counties with strong power (60+)", v: strong.toLocaleString() },
+              { k: "Substations mapped", v: statewide.substations.toLocaleString() },
+              { k: "Counties analyzed parcel by parcel", v: analyzed.length.toLocaleString() },
             ].map((s) => (
               <div key={s.k} className="bg-white p-6">
                 <p className="text-sm text-muted-foreground">{s.k}</p>
@@ -50,49 +64,84 @@ export default async function TexasPage() {
           </div>
           <StateMap geojsonUrl="/data/state_48_power.geojson" explorable={explorable} />
           <div className="flex flex-wrap items-center gap-3 text-xs text-muted-foreground">
-            <span>Power index</span>
+            <span>Grid access</span>
             {RAMP.map(([v, c], i) => (
               <span key={v} className="inline-flex items-center gap-1.5">
                 <span className="h-3 w-6 rounded-sm" style={{ background: c }} aria-hidden />
                 {i === RAMP.length - 1 ? `${v}+` : `${v}-${RAMP[i + 1][0] - 1}`}
               </span>
             ))}
+            <span className="inline-flex items-center gap-1.5">
+              <span className="h-3 w-6 rounded-sm ring-2 ring-[#1d1d1f] ring-inset" aria-hidden />
+              Analyzed parcel by parcel
+            </span>
           </div>
-          <Panel title="Top counties" subtitle="Highest power index. Explorable counties link to their full analysis.">
+          <section className="space-y-4">
+            <div>
+              <h2 className="text-2xl font-semibold">Analyzed so far</h2>
+              <p className="mt-1 text-sm text-muted-foreground">
+                Counties we&rsquo;ve scored parcel by parcel. The Energy Score rates the best actual sites; grid access
+                rates the county as a whole.
+              </p>
+            </div>
+            <div className="grid gap-4 sm:grid-cols-2">
+              {analyzed.map((c) => (
+                <Link
+                  key={c.county.fips}
+                  href={`/explore/${c.county.fips}`}
+                  className="group rounded-[24px] bg-white p-6 shadow-[0_2px_20px_rgba(0,0,0,0.05)] ring-1 ring-black/5 transition hover:shadow-[0_8px_40px_rgba(0,0,0,0.08)]"
+                >
+                  <div className="flex items-start justify-between gap-3">
+                    <p className="text-lg font-semibold">{c.county.name}</p>
+                    <VerdictPill verdict={c.verdict} />
+                  </div>
+                  <dl className="mt-4 grid grid-cols-2 gap-3 text-sm">
+                    <div>
+                      <dt className="text-muted-foreground">Energy Score</dt>
+                      <dd className="mt-0.5 text-2xl font-semibold tabular-nums">{c.energy ?? "—"}</dd>
+                    </div>
+                    <div>
+                      <dt className="text-muted-foreground">Grid access</dt>
+                      <dd className="mt-0.5 text-2xl font-semibold tabular-nums">{rank(c.county.fips) ?? "—"}</dd>
+                    </div>
+                  </dl>
+                  <p className="mt-4 text-sm font-medium text-foreground/70 group-hover:text-foreground">Explore →</p>
+                </Link>
+              ))}
+            </div>
+          </section>
+          <Panel
+            title="Where to look next"
+            subtitle={`Highest grid access among counties we haven't analyzed yet. ${metros} metro cores (over 1,000 people per square mile) are left out: few large open parcels.`}
+          >
             <Table>
               <TableHeader>
                 <TableRow>
                   <TableHead>County</TableHead>
-                  <TableHead className="text-right">Power index</TableHead>
+                  <TableHead className="text-right">Grid access</TableHead>
                   <TableHead className="text-right">345 kV+</TableHead>
                   <TableHead className="text-right">230 kV+</TableHead>
-                  <TableHead className="text-right">115 kV+</TableHead>
+                  <TableHead className="text-right">People / sq mi</TableHead>
                 </TableRow>
               </TableHeader>
               <TableBody>
-                {rows.slice(0, 15).map((r) => (
+                {next.map((r) => (
                   <TableRow key={r.fips}>
-                    <TableCell>
-                      {explorable.includes(r.fips) ? (
-                        <Link href={`/explore/${r.fips}`} className="font-medium hover:underline">
-                          {r.name} County →
-                        </Link>
-                      ) : (
-                        `${r.name} County`
-                      )}
-                    </TableCell>
+                    <TableCell>{r.name} County</TableCell>
                     <TableCell className="text-right tabular-nums font-semibold">{r.power_index}</TableCell>
                     <TableCell className="text-right tabular-nums">{r.substations_345kv}</TableCell>
                     <TableCell className="text-right tabular-nums">{r.substations_230kv}</TableCell>
-                    <TableCell className="text-right tabular-nums">{r.substations_115kv}</TableCell>
+                    <TableCell className="text-right tabular-nums">{r.pop_density.toLocaleString()}</TableCell>
                   </TableRow>
                 ))}
               </TableBody>
             </Table>
           </Panel>
           <p className="text-xs text-muted-foreground">
-            Screening index from OpenStreetMap substations (&copy; OpenStreetMap contributors, ODbL) and US Census
-            county boundaries. Coverage in OpenStreetMap varies by area; this flags where to look, not available capacity.
+            Grid access ranks counties from 0 to 100 (100 = the most high-voltage substations in Texas, weighted
+            toward 345 kV), from OpenStreetMap substations (&copy; OpenStreetMap contributors, ODbL). Population
+            density from Census 2024 estimates. OpenStreetMap coverage varies by area; this flags where to look, not
+            available capacity.
           </p>
         </>
       )}
