@@ -1316,6 +1316,100 @@
     "is_sample": false
   },
   {
+    "id": "site-47157-05009700008",
+    "fips": "47157",
+    "name": "249-acre tract",
+    "lat": 35.04029208108108,
+    "lng": -90.15824513513512,
+    "acres": 249,
+    "nearest_substation_km": 1.2,
+    "substation_kv": 500,
+    "substation_lat": 35.050782,
+    "substation_lng": -90.154482,
+    "est_available_mw": 500,
+    "fiber_km": null,
+    "water_risk": "low",
+    "zoning": "Land use not mapped",
+    "score": 87,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 1.2,
+        "normalized": 0.98,
+        "weight": 0.25,
+        "points": 24.5,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 500,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 249,
+        "normalized": 0.998,
+        "weight": 0.15,
+        "points": 15.0,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": 0.0,
+        "normalized": 1.0,
+        "weight": 0.1,
+        "points": 10.0,
+        "known": true
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      }
+    },
+    "confidence": 0.75,
+    "notes": "City of Memphis tax parcel 05009700008; land use from OpenStreetMap. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber not yet sourced, so it counts as neutral. Water stress from WRI Aqueduct 4.0 (HydroBASINS level 6).",
+    "is_sample": false
+  },
+  {
     "id": "site-48441-48739",
     "fips": "48441",
     "name": "Fm 2404",
@@ -1407,6 +1501,382 @@
     },
     "confidence": 1.0,
     "notes": "TxGIO StratMap 2026 parcel 48739. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Grid queue from ERCOT GIS Report October2026. Water stress from WRI Aqueduct 4.0 (HydroBASINS level 6). Fiber distance to the nearest FCC fiber-served census block (proxy).",
+    "is_sample": false
+  },
+  {
+    "id": "site-47157-D020900195",
+    "fips": "47157",
+    "name": "149-acre tract",
+    "lat": 35.17827255555555,
+    "lng": -89.74730339999998,
+    "acres": 149,
+    "nearest_substation_km": 0.4,
+    "substation_kv": 500,
+    "substation_lat": 35.174708,
+    "substation_lng": -89.745267,
+    "est_available_mw": 500,
+    "fiber_km": null,
+    "water_risk": "low",
+    "zoning": "Meadow or pasture (OpenStreetMap)",
+    "score": 86,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 0.4,
+        "normalized": 1.0,
+        "weight": 0.25,
+        "points": 25.0,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 500,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 149,
+        "normalized": 0.798,
+        "weight": 0.15,
+        "points": 12.0,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": "grassland",
+        "normalized": 0.8,
+        "weight": 0.05,
+        "points": 4.0,
+        "known": true
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": 0.0,
+        "normalized": 1.0,
+        "weight": 0.1,
+        "points": 10.0,
+        "known": true
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": "agricultural",
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": true
+      }
+    },
+    "confidence": 0.85,
+    "notes": "City of Memphis tax parcel D020900195; land use from OpenStreetMap. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber not yet sourced, so it counts as neutral. Water stress from WRI Aqueduct 4.0 (HydroBASINS level 6).",
+    "is_sample": false
+  },
+  {
+    "id": "site-47157-07708500003",
+    "fips": "47157",
+    "name": "187-acre tract",
+    "lat": 34.99906870132015,
+    "lng": -90.04285865346476,
+    "acres": 187,
+    "nearest_substation_km": 0.6,
+    "substation_kv": 500,
+    "substation_lat": 34.99598,
+    "substation_lng": -90.048671,
+    "est_available_mw": 500,
+    "fiber_km": null,
+    "water_risk": "low",
+    "zoning": "Land use not mapped",
+    "score": 86,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 0.6,
+        "normalized": 1.0,
+        "weight": 0.25,
+        "points": 25.0,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 500,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 187,
+        "normalized": 0.874,
+        "weight": 0.15,
+        "points": 13.1,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": 0.0,
+        "normalized": 1.0,
+        "weight": 0.1,
+        "points": 10.0,
+        "known": true
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      }
+    },
+    "confidence": 0.75,
+    "notes": "City of Memphis tax parcel 07708500003; land use from OpenStreetMap. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber not yet sourced, so it counts as neutral. Water stress from WRI Aqueduct 4.0 (HydroBASINS level 6).",
+    "is_sample": false
+  },
+  {
+    "id": "site-47157-D020900248C",
+    "fips": "47157",
+    "name": "445-acre tract",
+    "lat": 35.18889537059765,
+    "lng": -89.73765586232638,
+    "acres": 445,
+    "nearest_substation_km": 1.7,
+    "substation_kv": 500,
+    "substation_lat": 35.174708,
+    "substation_lng": -89.745267,
+    "est_available_mw": 500,
+    "fiber_km": null,
+    "water_risk": "low",
+    "zoning": "Land use not mapped",
+    "score": 86,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 1.7,
+        "normalized": 0.93,
+        "weight": 0.25,
+        "points": 23.2,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 500,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 445,
+        "normalized": 1.0,
+        "weight": 0.15,
+        "points": 15.0,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": 0.0,
+        "normalized": 1.0,
+        "weight": 0.1,
+        "points": 10.0,
+        "known": true
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      }
+    },
+    "confidence": 0.75,
+    "notes": "City of Memphis tax parcel D020900248C; land use from OpenStreetMap. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber not yet sourced, so it counts as neutral. Water stress from WRI Aqueduct 4.0 (HydroBASINS level 6).",
+    "is_sample": false
+  },
+  {
+    "id": "site-47157-05010000020",
+    "fips": "47157",
+    "name": "671-acre tract",
+    "lat": 35.03700493203883,
+    "lng": -90.14312091262133,
+    "acres": 671,
+    "nearest_substation_km": 1.8,
+    "substation_kv": 500,
+    "substation_lat": 35.050782,
+    "substation_lng": -90.154482,
+    "est_available_mw": 500,
+    "fiber_km": null,
+    "water_risk": "low",
+    "zoning": "Farmland (OpenStreetMap)",
+    "score": 86,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 1.8,
+        "normalized": 0.92,
+        "weight": 0.25,
+        "points": 23.0,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 500,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 671,
+        "normalized": 1.0,
+        "weight": 0.15,
+        "points": 15.0,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": "agriculture",
+        "normalized": 0.7,
+        "weight": 0.05,
+        "points": 3.5,
+        "known": true
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": 0.0,
+        "normalized": 1.0,
+        "weight": 0.1,
+        "points": 10.0,
+        "known": true
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": "agricultural",
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": true
+      }
+    },
+    "confidence": 0.85,
+    "notes": "City of Memphis tax parcel 05010000020; land use from OpenStreetMap. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber not yet sourced, so it counts as neutral. Water stress from WRI Aqueduct 4.0 (HydroBASINS level 6).",
     "is_sample": false
   },
   {
@@ -1504,36 +1974,36 @@
     "is_sample": true
   },
   {
-    "id": "site-47157-a",
+    "id": "site-47157-D010700057",
     "fips": "47157",
-    "name": "South Memphis Industrial Tract",
-    "lat": 35.06,
-    "lng": -89.97,
-    "acres": 210,
-    "nearest_substation_km": 2.0,
-    "substation_kv": 161,
-    "substation_lat": null,
-    "substation_lng": null,
-    "est_available_mw": 100,
-    "fiber_km": 1.0,
+    "name": "216-acre tract",
+    "lat": 35.37708442723733,
+    "lng": -89.81507236264588,
+    "acres": 216,
+    "nearest_substation_km": 1.4,
+    "substation_kv": 500,
+    "substation_lat": 35.38594,
+    "substation_lng": -89.803512,
+    "est_available_mw": 500,
+    "fiber_km": null,
     "water_risk": "low",
-    "zoning": "Heavy industrial (illustrative)",
-    "score": 84,
+    "zoning": "Land use not mapped",
+    "score": 85,
     "score_breakdown": {
       "power_proximity": {
         "label": "Distance to substation",
-        "value": 2.0,
-        "normalized": 0.9,
+        "value": 1.4,
+        "normalized": 0.96,
         "weight": 0.25,
-        "points": 22.5,
+        "points": 24.0,
         "known": true
       },
       "power_capacity": {
         "label": "Substation voltage",
-        "value": 161,
-        "normalized": 0.7,
+        "value": 500,
+        "normalized": 1.0,
         "weight": 0.2,
-        "points": 14.0,
+        "points": 20.0,
         "known": true
       },
       "grid_congestion": {
@@ -1546,56 +2016,150 @@
       },
       "land_size": {
         "label": "Parcel size",
-        "value": 210,
-        "normalized": 0.92,
+        "value": 216,
+        "normalized": 0.932,
         "weight": 0.15,
-        "points": 13.8,
+        "points": 14.0,
         "known": true
       },
       "land_suitability": {
         "label": "Land cover",
-        "value": "developed",
-        "normalized": 1.0,
+        "value": null,
+        "normalized": 0.5,
         "weight": 0.05,
-        "points": 5.0,
-        "known": true
+        "points": 2.5,
+        "known": false
       },
       "fiber": {
         "label": "Distance to fiber",
-        "value": 1.0,
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": 0.0,
         "normalized": 1.0,
         "weight": 0.1,
         "points": 10.0,
         "known": true
       },
-      "water": {
-        "label": "Water stress",
-        "value": 1.0,
-        "normalized": 0.85,
-        "weight": 0.1,
-        "points": 8.5,
-        "known": true
-      },
       "hazard": {
         "label": "Flood risk",
-        "value": "moderate",
-        "normalized": 0.6,
-        "weight": 0.05,
-        "points": 3.0,
-        "known": true
-      },
-      "zoning": {
-        "label": "Zoning",
-        "value": "industrial",
+        "value": "minimal",
         "normalized": 1.0,
         "weight": 0.05,
         "points": 5.0,
         "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
       }
     },
-    "confidence": 0.95,
-    "notes": "Illustrative sample parcel. Location and features are placeholders until the source pipelines run.",
-    "is_sample": true
+    "confidence": 0.75,
+    "notes": "City of Memphis tax parcel D010700057; land use from OpenStreetMap. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber not yet sourced, so it counts as neutral. Water stress from WRI Aqueduct 4.0 (HydroBASINS level 6).",
+    "is_sample": false
+  },
+  {
+    "id": "site-47157-05009700004",
+    "fips": "47157",
+    "name": "576-acre tract",
+    "lat": 35.0328244390244,
+    "lng": -90.1547080487805,
+    "acres": 576,
+    "nearest_substation_km": 2.0,
+    "substation_kv": 500,
+    "substation_lat": 35.050782,
+    "substation_lng": -90.154482,
+    "est_available_mw": 500,
+    "fiber_km": null,
+    "water_risk": "low",
+    "zoning": "Land use not mapped",
+    "score": 85,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 2.0,
+        "normalized": 0.9,
+        "weight": 0.25,
+        "points": 22.5,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 500,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 576,
+        "normalized": 1.0,
+        "weight": 0.15,
+        "points": 15.0,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": 0.0,
+        "normalized": 1.0,
+        "weight": 0.1,
+        "points": 10.0,
+        "known": true
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      }
+    },
+    "confidence": 0.75,
+    "notes": "City of Memphis tax parcel 05009700004; land use from OpenStreetMap. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber not yet sourced, so it counts as neutral. Water stress from WRI Aqueduct 4.0 (HydroBASINS level 6).",
+    "is_sample": false
   },
   {
     "id": "site-48441-1093719",
@@ -1689,6 +2253,100 @@
     },
     "confidence": 1.0,
     "notes": "TxGIO StratMap 2026 parcel 1093719. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Grid queue from ERCOT GIS Report October2026. Water stress from WRI Aqueduct 4.0 (HydroBASINS level 6). Fiber distance to the nearest FCC fiber-served census block (proxy).",
+    "is_sample": false
+  },
+  {
+    "id": "site-47157-05002000001C",
+    "fips": "47157",
+    "name": "160-acre tract",
+    "lat": 35.081998036257325,
+    "lng": -90.07830861637437,
+    "acres": 160,
+    "nearest_substation_km": 0.5,
+    "substation_kv": 161,
+    "substation_lat": 35.085959,
+    "substation_lng": -90.081448,
+    "est_available_mw": 100,
+    "fiber_km": null,
+    "water_risk": "low",
+    "zoning": "Industrial land (OpenStreetMap)",
+    "score": 84,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 0.5,
+        "normalized": 1.0,
+        "weight": 0.25,
+        "points": 25.0,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 161,
+        "normalized": 0.7,
+        "weight": 0.2,
+        "points": 14.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 160,
+        "normalized": 0.82,
+        "weight": 0.15,
+        "points": 12.3,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": "developed",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": 0.0,
+        "normalized": 1.0,
+        "weight": 0.1,
+        "points": 10.0,
+        "known": true
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": "industrial",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      }
+    },
+    "confidence": 0.85,
+    "notes": "City of Memphis tax parcel 05002000001C; land use from OpenStreetMap. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber not yet sourced, so it counts as neutral. Water stress from WRI Aqueduct 4.0 (HydroBASINS level 6).",
     "is_sample": false
   },
   {
@@ -1963,100 +2621,6 @@
       "zoning": {
         "label": "Zoning",
         "value": "mixed",
-        "normalized": 0.5,
-        "weight": 0.05,
-        "points": 2.5,
-        "known": true
-      }
-    },
-    "confidence": 0.95,
-    "notes": "Illustrative sample parcel. Location and features are placeholders until the source pipelines run.",
-    "is_sample": true
-  },
-  {
-    "id": "site-47157-b",
-    "fips": "47157",
-    "name": "North Shelby Parcel",
-    "lat": 35.25,
-    "lng": -89.9,
-    "acres": 120,
-    "nearest_substation_km": 6.5,
-    "substation_kv": 161,
-    "substation_lat": null,
-    "substation_lng": null,
-    "est_available_mw": 100,
-    "fiber_km": 3.4,
-    "water_risk": "low",
-    "zoning": "Agricultural (illustrative)",
-    "score": 67,
-    "score_breakdown": {
-      "power_proximity": {
-        "label": "Distance to substation",
-        "value": 6.5,
-        "normalized": 0.51,
-        "weight": 0.25,
-        "points": 12.8,
-        "known": true
-      },
-      "power_capacity": {
-        "label": "Substation voltage",
-        "value": 161,
-        "normalized": 0.7,
-        "weight": 0.2,
-        "points": 14.0,
-        "known": true
-      },
-      "grid_congestion": {
-        "label": "Grid queue congestion",
-        "value": null,
-        "normalized": 0.5,
-        "weight": 0.05,
-        "points": 2.5,
-        "known": false
-      },
-      "land_size": {
-        "label": "Parcel size",
-        "value": 120,
-        "normalized": 0.74,
-        "weight": 0.15,
-        "points": 11.1,
-        "known": true
-      },
-      "land_suitability": {
-        "label": "Land cover",
-        "value": "agriculture",
-        "normalized": 0.7,
-        "weight": 0.05,
-        "points": 3.5,
-        "known": true
-      },
-      "fiber": {
-        "label": "Distance to fiber",
-        "value": 3.4,
-        "normalized": 0.7,
-        "weight": 0.1,
-        "points": 7.0,
-        "known": true
-      },
-      "water": {
-        "label": "Water stress",
-        "value": 1.0,
-        "normalized": 0.85,
-        "weight": 0.1,
-        "points": 8.5,
-        "known": true
-      },
-      "hazard": {
-        "label": "Flood risk",
-        "value": "minimal",
-        "normalized": 1.0,
-        "weight": 0.05,
-        "points": 5.0,
-        "known": true
-      },
-      "zoning": {
-        "label": "Zoning",
-        "value": "agricultural",
         "normalized": 0.5,
         "weight": 0.05,
         "points": 2.5,

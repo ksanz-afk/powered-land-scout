@@ -4,8 +4,9 @@ Quotes may skip text with an ellipsis ("…" or "..."); each part must appear in
 original, in order, with exact wording, case and punctuation (whitespace is normalized).
 
     python verify_quotes.py inputs/taylor-reviewed.json ../../data/reddit/abilene-1pf0ac8.json
+    python verify_quotes.py inputs/shelby-reviewed.json ../../data/reddit/memphis-*.json
 
-The thread file is the Reddit thread saved as .json from a browser (kept in data/, not committed).
+Thread files are Reddit threads saved as .json from a browser (kept in data/, not committed).
 """
 import json
 import re
@@ -50,9 +51,11 @@ def is_verbatim(quote, body):
     return True, None
 
 
-def main(case_path, thread_path):
+def main(case_path, *thread_paths):
     case = json.load(open(case_path))
-    bodies = comment_bodies(json.load(open(thread_path)))
+    bodies = {}
+    for path in thread_paths:
+        bodies.update(comment_bodies(json.load(open(path))))
     failures = checked = 0
     for row in case["records"]:
         cid = re.search(r"/comment/([a-z0-9]+)/", row["source_url"]).group(1)
@@ -75,4 +78,4 @@ def main(case_path, thread_path):
 
 
 if __name__ == "__main__":
-    sys.exit(main(sys.argv[1], sys.argv[2]))
+    sys.exit(main(sys.argv[1], *sys.argv[2:]))

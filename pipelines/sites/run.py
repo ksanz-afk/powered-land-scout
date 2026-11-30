@@ -54,16 +54,28 @@ def score(paths):
         print(f"  excluded {e['id']}: {', '.join(e['reasons'])}")
 
 
-def build_candidates(shp, fips, substations_cache, out, min_acres, max_km, min_kv, top, flood=False):
-    """Real parcels -> scored candidate features for one county (top N kept)."""
+def build_candidates(shp, fips, substations_cache, out, min_acres, max_km, min_kv, top, flood=False, landuse=None):
+    """Real parcels -> scored candidate features for one county (top N kept).
+
+    `shp` is a TxGIO parcel shapefile, or a Memphis tax-parcel GeoJSON with `landuse`
+    (an Overpass land-use response) for Shelby County, TN."""
     from sources.geo import nearest
     from sources.osm_substations import parse_overpass
-    from sources.txgio_parcels import load_parcels
+    if str(shp).endswith(".geojson"):
+        from sources.memphis_parcels import load_parcels as memphis_parcels
+
+        parcels = memphis_parcels(shp, min_acres, landuse)
+        source = "City of Memphis tax parcel {pid}; land use from OpenStreetMap"
+    else:
+        from sources.txgio_parcels import load_parcels
+
+        parcels = load_parcels(shp, min_acres)
+        source = "TxGIO StratMap 2026 parcel {pid}"
 
     config = load_config()
     subs = parse_overpass(json.loads(Path(substations_cache).read_text()))
     candidates = []
-    for p in load_parcels(shp, min_acres):
+    for p in parcels:
         hit = nearest(p["lat"], p["lng"], subs, min_kv=min_kv)
         if not hit or hit[0] > max_km:
             continue
@@ -89,7 +101,7 @@ def build_candidates(shp, fips, substations_cache, out, min_acres, max_km, min_k
             "zoning_label": use.get("label") or "Unknown land use",
             "protected_land": False,
             "is_sample": False,
-            "notes": (f"TxGIO StratMap 2026 parcel {p['prop_id']}. Substation from OpenStreetMap. "
+            "notes": (f"{source.format(pid=p['prop_id'])}. Substation from OpenStreetMap. "
                       + ("Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral."
                          if flood else "Fiber, water stress and flood risk not yet sourced, so they count as neutral.")),
         })
@@ -238,6 +250,7 @@ if __name__ == "__main__":
     b.add_argument("--min-kv", type=float, default=115)
     b.add_argument("--top", type=int, default=8)
     b.add_argument("--flood", action="store_true", help="look up FEMA flood zones for the shortlist")
+    b.add_argument("--landuse", help="Overpass land-use response (for parcel GeoJSON without land-use codes)")
     q = sub.add_parser("enrich-queue")
     q.add_argument("paths", nargs="+")
     q.add_argument("--gis", required=True, help="ERCOT GIS Report .xlsx")
@@ -258,7 +271,7 @@ if __name__ == "__main__":
         score(args.paths)
     elif args.cmd == "build-candidates":
         build_candidates(args.shp, args.fips, args.substations, args.out, args.min_acres,
-                         args.max_km, args.min_kv, args.top, args.flood)
+                         args.max_km, args.min_kv, args.top, args.flood, args.landuse)
     elif args.cmd == "enrich-queue":
         enrich_queue(args.paths, args.gis)
     elif args.cmd == "enrich-water":

@@ -13,15 +13,15 @@
   },
   {
     "fips": "47157",
-    "support_share": 0.25,
-    "oppose_share": 0.6,
-    "signal_count": 0,
+    "support_share": 0.35714285714285715,
+    "oppose_share": 0.5,
+    "signal_count": 14,
     "top_concerns": [
-      "air quality",
-      "noise",
-      "energy costs"
+      "health",
+      "water",
+      "jobs"
     ],
-    "is_sample": true
+    "is_sample": false
   },
   {
     "fips": "53025",

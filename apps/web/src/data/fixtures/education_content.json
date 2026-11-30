@@ -18,15 +18,6 @@
     "slug": "53025-1"
   },
   {
-    "id": "edu-47157-1",
-    "fips": "47157",
-    "topic": "health",
-    "title": "On-site power and local air quality",
-    "body": "If a site plans to run generators, ask what fuel they would burn, how often they would run and where you can read the air permit.",
-    "is_sample": true,
-    "slug": "47157-1"
-  },
-  {
     "id": "edu-48441-cooling",
     "fips": "48441",
     "topic": "water",
@@ -559,5 +550,211 @@
     ],
     "is_sample": false,
     "body": "Construction traffic is temporary, but road wear isn't. Here's how to plan for it."
+  },
+  {
+    "id": "edu-47157-air",
+    "slug": "gas-turbines-and-air",
+    "fips": "47157",
+    "topic": "health",
+    "title": "Gas turbines and the air we breathe",
+    "concern": "Is the data center polluting our air?",
+    "dek": "Why on-site gas turbines are the biggest air question for a data center, what happened at Colossus, and what to ask for instead.",
+    "sections": [
+      {
+        "heading": "Why turbines matter",
+        "paragraphs": [
+          "Some data centers make their own electricity on site by burning natural gas in turbines, usually because they want power faster than the grid can deliver it. Gas turbines release nitrogen oxides, which form smog, along with other pollutants. Near homes, that becomes a health question, not just a climate one."
+        ]
+      },
+      {
+        "heading": "What happened at Colossus",
+        "paragraphs": [
+          "xAI announced its Colossus supercomputer in Memphis in June 2024. In April 2025, aerial imaging showed 35 gas turbines at the site, more than double what had been disclosed. The Shelby County Health Department permitted 15 turbines in July 2025.",
+          "A NASA analysis cited by TIME found nitrogen dioxide in the area rose about 3% after xAI arrived. In April 2026, the NAACP sued xAI under the Clean Air Act over the turbines."
+        ]
+      },
+      {
+        "heading": "What a project can commit to",
+        "paragraphs": [
+          "The cleanest option is no on-site combustion at all: power from the grid, with batteries for backup. Independent air monitoring near the site, published online, lets neighbors see the numbers for themselves.",
+          "Both projects proposed in this tool commit to no on-site combustion generation, with grid power and battery backup, estimated at $12 million. One also funds independent air-quality monitoring."
+        ]
+      }
+    ],
+    "ask": [
+      "Will the campus burn any fuel on site, including for backup? How many hours a year?",
+      "Will you fund independent air monitoring near the site and publish the results?",
+      "What permits will you need, and when are the public hearings?"
+    ],
+    "keywords": [
+      "air",
+      "pollution",
+      "polluting",
+      "turbine",
+      "turbines",
+      "smog",
+      "asthma",
+      "breathe",
+      "breathing",
+      "emissions",
+      "gas",
+      "health",
+      "smell",
+      "boxtown",
+      "westwood",
+      "nox"
+    ],
+    "sources": [
+      {
+        "label": "SELC, May 2026",
+        "url": "https://www.selc.org/news/inside-memphis-fight-against-xai/"
+      }
+    ],
+    "is_sample": false,
+    "body": "Why on-site gas turbines are the biggest air question for a data center, what happened at Colossus, and what to ask for instead."
+  },
+  {
+    "id": "edu-47157-jobs",
+    "slug": "data-center-jobs",
+    "fips": "47157",
+    "topic": "jobs",
+    "title": "Where data center jobs come from",
+    "concern": "Will the jobs go to people who live here?",
+    "dek": "Data centers bring a burst of construction work and a small permanent staff. Who gets hired depends on what's written down.",
+    "sections": [
+      {
+        "heading": "Two phases of hiring",
+        "paragraphs": [
+          "Construction lasts a few years and brings the most jobs. For a 180 MW campus like the one proposed in southwest Memphis, the planning estimate is about 900 workers at the peak. Once running, a much smaller permanent staff operates it: about 63 roles in the planning estimate."
+        ]
+      },
+      {
+        "heading": "Who gets hired",
+        "paragraphs": [
+          "Many permanent roles are skilled trades: electricians, technicians, mechanical and controls specialists. Without local training, employers recruit from elsewhere, which is why some residents say the jobs have gone to newcomers.",
+          "Local-hiring targets with public reporting, and apprenticeships with local colleges, are the commitments that change that. Both projects proposed in this tool include them."
+        ]
+      }
+    ],
+    "ask": [
+      "How many permanent jobs, in which roles, and at what pay?",
+      "What share of hires will be local, and will you report it publicly?",
+      "Will you fund apprenticeships with local colleges and high schools?"
+    ],
+    "keywords": [
+      "job",
+      "jobs",
+      "hire",
+      "hiring",
+      "employ",
+      "employment",
+      "work",
+      "training",
+      "transplants",
+      "local",
+      "pay"
+    ],
+    "sources": [],
+    "is_sample": false,
+    "body": "Data centers bring a burst of construction work and a small permanent staff. Who gets hired depends on what's written down."
+  },
+  {
+    "id": "edu-47157-power",
+    "slug": "power-and-your-bill",
+    "fips": "47157",
+    "topic": "energy_costs",
+    "title": "Power, the grid and your bill",
+    "concern": "Will a data center raise my power bill?",
+    "dek": "A campus can use as much power as a small city. Here's how to keep the cost off residents' bills.",
+    "sections": [
+      {
+        "heading": "Where Memphis power comes from",
+        "paragraphs": [
+          "Memphis Light, Gas and Water buys its electricity from the Tennessee Valley Authority. A large data center adds demand to that same system, so how it connects, and who pays for new lines and substations, matters to every customer."
+        ]
+      },
+      {
+        "heading": "Keeping costs off residents",
+        "paragraphs": [
+          "A project can pay the full cost of the grid upgrades it needs, accept a large-load rate so residential customers don't absorb its costs, and cut its use during peak demand when the utility asks.",
+          "One project proposed in this tool commits to the first two."
+        ]
+      },
+      {
+        "heading": "Outages are a separate question",
+        "paragraphs": [
+          "Residents have asked whether data centers cause local outages. Outages in tree-heavy neighborhoods with above-ground lines often come from storms and wind. Grid capacity is a real long-term question, which is why paying for upgrades belongs in writing."
+        ]
+      }
+    ],
+    "ask": [
+      "Will you pay the full cost of the grid upgrades you need?",
+      "Will you take a large-load rate so residential rates don't rise to cover you?",
+      "Will you cut your use during peak demand, and how quickly?"
+    ],
+    "keywords": [
+      "power",
+      "electric",
+      "electricity",
+      "grid",
+      "bill",
+      "bills",
+      "rates",
+      "outage",
+      "outages",
+      "mlgw",
+      "tva",
+      "energy"
+    ],
+    "sources": [],
+    "is_sample": false,
+    "body": "A campus can use as much power as a small city. Here's how to keep the cost off residents' bills."
+  },
+  {
+    "id": "edu-47157-water",
+    "slug": "water-and-the-aquifer",
+    "fips": "47157",
+    "topic": "water",
+    "title": "Data centers and the aquifer",
+    "concern": "Will it use up our drinking water?",
+    "dek": "Memphis drinks from deep underground. Here's how cooling choices affect it, and what to ask.",
+    "sections": [
+      {
+        "heading": "Memphis's water",
+        "paragraphs": [
+          "Memphis gets its drinking water from groundwater, pumped from aquifers deep below the city. That's why residents and advocacy groups watch closely how much a data center would draw, and from where."
+        ]
+      },
+      {
+        "heading": "Cooling choices",
+        "paragraphs": [
+          "Most data center water use comes from evaporative cooling, which evaporates water to carry heat away and needs constant replacement. A closed-loop or air-cooled design circulates the same coolant through sealed pipes and needs only occasional top-ups. Some campuses also use treated wastewater instead of drinking water."
+        ]
+      },
+      {
+        "heading": "What a project can commit to",
+        "paragraphs": [
+          "The southwest Memphis project proposed in this tool would use closed-loop cooling. Its planning estimate is about 525 million gallons a year less than an evaporative design, roughly what 4,800 households use in a year."
+        ]
+      }
+    ],
+    "ask": [
+      "Will the campus use closed-loop or air cooling?",
+      "Where will the water come from: the aquifer, or treated wastewater?",
+      "Will metered water use be published?"
+    ],
+    "keywords": [
+      "water",
+      "aquifer",
+      "drinking",
+      "gallons",
+      "wells",
+      "cooling",
+      "supply",
+      "wastewater"
+    ],
+    "sources": [],
+    "is_sample": false,
+    "body": "Memphis drinks from deep underground. Here's how cooling choices affect it, and what to ask."
   }
 ]

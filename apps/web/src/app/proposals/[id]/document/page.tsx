@@ -57,10 +57,14 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
     ? `${waterRiskLabel(site)} (baseline stress ${b.water.value} of 5)`
     : verify;
   const siteRows: [string, string, string][] = [
-    ["Parcel", site.name, src(county.state === "TX" ? "County appraisal district (TxGIO)" : "County parcel records")],
+    [
+      "Parcel",
+      site.name,
+      src(county.state === "TX" ? "County appraisal district (TxGIO)" : county.state === "TN" ? "City of Memphis tax parcels" : "County parcel records"),
+    ],
     ["Site area", `${site.acres?.toLocaleString() ?? "—"} acres`, src("Parcel record")],
     ["Coordinates", `${site.lat.toFixed(5)}, ${site.lng.toFixed(5)}`, src("Parcel centroid")],
-    ["Current land use", site.zoning ?? "—", src("Appraisal land-use code")],
+    ["Current land use", site.zoning ?? "—", src(county.state === "TX" ? "Appraisal land-use code" : "OpenStreetMap land use")],
     ["Land cover", b.land_suitability?.known ? titleCase(String(b.land_suitability.value)) : verify, src("Land-cover screen")],
     ["Flood hazard", b.hazard?.known ? `${titleCase(String(b.hazard.value))} (outside mapped floodplain)` : verify, src("FEMA NFHL")],
     [
