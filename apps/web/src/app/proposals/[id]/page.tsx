@@ -89,11 +89,12 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
   const next = () => ++counter;
   // Only pair a quote with a commitment when the quote's own words raise that topic;
   // the topic tag covers the whole comment, which the short excerpt may not show.
-  const voices: { sig: (typeof signals)[number]; answer: string }[] = [];
+  const voices: { sig: (typeof signals)[number]; answer: string[] }[] = [];
   for (const sig of [...signals].sort((a, b) => Number(b.stance_on_dc === "oppose") - Number(a.stance_on_dc === "oppose"))) {
-    const answer = selected.find((o) => o.category === sig.topic)?.commitment;
+    const matches = selected.filter((o) => o.category === sig.topic).map((o) => o.commitment);
+    const answer = matches.length ? matches : undefined;
     const words = TOPIC_WORDS[sig.topic];
-    if (!answer || !words?.test(sig.excerpt) || voices.some((v) => v.sig.topic === sig.topic)) continue;
+    if (!answer || !words?.test(sig.quote ?? sig.excerpt) || voices.some((v) => v.sig.topic === sig.topic)) continue;
     voices.push({ sig, answer });
     if (voices.length === 2) break;
   }
@@ -218,7 +219,7 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
           <div className="grid gap-5 md:grid-cols-2">
             {voices.map(({ sig, answer }) => (
               <figure key={sig.id} className="flex flex-col rounded-[28px] bg-white p-7 shadow-[0_2px_20px_rgba(0,0,0,0.05)] ring-1 ring-black/5">
-                <blockquote className="flex-1 text-xl leading-snug">&ldquo;{sig.excerpt}&rdquo;</blockquote>
+                <blockquote className="flex-1 text-lg leading-snug">&ldquo;{sig.quote ?? sig.excerpt}&rdquo;</blockquote>
                 <figcaption className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5">
                     <span
@@ -237,7 +238,7 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
                 </figcaption>
                 {answer ? (
                   <p className="mt-4 rounded-2xl bg-[var(--viz-community-track)] px-4 py-3 text-sm">
-                    <span className="font-medium">This project answers with:</span> {answer}
+                    <span className="font-medium">This project answers with:</span> {answer.join("; ")}
                   </p>
                 ) : null}
               </figure>

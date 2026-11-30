@@ -46,7 +46,11 @@ export default async function LearnCountyPage(props: PageProps<"/learn/[fips]">)
           </nav>
           <div className="space-y-6">
             {articles.map((a) => (
-              <ExplainerArticle key={a.id} item={a} signals={signals.filter((s) => a.responds_to?.includes(s.id))} />
+              <ExplainerArticle
+                key={a.id}
+                item={a}
+                signals={(a.responds_to ?? []).flatMap((id) => signals.filter((s) => s.id === id))}
+              />
             ))}
           </div>
         </>

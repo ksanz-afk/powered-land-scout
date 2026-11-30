@@ -33,20 +33,25 @@
     "points": [
       "Evaporative cooling towers lose water as vapor and need constant top-ups. That is where most data center water use comes from.",
       "Closed-loop and air-cooled designs recirculate coolant in sealed pipes. They need occasional top-ups, not a constant draw.",
+      "Many closed loops circulate water mixed with glycol, an antifreeze. Either way the loop is sealed, so top-ups are small compared with evaporative towers.",
+      "Residents have heard very different numbers, from “less water per year than a single household” to “about 10 million gallons a year.” Metered, published figures would settle it.",
       "The trade-off is electricity: on hot days, fans and chillers work harder, so a closed-loop campus uses more power than an evaporative one.",
       "For the Taylor County proposal, the planning estimate is about 875 million gallons a year saved compared with evaporative cooling, roughly what 8,000 households use in a year.",
       "Abilene's Lake Fort Phantom Hill and Hubbard Creek Lake together held 41% of their available capacity in November 2026."
     ],
     "ask": [
       "Will the campus use closed-loop or air cooling, and will that be written into the development agreement?",
-      "How much water does the initial fill and yearly top-up need, and from which source?",
+      "How much water does the initial fill and yearly top-up need, from which source, and will you publish metered figures?",
       "Will water use be reported publicly, and how often?",
       "Where will the extra electricity come from, and who pays for it?"
     ],
     "responds_to": [
-      "sig-48441-reviewed-10",
       "sig-48441-reviewed-12",
-      "sig-48441-reviewed-01"
+      "sig-48441-reviewed-09",
+      "sig-48441-reviewed-10",
+      "sig-48441-reviewed-01",
+      "sig-48441-reviewed-03",
+      "sig-48441-reviewed-04"
     ],
     "keywords": [
       "water",
@@ -79,6 +84,7 @@
     "points": [
       "Construction employment depends on campus size. The planning estimate for a 300 MW campus here is about 1,500 workers at peak.",
       "Permanent staff is much smaller: about 105 roles at full build in the planning estimate, many of them skilled trades.",
+      "Residents raise both sides: some say high-paying jobs went to locals, others say many jobs went to people who moved in. Local-hiring targets with public reporting address both.",
       "Worker spending and new tax revenue can support other local jobs, but those effects vary by project and are harder to measure.",
       "Training pipelines matter: 12 people from the Abilene region completed a 15-week data-center operator course at Texas State Technical College in June 2026."
     ],
@@ -91,7 +97,8 @@
       "sig-48441-reviewed-09",
       "sig-48441-reviewed-02",
       "sig-48441-reviewed-03",
-      "sig-48441-reviewed-04"
+      "sig-48441-reviewed-04",
+      "sig-48441-reviewed-06"
     ],
     "keywords": [
       "job",
@@ -135,7 +142,9 @@
       "Will you share hiring timelines so the city and landlords can plan?"
     ],
     "responds_to": [
-      "sig-48441-reviewed-13"
+      "sig-48441-reviewed-13",
+      "sig-48441-reviewed-09",
+      "sig-48441-reviewed-01"
     ],
     "keywords": [
       "rent",
