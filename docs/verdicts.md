@@ -12,6 +12,6 @@ Code: `apps/web/src/lib/verdict.ts`. Shown on each county overview and the compa
 
 Each verdict lists its reasons in plain language. Public-record flags and events live in `counties.context` (migration 0006) with a source link for every event.
 
-**Contrast case:** Taylor County (Pursue) vs Hood County (Not now). Both have strong grid access (Taylor 80, Hood 73 of 100) and strong Energy Scores (Taylor 89, Hood 92); Hood's record includes a rejected settlement that offered setbacks, cooling methods, light limits and road repairs.
+**Contrast case:** Taylor County (Pursue) vs Hood County (Not now). Both have strong grid access (Taylor 80, Hood 73 of 100) and strong Energy Scores (Taylor 89, Hood 93); Hood's record includes a rejected settlement that offered setbacks, cooling methods, light limits and road repairs.
 
 **"Not now" is a risk forecast, not a ban.** It means building here, as usually done, means a fight. Shelby County is the real-world test: the data reads Not now, xAI built Colossus anyway, and the public record since shows protests, a permit appeal and a Clean Air Act lawsuit.
