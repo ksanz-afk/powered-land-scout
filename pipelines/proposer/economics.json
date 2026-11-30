@@ -1,0 +1,39 @@
+{
+  "version": "v0",
+  "notes": "Planning assumptions for illustrative proposals, not quotes or market data. Ranges show typical spread. Replace with developer, utility and appraisal data before any real use.",
+  "capacity": {
+    "mw_per_acre": 0.75,
+    "min_mw": 20,
+    "round_to_mw": 10,
+    "phase1_share": 0.4,
+    "source": "Campus density rule of thumb (~0.5-1 MW of IT load per acre); capped by the substation-voltage power proxy."
+  },
+  "capex": {
+    "building_musd_per_mw": 11.0,
+    "building_range": [9.0, 13.0],
+    "substation_musd": 25.0,
+    "line_musd_per_km": 3.0,
+    "land_usd_per_acre": {"TX": 4000, "WA": 20000, "TN": 40000, "VA": 1000000, "default": 25000},
+    "source": "Shell, core and electrical/mechanical fit-out per MW of IT load (excludes servers); substation and high-voltage line costs vary widely with distance and utility requirements."
+  },
+  "revenue": {
+    "lease_usd_per_kw_month": 140,
+    "lease_range": [110, 180],
+    "opex_share_of_revenue": 0.25,
+    "source": "Wholesale powered-shell lease to a hyperscale or AI tenant; power is passed through to the tenant and excluded."
+  },
+  "local": {
+    "tax_share_of_capex_per_year": 0.012,
+    "construction_jobs_peak_per_mw": 5,
+    "permanent_jobs_per_mw": 0.35,
+    "source": "Local tax shown before any abatement. Jobs from typical campus staffing; actual numbers depend on the tenant."
+  },
+  "timeline_months": {
+    "site_control": 6,
+    "studies_permits": {"TX": 12, "default": 18},
+    "phase1_construction": 18,
+    "phase2_construction": 24,
+    "source": "Indicative durations. Interconnection studies often set the critical path; unzoned Texas counties usually permit faster."
+  },
+  "horizon_years": 10
+}

@@ -1,8 +1,9 @@
 import unittest
 
-from proposer import community_fit, load_playbook, pick_issues, propose
+from proposer import community_fit, load_economics, load_playbook, pick_issues, project_timeline, propose
 
 COUNTY = {"fips": "00001", "name": "Test County", "state": "TX"}
+VA = {"fips": "00002", "name": "Other County", "state": "VA"}
 ISSUES = [
     {"id": "i1", "fips": "00001", "issue": "Water supply", "category": "water", "salience": 0.9, "is_sample": False},
     {"id": "i2", "fips": "00001", "issue": "Roads", "category": "infrastructure", "salience": 0.6, "is_sample": False},
@@ -12,7 +13,8 @@ ISSUES = [
 
 def site(id_, score, water="low"):
     return {"id": id_, "fips": "00001", "name": f"Parcel {id_}", "score": score, "substation_kv": 345,
-            "nearest_substation_km": 2.0, "acres": 300, "water_risk": water, "is_sample": False}
+            "nearest_substation_km": 2.0, "acres": 300, "water_risk": water, "est_available_mw": 300,
+            "is_sample": False}
 
 
 class ProposerTests(unittest.TestCase):
@@ -47,6 +49,32 @@ class ProposerTests(unittest.TestCase):
     def test_community_fit_is_share_of_top_issue_salience(self):
         self.assertEqual(community_fit(ISSUES[:2], ISSUES), round(100 * 1.5 / 1.8))
         self.assertEqual(pick_issues(ISSUES, 0), ISSUES[:2])
+
+
+class EconomicsTests(unittest.TestCase):
+    def setUp(self):
+        self.out = propose([COUNTY], [site("site-a", 90)], ISSUES, [], load_playbook())[0]
+        self.e = self.out["economics"]
+
+    def test_capacity_is_limited_by_land_and_power(self):
+        self.assertEqual(self.e["it_capacity_mw"], 220)  # 300 acres x 0.75, rounded down to 10
+
+    def test_capex_parts_add_up(self):
+        c = self.e["capex_musd"]
+        self.assertAlmostEqual(c["building"] + c["power"] + c["land"] + c["community"], c["total"], delta=0.2)
+
+    def test_community_costs_follow_commitments(self):
+        self.assertEqual(len(self.e["commitment_costs"]), len(self.out["commitments"]))
+        self.assertGreater(self.e["community_investment_musd"], 0)
+
+    def test_texas_permits_faster_than_elsewhere(self):
+        econ = load_economics()
+        tx = project_timeline(COUNTY, 220, 90, econ)["first_power_month"]
+        va = project_timeline(VA, 220, 90, econ)["first_power_month"]
+        self.assertLess(tx, va)
+
+    def test_risks_include_interconnection(self):
+        self.assertTrue(any("Interconnection" in r["risk"] for r in self.out["risks"]))
 
 
 if __name__ == "__main__":

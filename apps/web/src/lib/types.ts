@@ -92,6 +92,29 @@ export type CommunityIssue = {
 
 export type ProposalStatus = "draft" | "ready" | "archived";
 
+export type ProposalEconomics = {
+  it_capacity_mw: number;
+  phase1_mw: number;
+  capex_musd: { total: number; building: number; power: number; land: number; community: number };
+  annual_musd: { revenue: number; operating_cost: number; community: number; ebitda: number; local_tax: number };
+  payback_years: number | null;
+  community_investment_musd: number;
+  community_share_of_revenue_pct: number;
+  horizon_years: number;
+  jobs: { construction_peak: number; permanent: number };
+  commitment_costs: { commitment: string; upfront_musd: number; annual_musd: number }[];
+  basis: string;
+  assumptions: string[];
+};
+
+export type ProposalTimeline = {
+  phases: { phase: string; start_month: number; end_month: number }[];
+  first_power_month: number;
+  full_build_month: number;
+};
+
+export type ProposalRisk = { risk: string; mitigation: string };
+
 export type Proposal = {
   id: string;
   site_id: string;
@@ -101,6 +124,9 @@ export type Proposal = {
   commitments: string[];
   rationale: string[];
   community_fit: number;
+  economics: ProposalEconomics;
+  timeline: ProposalTimeline;
+  risks: ProposalRisk[];
   status: ProposalStatus;
   is_sample: boolean;
 };

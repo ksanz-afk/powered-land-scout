@@ -22,6 +22,114 @@
       "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
     ],
     "community_fit": 74,
+    "economics": {
+      "it_capacity_mw": 60,
+      "phase1_mw": 20,
+      "capex_musd": {
+        "total": 778.1,
+        "building": 660.0,
+        "power": 28.6,
+        "land": 85.0,
+        "community": 4.5
+      },
+      "annual_musd": {
+        "revenue": 100.8,
+        "operating_cost": 25.2,
+        "community": 1.6,
+        "ebitda": 74.0,
+        "local_tax": 9.3
+      },
+      "payback_years": 10.5,
+      "community_investment_musd": 20.5,
+      "community_share_of_revenue_pct": 2.0,
+      "horizon_years": 10,
+      "jobs": {
+        "construction_peak": 300,
+        "permanent": 21
+      },
+      "commitment_costs": [
+        {
+          "commitment": "Annual county road-repair fund, sized to the project's tax contribution",
+          "upfront_musd": 0,
+          "annual_musd": 1.0
+        },
+        {
+          "commitment": "Construction traffic plan that keeps trucks off residential roads",
+          "upfront_musd": 0.5,
+          "annual_musd": 0
+        },
+        {
+          "commitment": "Technical-education partnership with local high schools",
+          "upfront_musd": 0,
+          "annual_musd": 0.4
+        },
+        {
+          "commitment": "Paid internships for students in the program",
+          "upfront_musd": 0,
+          "annual_musd": 0.2
+        },
+        {
+          "commitment": "Sound walls and low-noise cooling on residential edges",
+          "upfront_musd": 4.0,
+          "annual_musd": 0
+        }
+      ],
+      "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
+      "assumptions": [
+        "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
+        "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
+        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Land: $1,000,000 per acre in VA.",
+        "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
+        "Local tax: 1.2% of project cost per year, before abatements.",
+        "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
+        "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
+      ]
+    },
+    "timeline": {
+      "phases": [
+        {
+          "phase": "Site control and community engagement",
+          "start_month": 0,
+          "end_month": 6
+        },
+        {
+          "phase": "Interconnection studies and permits",
+          "start_month": 6,
+          "end_month": 24
+        },
+        {
+          "phase": "Phase 1 construction (20 MW)",
+          "start_month": 24,
+          "end_month": 42
+        },
+        {
+          "phase": "Phase 2 build-out (to 60 MW)",
+          "start_month": 42,
+          "end_month": 66
+        }
+      ],
+      "first_power_month": 42,
+      "full_build_month": 66
+    },
+    "risks": [
+      {
+        "risk": "Site data not yet confirmed: grid queue congestion.",
+        "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
+      },
+      {
+        "risk": "Interconnection timing at the 230 kV substation sets the first-power date.",
+        "mitigation": "File interconnection requests at site control; size Phase 1 to available capacity."
+      },
+      {
+        "risk": "Resident concern about noise.",
+        "mitigation": "Sound walls and low-noise cooling on residential edges"
+      },
+      {
+        "risk": "Resident concern about transmission lines.",
+        "mitigation": "Address directly in public engagement and the benefits agreement."
+      }
+    ],
     "status": "draft",
     "is_sample": true
   },
@@ -48,6 +156,114 @@
       "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
     ],
     "community_fit": 58,
+    "economics": {
+      "it_capacity_mw": 50,
+      "phase1_mw": 20,
+      "capex_musd": {
+        "total": 733.4,
+        "building": 550.0,
+        "power": 39.4,
+        "land": 140.0,
+        "community": 4.0
+      },
+      "annual_musd": {
+        "revenue": 84.0,
+        "operating_cost": 21.0,
+        "community": 0.6,
+        "ebitda": 62.4,
+        "local_tax": 8.8
+      },
+      "payback_years": 11.8,
+      "community_investment_musd": 10.0,
+      "community_share_of_revenue_pct": 1.2,
+      "horizon_years": 10,
+      "jobs": {
+        "construction_peak": 250,
+        "permanent": 18
+      },
+      "commitment_costs": [
+        {
+          "commitment": "Technical-education partnership with local high schools",
+          "upfront_musd": 0,
+          "annual_musd": 0.4
+        },
+        {
+          "commitment": "Paid internships for students in the program",
+          "upfront_musd": 0,
+          "annual_musd": 0.2
+        },
+        {
+          "commitment": "Pay the full cost of grid upgrades the project requires",
+          "upfront_musd": 0,
+          "annual_musd": 0
+        },
+        {
+          "commitment": "Accept a large-load tariff so residential rates don't absorb the project",
+          "upfront_musd": 0,
+          "annual_musd": 0
+        },
+        {
+          "commitment": "Sound walls and low-noise cooling on residential edges",
+          "upfront_musd": 4.0,
+          "annual_musd": 0
+        }
+      ],
+      "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
+      "assumptions": [
+        "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
+        "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
+        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Land: $1,000,000 per acre in VA.",
+        "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
+        "Local tax: 1.2% of project cost per year, before abatements.",
+        "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
+        "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
+      ]
+    },
+    "timeline": {
+      "phases": [
+        {
+          "phase": "Site control and community engagement",
+          "start_month": 0,
+          "end_month": 6
+        },
+        {
+          "phase": "Interconnection studies and permits",
+          "start_month": 6,
+          "end_month": 24
+        },
+        {
+          "phase": "Phase 1 construction (20 MW)",
+          "start_month": 24,
+          "end_month": 42
+        },
+        {
+          "phase": "Phase 2 build-out (to 50 MW)",
+          "start_month": 42,
+          "end_month": 66
+        }
+      ],
+      "first_power_month": 42,
+      "full_build_month": 66
+    },
+    "risks": [
+      {
+        "risk": "Site data not yet confirmed: grid queue congestion.",
+        "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
+      },
+      {
+        "risk": "Interconnection timing at the 115 kV substation sets the first-power date.",
+        "mitigation": "File interconnection requests at site control; size Phase 1 to available capacity."
+      },
+      {
+        "risk": "Resident concern about noise.",
+        "mitigation": "Sound walls and low-noise cooling on residential edges"
+      },
+      {
+        "risk": "Resident concern about transmission lines.",
+        "mitigation": "Address directly in public engagement and the benefits agreement."
+      }
+    ],
     "status": "draft",
     "is_sample": true
   },
@@ -74,6 +290,114 @@
       "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
     ],
     "community_fit": 76,
+    "economics": {
+      "it_capacity_mw": 100,
+      "phase1_mw": 40,
+      "capex_musd": {
+        "total": 1155.4,
+        "building": 1100.0,
+        "power": 31.0,
+        "land": 8.4,
+        "community": 16.0
+      },
+      "annual_musd": {
+        "revenue": 168.0,
+        "operating_cost": 42.0,
+        "community": 0.8,
+        "ebitda": 125.2,
+        "local_tax": 13.9
+      },
+      "payback_years": 9.2,
+      "community_investment_musd": 24.0,
+      "community_share_of_revenue_pct": 1.4,
+      "horizon_years": 10,
+      "jobs": {
+        "construction_peak": 500,
+        "permanent": 35
+      },
+      "commitment_costs": [
+        {
+          "commitment": "No on-site combustion generation; grid power with battery backup",
+          "upfront_musd": 12.0,
+          "annual_musd": 0
+        },
+        {
+          "commitment": "Independent air-quality monitoring near the site, published online",
+          "upfront_musd": 0,
+          "annual_musd": 0.15
+        },
+        {
+          "commitment": "Skilled-trades apprenticeship program with local colleges",
+          "upfront_musd": 0,
+          "annual_musd": 0.6
+        },
+        {
+          "commitment": "Local-hiring target for construction and operations, reported publicly",
+          "upfront_musd": 0,
+          "annual_musd": 0.05
+        },
+        {
+          "commitment": "Sound walls and low-noise cooling on residential edges",
+          "upfront_musd": 4.0,
+          "annual_musd": 0
+        }
+      ],
+      "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
+      "assumptions": [
+        "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
+        "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
+        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Land: $40,000 per acre in TN.",
+        "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
+        "Local tax: 1.2% of project cost per year, before abatements.",
+        "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
+        "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
+      ]
+    },
+    "timeline": {
+      "phases": [
+        {
+          "phase": "Site control and community engagement",
+          "start_month": 0,
+          "end_month": 6
+        },
+        {
+          "phase": "Interconnection studies and permits",
+          "start_month": 6,
+          "end_month": 24
+        },
+        {
+          "phase": "Phase 1 construction (40 MW)",
+          "start_month": 24,
+          "end_month": 42
+        },
+        {
+          "phase": "Phase 2 build-out (to 100 MW)",
+          "start_month": 42,
+          "end_month": 66
+        }
+      ],
+      "first_power_month": 42,
+      "full_build_month": 66
+    },
+    "risks": [
+      {
+        "risk": "Site data not yet confirmed: grid queue congestion.",
+        "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
+      },
+      {
+        "risk": "Interconnection timing at the 161 kV substation sets the first-power date.",
+        "mitigation": "File interconnection requests at site control; size Phase 1 to available capacity."
+      },
+      {
+        "risk": "Resident concern about air quality.",
+        "mitigation": "No on-site combustion generation; grid power with battery backup"
+      },
+      {
+        "risk": "Resident concern about noise.",
+        "mitigation": "Sound walls and low-noise cooling on residential edges"
+      }
+    ],
     "status": "draft",
     "is_sample": true
   },
@@ -100,6 +424,114 @@
       "\u201cAir quality\u201d is one of the most-raised concerns about data centers here. Commitment: no on-site combustion generation; grid power with battery backup."
     ],
     "community_fit": 57,
+    "economics": {
+      "it_capacity_mw": 90,
+      "phase1_mw": 40,
+      "capex_musd": {
+        "total": 1051.8,
+        "building": 990.0,
+        "power": 44.5,
+        "land": 4.8,
+        "community": 12.5
+      },
+      "annual_musd": {
+        "revenue": 151.2,
+        "operating_cost": 37.8,
+        "community": 1.6,
+        "ebitda": 111.7,
+        "local_tax": 12.6
+      },
+      "payback_years": 9.4,
+      "community_investment_musd": 29.0,
+      "community_share_of_revenue_pct": 1.9,
+      "horizon_years": 10,
+      "jobs": {
+        "construction_peak": 450,
+        "permanent": 31
+      },
+      "commitment_costs": [
+        {
+          "commitment": "Skilled-trades apprenticeship program with local colleges",
+          "upfront_musd": 0,
+          "annual_musd": 0.6
+        },
+        {
+          "commitment": "Local-hiring target for construction and operations, reported publicly",
+          "upfront_musd": 0,
+          "annual_musd": 0.05
+        },
+        {
+          "commitment": "Annual county road-repair fund, sized to the project's tax contribution",
+          "upfront_musd": 0,
+          "annual_musd": 1.0
+        },
+        {
+          "commitment": "Construction traffic plan that keeps trucks off residential roads",
+          "upfront_musd": 0.5,
+          "annual_musd": 0
+        },
+        {
+          "commitment": "No on-site combustion generation; grid power with battery backup",
+          "upfront_musd": 12.0,
+          "annual_musd": 0
+        }
+      ],
+      "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
+      "assumptions": [
+        "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
+        "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
+        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Land: $40,000 per acre in TN.",
+        "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
+        "Local tax: 1.2% of project cost per year, before abatements.",
+        "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
+        "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
+      ]
+    },
+    "timeline": {
+      "phases": [
+        {
+          "phase": "Site control and community engagement",
+          "start_month": 0,
+          "end_month": 6
+        },
+        {
+          "phase": "Interconnection studies and permits",
+          "start_month": 6,
+          "end_month": 24
+        },
+        {
+          "phase": "Phase 1 construction (40 MW)",
+          "start_month": 24,
+          "end_month": 42
+        },
+        {
+          "phase": "Phase 2 build-out (to 90 MW)",
+          "start_month": 42,
+          "end_month": 66
+        }
+      ],
+      "first_power_month": 42,
+      "full_build_month": 66
+    },
+    "risks": [
+      {
+        "risk": "Site data not yet confirmed: grid queue congestion.",
+        "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
+      },
+      {
+        "risk": "Interconnection timing at the 161 kV substation sets the first-power date.",
+        "mitigation": "File interconnection requests at site control; size Phase 1 to available capacity."
+      },
+      {
+        "risk": "Resident concern about air quality.",
+        "mitigation": "No on-site combustion generation; grid power with battery backup"
+      },
+      {
+        "risk": "Resident concern about noise.",
+        "mitigation": "Address directly in public engagement and the benefits agreement."
+      }
+    ],
     "status": "draft",
     "is_sample": true
   },
@@ -126,6 +558,118 @@
       "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
     ],
     "community_fit": 75,
+    "economics": {
+      "it_capacity_mw": 130,
+      "phase1_mw": 50,
+      "capex_musd": {
+        "total": 1478.2,
+        "building": 1430.0,
+        "power": 34.3,
+        "land": 3.6,
+        "community": 10.3
+      },
+      "annual_musd": {
+        "revenue": 218.4,
+        "operating_cost": 54.6,
+        "community": 0.7,
+        "ebitda": 163.1,
+        "local_tax": 17.7
+      },
+      "payback_years": 9.1,
+      "community_investment_musd": 17.3,
+      "community_share_of_revenue_pct": 0.8,
+      "horizon_years": 10,
+      "jobs": {
+        "construction_peak": 650,
+        "permanent": 46
+      },
+      "commitment_costs": [
+        {
+          "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+          "upfront_musd": 6.0,
+          "annual_musd": 0
+        },
+        {
+          "commitment": "Public, real-time water-use dashboard",
+          "upfront_musd": 0.3,
+          "annual_musd": 0.1
+        },
+        {
+          "commitment": "Technical-education partnership with local high schools",
+          "upfront_musd": 0,
+          "annual_musd": 0.4
+        },
+        {
+          "commitment": "Paid internships for students in the program",
+          "upfront_musd": 0,
+          "annual_musd": 0.2
+        },
+        {
+          "commitment": "Sound walls and low-noise cooling on residential edges",
+          "upfront_musd": 4.0,
+          "annual_musd": 0
+        }
+      ],
+      "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
+      "assumptions": [
+        "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
+        "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
+        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Land: $20,000 per acre in WA.",
+        "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
+        "Local tax: 1.2% of project cost per year, before abatements.",
+        "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
+        "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
+      ]
+    },
+    "timeline": {
+      "phases": [
+        {
+          "phase": "Site control and community engagement",
+          "start_month": 0,
+          "end_month": 6
+        },
+        {
+          "phase": "Interconnection studies and permits",
+          "start_month": 6,
+          "end_month": 24
+        },
+        {
+          "phase": "Phase 1 construction (50 MW)",
+          "start_month": 24,
+          "end_month": 42
+        },
+        {
+          "phase": "Phase 2 build-out (to 130 MW)",
+          "start_month": 42,
+          "end_month": 66
+        }
+      ],
+      "first_power_month": 42,
+      "full_build_month": 66
+    },
+    "risks": [
+      {
+        "risk": "Site data not yet confirmed: grid queue congestion.",
+        "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
+      },
+      {
+        "risk": "Interconnection timing at the 230 kV substation sets the first-power date.",
+        "mitigation": "File interconnection requests at site control; size Phase 1 to available capacity."
+      },
+      {
+        "risk": "High baseline water stress.",
+        "mitigation": "Closed-loop or air-cooled design with near-zero water draw."
+      },
+      {
+        "risk": "Resident concern about water use.",
+        "mitigation": "Closed-loop or air-cooled design with near-zero water draw for cooling"
+      },
+      {
+        "risk": "Resident concern about noise.",
+        "mitigation": "Sound walls and low-noise cooling on residential edges"
+      }
+    ],
     "status": "draft",
     "is_sample": true
   },
@@ -152,6 +696,118 @@
       "\u201cWater use\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
     ],
     "community_fit": 55,
+    "economics": {
+      "it_capacity_mw": 50,
+      "phase1_mw": 20,
+      "capex_musd": {
+        "total": 593.3,
+        "building": 550.0,
+        "power": 27.4,
+        "land": 1.9,
+        "community": 14.0
+      },
+      "annual_musd": {
+        "revenue": 84.0,
+        "operating_cost": 21.0,
+        "community": 0.6,
+        "ebitda": 62.4,
+        "local_tax": 7.1
+      },
+      "payback_years": 9.5,
+      "community_investment_musd": 20.0,
+      "community_share_of_revenue_pct": 2.4,
+      "horizon_years": 10,
+      "jobs": {
+        "construction_peak": 250,
+        "permanent": 18
+      },
+      "commitment_costs": [
+        {
+          "commitment": "Technical-education partnership with local high schools",
+          "upfront_musd": 0,
+          "annual_musd": 0.4
+        },
+        {
+          "commitment": "Paid internships for students in the program",
+          "upfront_musd": 0,
+          "annual_musd": 0.2
+        },
+        {
+          "commitment": "Contribution to a local workforce-housing fund",
+          "upfront_musd": 5.0,
+          "annual_musd": 0
+        },
+        {
+          "commitment": "Housing support for construction crews so they don't strain rentals",
+          "upfront_musd": 3.0,
+          "annual_musd": 0
+        },
+        {
+          "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+          "upfront_musd": 6.0,
+          "annual_musd": 0
+        }
+      ],
+      "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
+      "assumptions": [
+        "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
+        "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
+        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Land: $20,000 per acre in WA.",
+        "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
+        "Local tax: 1.2% of project cost per year, before abatements.",
+        "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
+        "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
+      ]
+    },
+    "timeline": {
+      "phases": [
+        {
+          "phase": "Site control and community engagement",
+          "start_month": 0,
+          "end_month": 6
+        },
+        {
+          "phase": "Interconnection studies and permits",
+          "start_month": 6,
+          "end_month": 24
+        },
+        {
+          "phase": "Phase 1 construction (20 MW)",
+          "start_month": 24,
+          "end_month": 42
+        },
+        {
+          "phase": "Phase 2 build-out (to 50 MW)",
+          "start_month": 42,
+          "end_month": 66
+        }
+      ],
+      "first_power_month": 42,
+      "full_build_month": 66
+    },
+    "risks": [
+      {
+        "risk": "Site data not yet confirmed: grid queue congestion.",
+        "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
+      },
+      {
+        "risk": "Interconnection timing at the 115 kV substation sets the first-power date.",
+        "mitigation": "File interconnection requests at site control; size Phase 1 to available capacity."
+      },
+      {
+        "risk": "High baseline water stress.",
+        "mitigation": "Closed-loop or air-cooled design with near-zero water draw."
+      },
+      {
+        "risk": "Resident concern about water use.",
+        "mitigation": "Closed-loop or air-cooled design with near-zero water draw for cooling"
+      },
+      {
+        "risk": "Resident concern about noise.",
+        "mitigation": "Address directly in public engagement and the benefits agreement."
+      }
+    ],
     "status": "draft",
     "is_sample": true
   },
@@ -168,14 +824,124 @@
       "Closed-loop or air-cooled design with near-zero water draw for cooling",
       "Public, real-time water-use dashboard",
       "Skilled-trades apprenticeship program with local colleges",
-      "Local-hiring target for construction and operations, reported publicly"
+      "Local-hiring target for construction and operations, reported publicly",
+      "Contribution to a local workforce-housing fund"
     ],
     "rationale": [
       "Survey 227, Block 64 scores 82 (strong): 345 kV substation 0.9 km away, 658 acres.",
       "Residents rank water supply reliability as a top local issue (salience 60%). Commitment: closed-loop or air-cooled design with near-zero water draw for cooling.",
-      "Residents rank local jobs and training as a top local issue (salience 60%). Commitment: skilled-trades apprenticeship program with local colleges."
+      "Residents rank local jobs and training as a top local issue (salience 60%). Commitment: skilled-trades apprenticeship program with local colleges.",
+      "\u201cHousing\u201d is one of the most-raised concerns about data centers here. Commitment: contribution to a local workforce-housing fund."
     ],
     "community_fit": 80,
+    "economics": {
+      "it_capacity_mw": 300,
+      "phase1_mw": 120,
+      "capex_musd": {
+        "total": 3341.6,
+        "building": 3300.0,
+        "power": 27.7,
+        "land": 2.6,
+        "community": 11.3
+      },
+      "annual_musd": {
+        "revenue": 504.0,
+        "operating_cost": 126.0,
+        "community": 0.8,
+        "ebitda": 377.2,
+        "local_tax": 40.1
+      },
+      "payback_years": 8.9,
+      "community_investment_musd": 18.8,
+      "community_share_of_revenue_pct": 0.4,
+      "horizon_years": 10,
+      "jobs": {
+        "construction_peak": 1500,
+        "permanent": 105
+      },
+      "commitment_costs": [
+        {
+          "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+          "upfront_musd": 6.0,
+          "annual_musd": 0
+        },
+        {
+          "commitment": "Public, real-time water-use dashboard",
+          "upfront_musd": 0.3,
+          "annual_musd": 0.1
+        },
+        {
+          "commitment": "Skilled-trades apprenticeship program with local colleges",
+          "upfront_musd": 0,
+          "annual_musd": 0.6
+        },
+        {
+          "commitment": "Local-hiring target for construction and operations, reported publicly",
+          "upfront_musd": 0,
+          "annual_musd": 0.05
+        },
+        {
+          "commitment": "Contribution to a local workforce-housing fund",
+          "upfront_musd": 5.0,
+          "annual_musd": 0
+        }
+      ],
+      "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
+      "assumptions": [
+        "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
+        "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
+        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Land: $4,000 per acre in TX.",
+        "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
+        "Local tax: 1.2% of project cost per year, before abatements.",
+        "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
+        "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
+      ]
+    },
+    "timeline": {
+      "phases": [
+        {
+          "phase": "Site control and community engagement",
+          "start_month": 0,
+          "end_month": 6
+        },
+        {
+          "phase": "Interconnection studies and permits",
+          "start_month": 6,
+          "end_month": 18
+        },
+        {
+          "phase": "Phase 1 construction (120 MW)",
+          "start_month": 18,
+          "end_month": 36
+        },
+        {
+          "phase": "Phase 2 build-out (to 300 MW)",
+          "start_month": 36,
+          "end_month": 60
+        }
+      ],
+      "first_power_month": 36,
+      "full_build_month": 60
+    },
+    "risks": [
+      {
+        "risk": "Site data not yet confirmed: grid queue congestion, distance to fiber, water stress, flood risk.",
+        "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
+      },
+      {
+        "risk": "Interconnection timing at the 345 kV substation sets the first-power date.",
+        "mitigation": "File interconnection requests at site control; size Phase 1 to available capacity."
+      },
+      {
+        "risk": "Resident concern about water.",
+        "mitigation": "Closed-loop or air-cooled design with near-zero water draw for cooling"
+      },
+      {
+        "risk": "Resident concern about housing.",
+        "mitigation": "Contribution to a local workforce-housing fund"
+      }
+    ],
     "status": "draft",
     "is_sample": false
   },
@@ -192,14 +958,124 @@
       "Skilled-trades apprenticeship program with local colleges",
       "Local-hiring target for construction and operations, reported publicly",
       "Contribution to a local workforce-housing fund",
-      "Housing support for construction crews so they don't strain rentals"
+      "Housing support for construction crews so they don't strain rentals",
+      "Closed-loop or air-cooled design with near-zero water draw for cooling"
     ],
     "rationale": [
       "Survey 158, Block 64 scores 82 (strong): 345 kV substation 0.8 km away, 501 acres.",
       "Residents rank local jobs and training as a top local issue (salience 60%). Commitment: skilled-trades apprenticeship program with local colleges.",
-      "Residents rank housing affordability as a top local issue (salience 30%). Commitment: contribution to a local workforce-housing fund."
+      "Residents rank housing affordability as a top local issue (salience 30%). Commitment: contribution to a local workforce-housing fund.",
+      "\u201cWater\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
     ],
     "community_fit": 60,
+    "economics": {
+      "it_capacity_mw": 300,
+      "phase1_mw": 120,
+      "capex_musd": {
+        "total": 3343.4,
+        "building": 3300.0,
+        "power": 27.4,
+        "land": 2.0,
+        "community": 14.0
+      },
+      "annual_musd": {
+        "revenue": 504.0,
+        "operating_cost": 126.0,
+        "community": 0.7,
+        "ebitda": 377.4,
+        "local_tax": 40.1
+      },
+      "payback_years": 8.9,
+      "community_investment_musd": 20.5,
+      "community_share_of_revenue_pct": 0.4,
+      "horizon_years": 10,
+      "jobs": {
+        "construction_peak": 1500,
+        "permanent": 105
+      },
+      "commitment_costs": [
+        {
+          "commitment": "Skilled-trades apprenticeship program with local colleges",
+          "upfront_musd": 0,
+          "annual_musd": 0.6
+        },
+        {
+          "commitment": "Local-hiring target for construction and operations, reported publicly",
+          "upfront_musd": 0,
+          "annual_musd": 0.05
+        },
+        {
+          "commitment": "Contribution to a local workforce-housing fund",
+          "upfront_musd": 5.0,
+          "annual_musd": 0
+        },
+        {
+          "commitment": "Housing support for construction crews so they don't strain rentals",
+          "upfront_musd": 3.0,
+          "annual_musd": 0
+        },
+        {
+          "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+          "upfront_musd": 6.0,
+          "annual_musd": 0
+        }
+      ],
+      "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
+      "assumptions": [
+        "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
+        "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
+        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Land: $4,000 per acre in TX.",
+        "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
+        "Local tax: 1.2% of project cost per year, before abatements.",
+        "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
+        "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
+      ]
+    },
+    "timeline": {
+      "phases": [
+        {
+          "phase": "Site control and community engagement",
+          "start_month": 0,
+          "end_month": 6
+        },
+        {
+          "phase": "Interconnection studies and permits",
+          "start_month": 6,
+          "end_month": 18
+        },
+        {
+          "phase": "Phase 1 construction (120 MW)",
+          "start_month": 18,
+          "end_month": 36
+        },
+        {
+          "phase": "Phase 2 build-out (to 300 MW)",
+          "start_month": 36,
+          "end_month": 60
+        }
+      ],
+      "first_power_month": 36,
+      "full_build_month": 60
+    },
+    "risks": [
+      {
+        "risk": "Site data not yet confirmed: grid queue congestion, distance to fiber, water stress, flood risk.",
+        "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
+      },
+      {
+        "risk": "Interconnection timing at the 345 kV substation sets the first-power date.",
+        "mitigation": "File interconnection requests at site control; size Phase 1 to available capacity."
+      },
+      {
+        "risk": "Resident concern about water.",
+        "mitigation": "Closed-loop or air-cooled design with near-zero water draw for cooling"
+      },
+      {
+        "risk": "Resident concern about housing.",
+        "mitigation": "Contribution to a local workforce-housing fund"
+      }
+    ],
     "status": "draft",
     "is_sample": false
   }

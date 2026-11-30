@@ -14,3 +14,12 @@ export function waterRiskLabel(site: Site): string {
   if (known === false) return "Not sourced";
   return titleCase(site.water_risk);
 }
+
+/** USD millions -> "$3.3B", "$504M", "$12.5M", "$300K". */
+export function money(musd: number): string {
+  if (musd >= 1000) return `$${(musd / 1000).toFixed(1)}B`;
+  if (musd >= 100) return `$${Math.round(musd)}M`;
+  if (musd >= 1) return `$${musd.toFixed(1)}M`;
+  if (musd > 0) return `$${Math.round(musd * 1000)}K`;
+  return "$0";
+}

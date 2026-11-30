@@ -13,7 +13,7 @@ from proposer import load_playbook, propose  # noqa: E402
 
 FIXTURES = Path(__file__).resolve().parents[2] / "apps/web/src/data/fixtures"
 REQUIRED = {"id", "site_id", "issue_ids", "title", "pitch", "commitments", "rationale",
-            "community_fit", "status", "is_sample"}
+            "community_fit", "economics", "timeline", "risks", "status", "is_sample"}
 
 
 def load(name):
@@ -29,6 +29,9 @@ def check(rows, site_ids, issue_ids):
         assert 0 <= r["community_fit"] <= 100, f"{r['id']}: community_fit out of range"
         assert r["status"] in {"draft", "ready", "archived"}, f"{r['id']}: bad status"
         assert r["commitments"] and r["rationale"], f"{r['id']}: empty commitments or rationale"
+        e = r["economics"]
+        assert e["it_capacity_mw"] > 0 and e["capex_musd"]["total"] > 0, f"{r['id']}: bad economics"
+        assert r["timeline"]["phases"], f"{r['id']}: empty timeline"
     print(f"OK: {len(rows)} proposals match the contract")
 
 
