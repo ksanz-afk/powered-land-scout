@@ -17,6 +17,8 @@ type Props = {
   permanentJobs?: number;
   localTaxMusd?: number;
   waterHouseholds?: number | null;
+  /** "drawing": plan and legend only, for the printed proposal's drawing sheet. */
+  variant?: "web" | "drawing";
 };
 
 // Same campus density the proposer uses (pipelines/proposer/economics.json).
@@ -40,6 +42,7 @@ export function SitePlan({
   permanentJobs,
   localTaxMusd,
   waterHouseholds,
+  variant = "web",
 }: Props) {
   const has = (cat: string) => categories.includes(cat);
   const mentions = (word: string) => commitments.some((c) => c.toLowerCase().includes(word));
@@ -195,39 +198,43 @@ export function SitePlan({
           </span>
         ) : null}
       </div>
-      <dl className="grid gap-3 sm:grid-cols-2">
-        {phases.map((ph) => (
-          <div key={ph.name} className="rounded-2xl bg-black/[0.03] px-4 py-3">
-            <dt className="text-sm font-semibold">
-              {ph.name} · {ph.mw} MW{ph.when ? <span className="font-normal text-muted-foreground"> · online in {ph.when}</span> : null}
-            </dt>
-            <dd className="mt-1 text-sm text-muted-foreground">
-              {[
-                ph.jobs !== null ? `${ph.jobs} permanent jobs` : null,
-                ph.tax !== null ? `≈$${ph.tax.toFixed(1)}M local tax a year` : null,
-              ]
-                .filter(Boolean)
-                .join(" · ")}
-            </dd>
-          </div>
-        ))}
-      </dl>
-      {features.length > 0 ? (
-        <ul className="flex flex-wrap gap-2">
-          {features.map((f) => (
-            <li
-              key={f.label}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--viz-community-track)] px-3 py-1 text-sm"
-            >
-              <span className="size-1.5 rounded-full bg-[var(--viz-community)]" aria-hidden />
-              {f.label}
-            </li>
-          ))}
-        </ul>
+      {variant === "web" ? (
+        <>
+          <dl className="grid gap-3 sm:grid-cols-2">
+            {phases.map((ph) => (
+              <div key={ph.name} className="rounded-2xl bg-black/[0.03] px-4 py-3">
+                <dt className="text-sm font-semibold">
+                  {ph.name} · {ph.mw} MW{ph.when ? <span className="font-normal text-muted-foreground"> · online in {ph.when}</span> : null}
+                </dt>
+                <dd className="mt-1 text-sm text-muted-foreground">
+                  {[
+                    ph.jobs !== null ? `${ph.jobs} permanent jobs` : null,
+                    ph.tax !== null ? `≈$${ph.tax.toFixed(1)}M local tax a year` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {features.length > 0 ? (
+            <ul className="flex flex-wrap gap-2">
+              {features.map((f) => (
+                <li
+                  key={f.label}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--viz-community-track)] px-3 py-1 text-sm"
+                >
+                  <span className="size-1.5 rounded-full bg-[var(--viz-community)]" aria-hidden />
+                  {f.label}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <figcaption className="text-xs text-muted-foreground">
+            Concept plan generated from this proposal. Illustrative, not to scale. Jobs and tax scale with capacity, before abatements.
+          </figcaption>
+        </>
       ) : null}
-      <figcaption className="text-xs text-muted-foreground">
-        Concept plan generated from this proposal. Illustrative, not to scale. Jobs and tax scale with capacity, before abatements.
-      </figcaption>
     </figure>
   );
 }

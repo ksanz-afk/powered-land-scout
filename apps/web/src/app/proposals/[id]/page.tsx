@@ -8,7 +8,6 @@ import { CountUp, Reveal } from "@/components/motion";
 import { PackageBuilder } from "@/components/package-builder";
 import { SatelliteMap } from "@/components/satellite-map";
 import { SitePlan } from "@/components/site-plan";
-import { PrintButton } from "@/components/print-button";
 import { SamplePill } from "@/components/sample-pill";
 import { ScoreTile } from "@/components/score-tile";
 import { Panel } from "@/components/section";
@@ -128,7 +127,12 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             >
               Draft letter to the county
             </Link>
-            <PrintButton />
+            <Link
+              href={`/proposals/${proposal.id}/document?print=1`}
+              className="rounded-full bg-foreground px-4 py-1.5 text-sm font-medium text-background transition hover:opacity-85"
+            >
+              Save as PDF
+            </Link>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
