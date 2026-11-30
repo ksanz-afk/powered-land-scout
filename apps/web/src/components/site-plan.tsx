@@ -4,6 +4,8 @@
  * not to scale.
  */
 
+import { miles } from "@/lib/format";
+
 type Props = {
   mw: number;
   phase1Mw: number;
@@ -74,7 +76,9 @@ export function SitePlan({
     { label: "Training center with local colleges", show: has("jobs") },
     { label: "School technical program", show: has("education") },
     { label: "Workforce housing fund", show: has("housing") },
-    { label: "Air-quality monitoring station", show: mentions("air-quality") },
+    { label: "Emissions controls and stack monitoring", show: mentions("emission controls") },
+    { label: "Fenceline air monitoring", show: mentions("fenceline") },
+    { label: "Local emissions offset fund", show: mentions("offset fund") },
     { label: "Fire and EMS support", show: has("public_safety") },
     { label: "Habitat restoration", show: mentions("habitat") },
   ].filter((f) => f.show);
@@ -178,7 +182,7 @@ export function SitePlan({
         </g>
         <text x="732" y="140" fontSize="12" fill={BLUE} fontWeight="600" textAnchor="middle">Substation</text>
         <text x="732" y="156" fontSize="11" fill={MUTED} textAnchor="middle">
-          {substationKv ?? "?"} kV{substationKm !== null ? ` · ${substationKm} km` : ""}
+          {substationKv ?? "?"} kV{substationKm !== null ? ` · ${miles(substationKm)}` : ""}
         </text>
         <rect x="535" y="150" width="20" height="20" rx="4" fill={BLUE} />
         <text x="545" y="190" fontSize="10" fill={MUTED} textAnchor="middle">switchyard</text>

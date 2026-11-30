@@ -35,10 +35,11 @@ export function countyVerdict({
   const flagList = flags.map((f) => FLAG_TEXT[f] ?? f).join(", ");
 
   if (flags.length >= 2 && (community === null || community < 45)) {
+    reasons.push("Rebuild trust before proposing: a benefits package alone is unlikely to change minds.");
     reasons.push(`Public record shows ${flagList}.`);
     if (community !== null) reasons.push(`Community sentiment is ${community} of 100.`);
-    reasons.push("A benefits package alone is unlikely to change minds; trust and enforceable commitments come first.");
-    return { verdict: "not_now", headline: "Rebuild trust before proposing", reasons };
+    reasons.push("Lead with enforceable commitments on what residents have fought over.");
+    return { verdict: "not_now", headline: "Expect organized opposition", reasons };
   }
   if (energy !== null && energy < 60) {
     reasons.push(`Energy Score is ${energy}: power is the constraint here.`);

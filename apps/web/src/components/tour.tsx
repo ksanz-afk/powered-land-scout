@@ -5,14 +5,14 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 const STEPS = [
-  { path: "/", title: "Two ways in", body: "Find powered land from a state map, or derisk a project you already have in mind. We'll follow Taylor County, Texas." },
-  { path: "/derisk/48441", title: "Will it fly?", body: "A verdict, two scores, what residents care about, and the project that would earn a yes, on one page." },
-  { path: "/explore/48441", title: "A verdict and two scores", body: "Energy Score for the land and power, Community Sentiment for the people, and a plain-language verdict." },
-  { path: "/explore/48441/energy", title: "Real parcels, real substations", body: "Eight parcels screened from 72,654 in the state's 2026 file, scored on substation distance, voltage, size and flood risk." },
-  { path: "/explore/48441/community", title: "Real resident voices", body: "Reviewed comments from Abilene: split 50/50, with water and jobs on top." },
-  { path: "/proposals/prop-48441-33606", title: "A costed project proposal", body: "The best parcel paired with what residents care about, with costs, timeline and risks. Try shaping the package." },
-  { path: "/compare", title: "Worth pursuing, or not yet?", body: "Hood County has power as strong as Taylor's, but its record of opposition says: rebuild trust first." },
-  { path: "/texas", title: "The whole state", body: "All 254 Texas counties screened for powered land: where to look next." },
+  { path: "/", title: "Start here", body: "Look for land by state, or pick a county if you already have a project in mind. We'll use Taylor County, Texas." },
+  { path: "/derisk/48441", title: "Should you build here?", body: "The short answer for Taylor County: what residents care about most, and the project most likely to win their support." },
+  { path: "/explore/48441", title: "Where the land is", body: "The county page maps the parcels worth a closer look. The Energy and Community tabs show how each score is built." },
+  { path: "/explore/48441/energy", title: "How the land scores", body: "We started with all 72,654 parcels in the county's 2026 tax file and kept eight. Each is scored on substation distance and voltage, size, water, fiber, flood risk and grid queue." },
+  { path: "/explore/48441/community", title: "What people are saying", body: "Ten comments from a local Abilene discussion: five for data centers, five against. Water and jobs come up most." },
+  { path: "/proposals/prop-48441-33606", title: "A project built around it", body: "The top parcel, with commitments on water and jobs, plus costs, timeline and risks. Change the package, or save it as a PDF." },
+  { path: "/compare", title: "Taylor vs. Hood", body: "Hood's power and land score even higher, but residents there have fought data centers at the county and in court. Hood comes back \"Not now.\"" },
+  { path: "/texas", title: "Where to look next", body: "Every Texas county, ranked by grid access, with the ones worth analyzing next." },
 ];
 
 export function Tour() {

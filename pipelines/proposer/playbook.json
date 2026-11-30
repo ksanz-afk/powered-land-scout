@@ -53,14 +53,16 @@
       "pitch": "Paying its full grid costs and flexing during peaks keeps the project off residents' electricity bills."
     },
     "health": {
-      "headline": "Zero-combustion campus",
-      "with_phrase": "independent air monitoring",
+      "headline": "Clean-gas campus",
+      "with_phrase": "a local emissions offset fund",
       "commitments": [
-        "No on-site combustion generation; grid power with battery backup",
-        "Independent air-quality monitoring near the site, published online",
-        "Community health liaison with quarterly public updates"
+        "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time",
+        "Local emissions offset fund: electrify diesel trucks and school buses in nearby neighborhoods",
+        "Independent fenceline air monitoring, published in real time",
+        "Community health liaison with quarterly public updates",
+        "No on-site combustion generation; grid power with battery backup"
       ],
-      "pitch": "No on-site turbines means none of the emissions behind past local backlash, verified by independent monitoring."
+      "pitch": "Every turbine permitted and controlled before it runs, with emissions published in real time and a fund that cuts other local emissions, answers what residents fought over at Colossus."
     },
     "environment": {
       "headline": "Clean-power campus",
@@ -110,7 +112,7 @@
       "Closed-loop or air-cooled design with near-zero water draw for cooling"
     ],
     "air quality": [
-      "No on-site combustion generation; grid power with battery backup"
+      "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time"
     ],
     "energy costs": [
       "Pay the full cost of grid upgrades the project requires"
@@ -190,10 +192,6 @@
       "upfront": 12.0,
       "annual": 0
     },
-    "Independent air-quality monitoring near the site, published online": {
-      "upfront": 0,
-      "annual": 0.15
-    },
     "Community health liaison with quarterly public updates": {
       "upfront": 0,
       "annual": 0.1
@@ -253,7 +251,26 @@
     "Landscaped buffers and building heights reviewed with neighbors": {
       "upfront": 1.5,
       "annual": 0
+    },
+    "Local emissions offset fund: electrify diesel trucks and school buses in nearby neighborhoods": {
+      "upfront": 0,
+      "annual": 2.0
+    },
+    "Independent fenceline air monitoring, published in real time": {
+      "upfront": 0.5,
+      "annual": 0.15
+    },
+    "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time": {
+      "upfront": 9.5,
+      "annual": 1.1
     }
   },
-  "commitment_costs_note": "Planning estimates in USD millions. Zero means the cost is covered elsewhere (e.g. grid upgrades in the power-infrastructure capex) or is rate design rather than spending."
+  "commitment_costs_note": "Planning estimates in USD millions. Zero means the cost is covered elsewhere (e.g. grid upgrades in the power-infrastructure capex) or is rate design rather than spending. Emissions controls: selective catalytic reduction plus oxidation catalyst and continuous emissions monitoring on each stack for ~150 MW of turbines (~$9.5M installed, ~$1.1M/yr reagent, catalyst and monitoring); independent fenceline monitors (~$0.5M, ~$0.15M/yr); local offset fund sized at $2M/yr.",
+  "commitment_cost_notes": {
+    "Pay the full cost of grid upgrades the project requires": "In power infrastructure cost",
+    "Accept a large-load tariff so residential rates don't absorb the project": "Paid through the tenant's power bill",
+    "Reduce load during grid peaks when the utility asks": "Lost compute hours; may earn utility payments",
+    "Match consumption with new clean-energy procurement in the region": "Paid through the tenant's power contract",
+    "Route new lines along existing corridors where possible, with public input on routing": "Design choice; may lengthen lines"
+  }
 }

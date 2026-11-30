@@ -1,0 +1,266 @@
+{
+  "fips": "47157",
+  "title": "Memphis local-impact discussion sample",
+  "reviewed_on": "2026-11-30",
+  "source_url": "https://www.reddit.com/r/memphis/comments/1le3bot/",
+  "sources": [
+    "https://www.reddit.com/r/memphis/comments/1le3bot/",
+    "https://www.reddit.com/r/memphis/comments/1qb8o0v/",
+    "https://www.reddit.com/r/memphis/comments/1y8mnqy/"
+  ],
+  "selection_rule": "From three r/memphis threads (xAI protest, Jun 2025; how data centers affected your life, Jan 2026; power outages, Nov 2026), include a comment only if it connects data-center development to at least one concrete local benefit, impact or project term: air quality, water, jobs, grid or power bills, taxes. General political commentary, personal attacks and broad objections to AI alone do not qualify. One comment per account. Same specificity requirement for support and opposition.",
+  "selection_limit": "A filtered sample of three threads, not a comprehensive survey. Where commenters live is unverified except where they say so. Counts represent distinct accounts, not verified distinct residents.",
+  "exclusions": [],
+  "top_concerns": [
+    "health",
+    "water",
+    "jobs"
+  ],
+  "issues": [
+    {
+      "id": "iss-47157-1",
+      "topic": "health",
+      "category": "health",
+      "issue": "Air quality near gas turbines",
+      "summary": "Emissions from on-site gas turbines in a community with existing pollution."
+    },
+    {
+      "id": "iss-47157-2",
+      "topic": "jobs",
+      "category": "jobs",
+      "issue": "Local jobs and who gets them",
+      "summary": "How many jobs, and whether they go to existing residents."
+    },
+    {
+      "id": "iss-47157-4",
+      "topic": "water",
+      "category": "water",
+      "issue": "Water and the aquifer",
+      "summary": "Cooling water drawn from the local drinking-water supply."
+    },
+    {
+      "id": "iss-47157-5",
+      "topic": "energy_costs",
+      "category": "energy_costs",
+      "issue": "Grid strain and power bills",
+      "summary": "Whether data center demand raises bills or strains an old grid."
+    }
+  ],
+  "records": [
+    {
+      "id": "sig-47157-reviewed-01",
+      "source": "r/memphis · public commenter",
+      "source_url": "https://www.reddit.com/r/memphis/comments/1qb8o0v/comment/nz9tbx8/",
+      "published_at": "2026-01-13",
+      "stance_on_dc": "support",
+      "topics": [
+        "jobs"
+      ],
+      "topic": "jobs",
+      "excerpt": "We are now contracted out to them for construction work. So it's been good for me.",
+      "quote": "We are now contracted out to them for construction work. So it's been good for me.",
+      "coding_reason": "Personal job benefit from construction contracting."
+    },
+    {
+      "id": "sig-47157-reviewed-02",
+      "source": "r/memphis · public commenter",
+      "source_url": "https://www.reddit.com/r/memphis/comments/1le3bot/comment/myevq3g/",
+      "published_at": "2025-06-18",
+      "stance_on_dc": "support",
+      "topics": [
+        "health",
+        "jobs"
+      ],
+      "topic": "health",
+      "excerpt": "15 turbines and well within regulations. It doesn't even come close to what other companies in the area are producing.",
+      "quote": "15 turbines and well within regulations. It doesn't even come close to what other companies in the area are producing.",
+      "coding_reason": "Defends permitted emissions in context and the economic case.",
+      "quotes_by_topic": {
+        "jobs": "without companies moving to Memphis, what exactly will make Memphis grow?"
+      }
+    },
+    {
+      "id": "sig-47157-reviewed-03",
+      "source": "r/memphis · public commenter",
+      "source_url": "https://www.reddit.com/r/memphis/comments/1y8mnqy/comment/19tds56686xvk/",
+      "published_at": "2026-11-29",
+      "stance_on_dc": "support",
+      "topics": [
+        "taxes"
+      ],
+      "topic": "other",
+      "excerpt": "50m this year… The original plan was to build everything in Memphis. The city got cute and ran them out.",
+      "quote": "50m this year… The original plan was to build everything in Memphis. The city got cute and ran them out.",
+      "coding_reason": "Points to tax revenue lost to DeSoto County."
+    },
+    {
+      "id": "sig-47157-reviewed-04",
+      "source": "r/memphis · public commenter",
+      "source_url": "https://www.reddit.com/r/memphis/comments/1le3bot/comment/mygn1xl/",
+      "published_at": "2025-06-18",
+      "stance_on_dc": "support",
+      "topics": [
+        "taxes",
+        "jobs"
+      ],
+      "topic": "other",
+      "excerpt": "Our city it in desperate need of funds and industry. We’re not in a position to say no to such an large scale investment",
+      "quote": "Our city it in desperate need of funds and industry. We’re not in a position to say no to such an large scale investment",
+      "coding_reason": "Supports the investment for local funds and industry."
+    },
+    {
+      "id": "sig-47157-reviewed-05",
+      "source": "r/memphis · public commenter",
+      "source_url": "https://www.reddit.com/r/memphis/comments/1le3bot/comment/mym7mzl/",
+      "published_at": "2025-06-19",
+      "stance_on_dc": "support",
+      "topics": [
+        "health"
+      ],
+      "topic": "health",
+      "excerpt": "that area already filled with plants that are polluting, the state of Tennessee does not have emission laws on vehicles.",
+      "quote": "that area already filled with plants that are polluting, the state of Tennessee does not have emission laws on vehicles.",
+      "coding_reason": "Puts the facility's pollution in the context of existing local sources."
+    },
+    {
+      "id": "sig-47157-reviewed-06",
+      "source": "r/memphis · public commenter",
+      "source_url": "https://www.reddit.com/r/memphis/comments/1le3bot/comment/mydc6yp/",
+      "published_at": "2025-06-18",
+      "stance_on_dc": "oppose",
+      "topics": [
+        "health",
+        "water"
+      ],
+      "topic": "health",
+      "excerpt": "The issue is the introduction of pollution to a historically polluted community and heavy usage of our water supply",
+      "quote": "The issue is the introduction of pollution to a historically polluted community and heavy usage of our water supply",
+      "coding_reason": "Pollution in an already burdened community, plus water use.",
+      "quotes_by_topic": {
+        "water": "heavy usage of our water supply"
+      }
+    },
+    {
+      "id": "sig-47157-reviewed-07",
+      "source": "r/memphis · public commenter",
+      "source_url": "https://www.reddit.com/r/memphis/comments/1le3bot/comment/myjrfyl/",
+      "published_at": "2025-06-19",
+      "stance_on_dc": "oppose",
+      "topics": [
+        "health"
+      ],
+      "topic": "health",
+      "excerpt": "Communities are within a mile of the facility and many residents have complained about headaches, respiratory problems already.",
+      "quote": "Communities are within a mile of the facility and many residents have complained about headaches, respiratory problems already.",
+      "coding_reason": "Reports nearby health complaints."
+    },
+    {
+      "id": "sig-47157-reviewed-08",
+      "source": "r/memphis · public commenter",
+      "source_url": "https://www.reddit.com/r/memphis/comments/1qb8o0v/comment/nzkibxp/",
+      "published_at": "2026-01-14",
+      "stance_on_dc": "oppose",
+      "topics": [
+        "health",
+        "jobs"
+      ],
+      "topic": "jobs",
+      "excerpt": "Not only is the pollution measurable, but the jobs that were created did not bring anything to the people who currently lived here.",
+      "quote": "Not only is the pollution measurable, but the jobs that were created did not bring anything to the people who currently lived here.",
+      "coding_reason": "Pollution and jobs not reaching existing residents.",
+      "quotes_by_topic": {
+        "jobs": "the jobs that were created did not bring anything to the people who currently lived here.",
+        "health": "Not only is the pollution measurable"
+      }
+    },
+    {
+      "id": "sig-47157-reviewed-09",
+      "source": "r/memphis · public commenter",
+      "source_url": "https://www.reddit.com/r/memphis/comments/1qb8o0v/comment/nzaiv5n/",
+      "published_at": "2026-01-13",
+      "stance_on_dc": "oppose",
+      "topics": [
+        "health"
+      ],
+      "topic": "health",
+      "excerpt": "my family’s roots are in the community just a few minutes away from boxtown. The pollution from those machines will likely travel to the air surrounding my 80 year old grandmothers house.",
+      "quote": "my family’s roots are in the community just a few minutes away from boxtown. The pollution from those machines will likely travel to the air surrounding my 80 year old grandmothers house.",
+      "coding_reason": "Family near Boxtown; air pollution concern."
+    },
+    {
+      "id": "sig-47157-reviewed-10",
+      "source": "r/memphis · public commenter",
+      "source_url": "https://www.reddit.com/r/memphis/comments/1le3bot/comment/myq1fxj/",
+      "published_at": "2025-06-19",
+      "stance_on_dc": "oppose",
+      "topics": [
+        "health"
+      ],
+      "topic": "health",
+      "excerpt": "I live Westwood...close enough to this place… I want to know how much poison is affecting my breathing...when we gonna run some tests around here",
+      "quote": "I live Westwood...close enough to this place… I want to know how much poison is affecting my breathing...when we gonna run some tests around here",
+      "coding_reason": "Nearby resident asking for air testing."
+    },
+    {
+      "id": "sig-47157-reviewed-11",
+      "source": "r/memphis · public commenter",
+      "source_url": "https://www.reddit.com/r/memphis/comments/1y8mnqy/comment/19tdqboxwgr28/",
+      "published_at": "2026-11-29",
+      "stance_on_dc": "oppose",
+      "topics": [
+        "energy_costs",
+        "taxes",
+        "grid"
+      ],
+      "topic": "energy_costs",
+      "excerpt": "the public offsets the cost for the privately owned data centers by paying more for energy.",
+      "quote": "the public offsets the cost for the privately owned data centers by paying more for energy.",
+      "coding_reason": "Ratepayers subsidizing data center power; grid investment.",
+      "quotes_by_topic": {
+        "grid": "reinforce our ancient grid that has historically been very bad and vulnerable."
+      }
+    },
+    {
+      "id": "sig-47157-reviewed-12",
+      "source": "r/memphis · public commenter",
+      "source_url": "https://www.reddit.com/r/memphis/comments/1le3bot/comment/mye94b7/",
+      "published_at": "2025-06-18",
+      "stance_on_dc": "oppose",
+      "topics": [
+        "jobs"
+      ],
+      "topic": "jobs",
+      "excerpt": "(Extremely few) good paying completely inaccessible to Memphians in the community these facilities are built in, you mean? Jobs filled by transplants?",
+      "quote": "(Extremely few) good paying completely inaccessible to Memphians in the community these facilities are built in, you mean? Jobs filled by transplants?",
+      "coding_reason": "Few jobs, filled by people from outside."
+    },
+    {
+      "id": "sig-47157-reviewed-13",
+      "source": "r/memphis · public commenter",
+      "source_url": "https://www.reddit.com/r/memphis/comments/1y8mnqy/comment/19tdwctxiqxac/",
+      "published_at": "2026-11-29",
+      "stance_on_dc": "neutral",
+      "topics": [
+        "energy_costs"
+      ],
+      "topic": "energy_costs",
+      "excerpt": "The data centers have nothing to do with today's power outages. We are having an extremely high wind day.",
+      "quote": "The data centers have nothing to do with today's power outages. We are having an extremely high wind day.",
+      "coding_reason": "Separates outages from data center demand."
+    },
+    {
+      "id": "sig-47157-reviewed-14",
+      "source": "r/memphis · public commenter",
+      "source_url": "https://www.reddit.com/r/memphis/comments/1y8mnqy/comment/19te5u7nfhbt1/",
+      "published_at": "2026-11-30",
+      "stance_on_dc": "neutral",
+      "topics": [
+        "taxes"
+      ],
+      "topic": "other",
+      "excerpt": "Paul Young said a couple weeks back that xAI is the city's second largest taxpayer behind FedEx.",
+      "quote": "Paul Young said a couple weeks back that xAI is the city's second largest taxpayer behind FedEx.",
+      "coding_reason": "Relays the mayor's statement on tax contribution."
+    }
+  ]
+}

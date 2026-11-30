@@ -16,13 +16,47 @@
     "fips": "47157",
     "name": "Shelby County",
     "state": "TN",
-    "population": null,
+    "population": 910530,
     "lat": 35.1495,
     "lng": -90.049,
-    "summary": "Memphis area. Home of xAI's Colossus, a widely cited example of community backlash over on-site gas turbines, emissions and noise.",
+    "summary": "Memphis area. xAI's Colossus supercomputer in South Memphis ran gas turbines before its permit, drawing protests and a Clean Air Act lawsuit.",
     "context": {
-      "flags": [],
-      "events": []
+      "flags": [
+        "organized_opposition",
+        "litigation"
+      ],
+      "events": [
+        {
+          "date": "2024-06",
+          "event": "xAI announces the Colossus supercomputer in Memphis with little public disclosure.",
+          "source": "SELC",
+          "url": "https://www.selc.org/news/inside-memphis-fight-against-xai/"
+        },
+        {
+          "date": "2025-04",
+          "event": "Aerial imaging shows 35 gas turbines at Colossus; hundreds attend the permit hearing in unanimous opposition.",
+          "source": "SELC",
+          "url": "https://www.selc.org/news/inside-memphis-fight-against-xai/"
+        },
+        {
+          "date": "2025-07",
+          "event": "The Shelby County Health Department approves a permit for 15 turbines.",
+          "source": "SELC",
+          "url": "https://www.selc.org/news/inside-memphis-fight-against-xai/"
+        },
+        {
+          "date": "2026-03",
+          "event": "Mississippi regulators approve 41 turbines at xAI's site in Southaven, across the state line.",
+          "source": "SELC",
+          "url": "https://www.selc.org/news/inside-memphis-fight-against-xai/"
+        },
+        {
+          "date": "2026-04",
+          "event": "The NAACP sues xAI under the Clean Air Act over the turbines.",
+          "source": "SELC",
+          "url": "https://www.selc.org/news/inside-memphis-fight-against-xai/"
+        }
+      ]
     }
   },
   {
@@ -93,7 +127,7 @@
         },
         {
           "date": "2026-10",
-          "event": "Commissioners reject a settlement offering setbacks, cooling methods, light limits and road repairs (3-1) and deny the permit appeal unanimously: \u201cconcessions that we can't regulate.\u201d",
+          "event": "Commissioners reject a settlement offering setbacks, cooling methods, light limits and road repairs (3-1) and unanimously deny the permit appeal. The dissenting commissioner urged more talks over “concessions that we can't regulate.”",
           "source": "Texas Public Radio",
           "url": "https://www.tpr.org/news/2026-10-13/hood-county-rejects-comanche-circle-data-center-settlement-permit-appeal"
         }

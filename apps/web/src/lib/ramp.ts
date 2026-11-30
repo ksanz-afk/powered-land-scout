@@ -1,4 +1,4 @@
-// Sequential single hue (blue), light -> dark, for the statewide power index.
+// Sequential single hue (blue), light -> dark, for statewide grid access.
 export const POWER_RAMP: [number, string][] = [
   [0, "#eef3fa"],
   [20, "#c6dbf3"],

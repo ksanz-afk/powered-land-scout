@@ -7,7 +7,8 @@ import { AutoPrint, IssueDate } from "@/components/doc-print";
 import { PrintButton } from "@/components/print-button";
 import { SitePlan } from "@/components/site-plan";
 import { getCounty, getProposal, getProposals, getSite } from "@/lib/data";
-import { money, titleCase, waterRiskLabel } from "@/lib/format";
+import { miles, money, titleCase, waterRiskLabel } from "@/lib/format";
+import { governingBody, stateName } from "@/lib/places";
 
 export async function generateStaticParams() {
   const proposals = await getProposals();
@@ -19,14 +20,6 @@ export async function generateMetadata(props: PageProps<"/proposals/[id]/documen
   const proposal = await getProposal(id);
   return { title: proposal ? `Proposal document: ${proposal.title}` : "Proposal document" };
 }
-
-const STATES: Record<string, string> = { TX: "Texas", VA: "Virginia", TN: "Tennessee", WA: "Washington" };
-const GOVERNING_BODY: Record<string, string> = {
-  TX: "Commissioners Court",
-  VA: "Board of Supervisors",
-  TN: "County Commission",
-  WA: "Board of County Commissioners",
-};
 
 const usd = (musd: number) => (musd === 0 ? "—" : money(musd));
 
@@ -41,8 +34,8 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
   const e = proposal.economics;
   const t = proposal.timeline;
   const docNo = `PLS-${site.fips}-${site.id.split("-").pop()!.toUpperCase()}-PP`;
-  const stateName = STATES[county.state] ?? county.state;
-  const body = `${county.name} ${GOVERNING_BODY[county.state] ?? "Board of Commissioners"}`;
+  const stateLabel = stateName(county.state);
+  const body = governingBody(county.name, county.state);
   const selected = e.package.options.filter((o) => o.selected);
   const issueFor = (category: string) => e.package.top_issues.find((i) => i.category === category)?.issue;
   const oneTime = selected.reduce((sum, o) => sum + o.upfront_musd, 0);
@@ -57,15 +50,19 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
     ? `${waterRiskLabel(site)} (baseline stress ${b.water.value} of 5)`
     : verify;
   const siteRows: [string, string, string][] = [
-    ["Parcel", site.name, src(county.state === "TX" ? "County appraisal district (TxGIO)" : "County parcel records")],
+    [
+      "Parcel",
+      site.name,
+      src(county.state === "TX" ? "County appraisal district (TxGIO)" : county.state === "TN" ? "City of Memphis tax parcels" : "County parcel records"),
+    ],
     ["Site area", `${site.acres?.toLocaleString() ?? "—"} acres`, src("Parcel record")],
     ["Coordinates", `${site.lat.toFixed(5)}, ${site.lng.toFixed(5)}`, src("Parcel centroid")],
-    ["Current land use", site.zoning ?? "—", src("Appraisal land-use code")],
+    ["Current land use", site.zoning ?? "—", src(county.state === "TX" ? "Appraisal land-use code" : "OpenStreetMap land use")],
     ["Land cover", b.land_suitability?.known ? titleCase(String(b.land_suitability.value)) : verify, src("Land-cover screen")],
     ["Flood hazard", b.hazard?.known ? `${titleCase(String(b.hazard.value))} (outside mapped floodplain)` : verify, src("FEMA NFHL")],
     [
       "Nearest substation",
-      site.substation_kv ? `${site.substation_kv} kV, ${site.nearest_substation_km} km` : verify,
+      site.substation_kv ? `${site.substation_kv} kV, ${miles(site.nearest_substation_km)}` : verify,
       src("OpenStreetMap power data"),
     ],
     [
@@ -73,15 +70,15 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
       b.grid_congestion?.known ? `${b.grid_congestion.value} GW of generation queued in ${county.name}` : verify,
       src(county.state === "TX" ? "ERCOT GIS Report, Oct 2026" : "Interconnection queue"),
     ],
-    ["Fiber", site.fiber_km !== null && site.fiber_km !== undefined ? `${site.fiber_km} km to fiber service` : verify, src("FCC National Broadband Map (fiber-served blocks)")],
+    ["Fiber", site.fiber_km !== null && site.fiber_km !== undefined ? `${miles(site.fiber_km)} to fiber service` : verify, src("FCC National Broadband Map (fiber-served blocks)")],
     ["Water stress", waterValue, src("WRI Aqueduct 4.0")],
   ];
 
   const keyData: [string, string][] = [
-    ["Location", `${county.name}, ${stateName}`],
+    ["Location", `${county.name}, ${stateLabel}`],
     ["Parcel", `${site.name} · ${site.acres?.toLocaleString()} acres`],
     ["IT capacity", `${e.it_capacity_mw} MW (Phase 1: ${e.phase1_mw} MW)`],
-    ["Interconnection", `${site.substation_kv} kV substation, ${site.nearest_substation_km} km`],
+    ["Interconnection", `${site.substation_kv} kV substation, ${miles(site.nearest_substation_km)}`],
     ["First power", years(t.first_power_month)],
     ["Full build", years(t.full_build_month)],
     ["Estimated investment", money(e.capex_musd.total)],
@@ -128,7 +125,7 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
           </p>
           <h1 className="mt-3 text-[28pt] font-semibold leading-[1.1] tracking-tight">{proposal.title}</h1>
           <p className="mt-4 text-[12pt] text-neutral-700">
-            {site.name} · {county.name}, {stateName}
+            {site.name} · {county.name}, {stateLabel}
           </p>
         </div>
 
@@ -148,7 +145,7 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
             <p className="doc-label">Submitted to</p>
             <p className="mt-1 font-medium">{body}</p>
             <p>
-              {county.name}, {stateName}
+              {county.name}, {stateLabel}
             </p>
           </div>
           <div>
@@ -304,7 +301,12 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
               {selected.map((o, i) => (
                 <tr key={o.commitment}>
                   <td>C-{i + 1}</td>
-                  <td>{o.commitment}</td>
+                  <td>
+                    {o.commitment}
+                    {o.cost_note && !o.upfront_musd && !o.annual_musd ? (
+                      <span className="block text-[8pt] text-neutral-500">{o.cost_note}</span>
+                    ) : null}
+                  </td>
                   <td className="text-neutral-600">{issueFor(o.category) ?? titleCase(o.category)}</td>
                   <td className="num">{usd(o.upfront_musd)}</td>
                   <td className="num">{usd(o.annual_musd)}</td>

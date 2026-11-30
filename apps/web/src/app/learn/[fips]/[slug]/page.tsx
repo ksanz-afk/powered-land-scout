@@ -95,7 +95,7 @@ export default async function LearnArticlePage(props: PageProps<"/learn/[fips]/[
         ) : null}
         <p className="mt-4">
           Have a question this doesn&rsquo;t answer?{" "}
-          <Link href={`/learn/${fips}#have-your-say`} className="font-medium text-foreground underline underline-offset-4">
+          <Link href={`/learn/${fips}/have-your-say`} className="font-medium text-foreground underline underline-offset-4">
             Ask the county
           </Link>
           .

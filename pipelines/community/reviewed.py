@@ -98,11 +98,14 @@ def main():
         destinations.append((path, replace_county(existing, rows, case["fips"])))
     if not args.check:
         for path, rows in destinations:
-            # Keep existing compact fixture convention and focused county diffs.
-            path.write_text("[\n" + ",\n".join(
-                "  " + json.dumps(r, ensure_ascii=False, separators=(",", ":"))
-                for r in rows
-            ) + "\n]\n")
+            # Keep each fixture's existing layout so diffs stay focused on the county.
+            if path.read_text().startswith("[\n  {\n"):
+                path.write_text(json.dumps(rows, indent=2) + "\n")
+            else:
+                path.write_text("[\n" + ",\n".join(
+                    "  " + json.dumps(r, ensure_ascii=False, separators=(",", ":"))
+                    for r in rows
+                ) + "\n]\n")
     print(f"OK: {len(output[0])} reviewed comments for {case['fips']}")
 
 

@@ -18,7 +18,9 @@ import {
 import { pct, titleCase } from "@/lib/format";
 import { communityScore } from "@/lib/scores";
 
-import { TaylorCommunity } from "./taylor-community";
+import { HoodEvidence } from "./hood-evidence";
+import { ShelbyEvidence } from "./shelby-evidence";
+import { ReviewedComments, TaylorCommunity } from "./taylor-community";
 
 export async function generateMetadata(props: PageProps<"/explore/[fips]/community">): Promise<Metadata> {
   const { fips } = await props.params;
@@ -36,6 +38,7 @@ export default async function CommunityPage(props: PageProps<"/explore/[fips]/co
     getSites(),
   ]);
   const reviewedTaylor = fips === "48441" && signals.some((signal) => signal.id.startsWith("sig-48441-reviewed-"));
+  const reviewedShelby = fips === "47157" && signals.some((signal) => signal.id.startsWith("sig-47157-reviewed-"));
   const score = communityScore(sentiment);
   const issueLookup = await getIssues(proposals.flatMap((p) => p.issue_ids));
   const clean = (text: string) => text.replace(/^Sample:\s*/, "");
@@ -44,8 +47,14 @@ export default async function CommunityPage(props: PageProps<"/explore/[fips]/co
     <div className="space-y-8">
       {reviewedTaylor ? (
         <TaylorCommunity signals={signals} issues={issues} score={score} />
+      ) : reviewedShelby ? (
+        <>
+          <ShelbyEvidence />
+          <ReviewedComments signals={signals} issues={issues} score={score} sourceLabel="three r/memphis threads" />
+        </>
       ) : (
         <>
+          {fips === "48221" ? <HoodEvidence /> : null}
           <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.4fr]">
             <div>
               <ScoreTile
@@ -55,9 +64,11 @@ export default async function CommunityPage(props: PageProps<"/explore/[fips]/co
                 caption={
                   !sentiment
                     ? "Not analyzed yet."
-                    : sentiment.signal_count === 0
-                      ? "Sample estimate until public signals are collected. 50 is balanced; higher is more supportive."
-                      : `Based on ${sentiment.signal_count} public signals. 50 is balanced; higher is more supportive.`
+                    : sentiment.basis
+                      ? `${sentiment.basis} 50 is balanced; higher is more supportive.`
+                      : sentiment.signal_count === 0
+                        ? "Sample estimate until public signals are collected. 50 is balanced; higher is more supportive."
+                        : `Based on ${sentiment.signal_count} public signals. 50 is balanced; higher is more supportive.`
                 }
               />
             </div>

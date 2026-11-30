@@ -1,12 +1,16 @@
-import { BookOpen, Briefcase, Droplets, Home, Truck, type LucideIcon } from "lucide-react";
+import { BookOpen, Briefcase, Droplets, Home, Landmark, Truck, Volume2, Wind, Zap, type LucideIcon } from "lucide-react";
 
 const TOPICS: Record<string, { label: string; icon: LucideIcon; tint: string; ink: string }> = {
   water: { label: "Water", icon: Droplets, tint: "#e6f0fb", ink: "#2a78d6" },
   jobs: { label: "Jobs", icon: Briefcase, tint: "#e3f4ec", ink: "#178a62" },
   housing: { label: "Housing", icon: Home, tint: "#f6efe3", ink: "#8a6a35" },
   infrastructure: { label: "Roads", icon: Truck, tint: "#eeeeef", ink: "#55555a" },
+  noise: { label: "Noise", icon: Volume2, tint: "#f3eefb", ink: "#7650ad" },
+  health: { label: "Air quality", icon: Wind, tint: "#e7f1f6", ink: "#2d6782" },
+  energy_costs: { label: "Power", icon: Zap, tint: "#fdf3dc", ink: "#94680a" },
+  local_control: { label: "Local control", icon: Landmark, tint: "#eaeff6", ink: "#43598a" },
 };
-const BASICS = { label: "Basics", icon: BookOpen, tint: "#efedf7", ink: "#5b4fa8" };
+const BASICS = { label: "Basics", icon: BookOpen, tint: "#e6f3f2", ink: "#2c6e6a" };
 
 export function topicStyle(topic: string) {
   return TOPICS[topic] ?? BASICS;

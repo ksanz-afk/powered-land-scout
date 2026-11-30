@@ -7,6 +7,12 @@ line traces back to site or community data.
 import json
 from pathlib import Path
 
+MI_PER_KM = 0.621371  # miles per km: distances are stored in km, shown in miles
+
+
+def _miles(km):
+    return "?" if km is None else f"{km * MI_PER_KM:.1f} mi"
+
 PLAYBOOK_PATH = Path(__file__).with_name("playbook.json")
 ECONOMICS_PATH = Path(__file__).with_name("economics.json")
 MIN_SITE_SCORE = 55
@@ -87,7 +93,7 @@ def project_economics(site, county, commitments, playbook, econ):
             f"Phase 1 is {round(cap['phase1_share'] * 100)}% of the campus.",
             f"Building and electrical/mechanical fit-out: ${cx['building_musd_per_mw']:g}M per MW "
             f"(typical ${cx['building_range'][0]:g}-{cx['building_range'][1]:g}M); servers excluded.",
-            f"Power infrastructure: ${cx['substation_musd']:g}M substation plus ${cx['line_musd_per_km']:g}M per km of line "
+            f"Power infrastructure: ${cx['substation_musd']:g}M substation plus ${cx['line_musd_per_km'] / MI_PER_KM:.1f}M per mile of line "
             f"to the nearest substation.",
             f"Land: ${by_state(cx['land_usd_per_acre'], county['state']):,} per acre in {county['state']}.",
             f"Lease: ${rev['lease_usd_per_kw_month']}/kW-month (typical ${rev['lease_range'][0]}-{rev['lease_range'][1]}); "
@@ -147,6 +153,8 @@ def package_options(commitments, county_issues, sentiment, playbook):
         options.append({"commitment": c, "category": commitment_category(c, playbook),
                         "upfront_musd": costs.get(c, {}).get("upfront", 0),
                         "annual_musd": costs.get(c, {}).get("annual", 0),
+                        **({"cost_note": playbook["commitment_cost_notes"][c]}
+                           if c in playbook.get("commitment_cost_notes", {}) else {}),
                         "selected": c in commitments})
     return options[:12]
 
@@ -294,7 +302,7 @@ def propose_for_site(site, index, county, issues, sentiment, playbook, econ=None
 
     rationale = [
         f"{site['name']} scores {site['score']} ({score_label(site['score']).lower()}): "
-        f"{site.get('substation_kv') or '?'} kV substation {site.get('nearest_substation_km') or '?'} km away, "
+        f"{site.get('substation_kv') or '?'} kV substation {_miles(site.get('nearest_substation_km'))} away, "
         f"{site.get('acres') or '?'} acres."
     ]
     for issue in paired:

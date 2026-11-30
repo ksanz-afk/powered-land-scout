@@ -16,7 +16,7 @@
       "Sound walls and low-noise cooling on residential edges"
     ],
     "rationale": [
-      "Ashburn Corridor Parcel scores 85 (strong): 230 kV substation 1.2 km away, 85 acres.",
+      "Ashburn Corridor Parcel scores 85 (strong): 230 kV substation 0.7 mi away, 85 acres.",
       "Residents rank traffic and road capacity as a top local issue (salience 80%). Commitment: annual county road-repair fund, sized to the project's tax contribution.",
       "Residents rank school capacity as a top local issue (salience 60%). Commitment: technical-education partnership with local high schools.",
       "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
@@ -90,7 +90,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $1,000,000 per acre in VA.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -153,6 +153,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "In power infrastructure cost",
             "selected": false
           },
           {
@@ -160,6 +161,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Paid through the tenant's power bill",
             "selected": false
           },
           {
@@ -167,6 +169,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Lost compute hours; may earn utility payments",
             "selected": false
           },
           {
@@ -181,6 +184,7 @@
             "category": "concern:transmission lines",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Design choice; may lengthen lines",
             "selected": false
           }
         ],
@@ -272,7 +276,7 @@
       "Sound walls and low-noise cooling on residential edges"
     ],
     "rationale": [
-      "West Leesburg Parcel scores 67 (promising): 115 kV substation 4.8 km away, 140 acres.",
+      "West Leesburg Parcel scores 67 (promising): 115 kV substation 3.0 mi away, 140 acres.",
       "Residents rank school capacity as a top local issue (salience 60%). Commitment: technical-education partnership with local high schools.",
       "Residents rank electricity rates as a top local issue (salience 50%). Commitment: pay the full cost of grid upgrades the project requires.",
       "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
@@ -346,7 +350,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $1,000,000 per acre in VA.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -374,6 +378,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "In power infrastructure cost",
             "selected": true
           },
           {
@@ -381,6 +386,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Paid through the tenant's power bill",
             "selected": true
           },
           {
@@ -423,6 +429,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Lost compute hours; may earn utility payments",
             "selected": false
           },
           {
@@ -437,6 +444,7 @@
             "category": "concern:transmission lines",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Design choice; may lengthen lines",
             "selected": false
           }
         ],
@@ -512,63 +520,63 @@
     "is_sample": true
   },
   {
-    "id": "prop-47157-a",
-    "site_id": "site-47157-a",
+    "id": "prop-47157-07708500003",
+    "site_id": "site-47157-07708500003",
     "issue_ids": [
       "iss-47157-1",
       "iss-47157-2"
     ],
-    "title": "Zero-combustion campus with local job training",
-    "pitch": "No on-site turbines means none of the emissions behind past local backlash, verified by independent monitoring. An apprenticeship program and public local-hiring targets put the jobs where residents can see them.",
+    "title": "Clean-gas campus with local job training",
+    "pitch": "Every turbine permitted and controlled before it runs, with emissions published in real time and a fund that cuts other local emissions, answers what residents fought over at Colossus. An apprenticeship program and public local-hiring targets put the jobs where residents can see them.",
     "commitments": [
-      "No on-site combustion generation; grid power with battery backup",
-      "Independent air-quality monitoring near the site, published online",
+      "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time",
+      "Local emissions offset fund: electrify diesel trucks and school buses in nearby neighborhoods",
       "Skilled-trades apprenticeship program with local colleges",
       "Local-hiring target for construction and operations, reported publicly",
-      "Sound walls and low-noise cooling on residential edges"
+      "Closed-loop or air-cooled design with near-zero water draw for cooling"
     ],
     "rationale": [
-      "South Memphis Industrial Tract scores 84 (strong): 161 kV substation 2.0 km away, 210 acres.",
-      "Residents rank air quality as a top local issue (salience 90%). Commitment: no on-site combustion generation; grid power with battery backup.",
-      "Residents rank local job training as a top local issue (salience 70%). Commitment: skilled-trades apprenticeship program with local colleges.",
-      "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
+      "187-acre tract scores 94 (strong): 500 kV substation 0.4 mi away, 187 acres.",
+      "Residents rank air quality near gas turbines as a top local issue (salience 50%). Commitment: every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time.",
+      "Residents rank local jobs and who gets them as a top local issue (salience 36%). Commitment: skilled-trades apprenticeship program with local colleges.",
+      "\u201cWater\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
     ],
-    "community_fit": 76,
+    "community_fit": 86,
     "economics": {
-      "it_capacity_mw": 100,
-      "phase1_mw": 40,
+      "it_capacity_mw": 140,
+      "phase1_mw": 60,
       "capex_musd": {
-        "total": 1155.4,
-        "building": 1100.0,
-        "power": 31.0,
-        "land": 8.4,
-        "community": 16.0
+        "total": 1589.8,
+        "building": 1540.0,
+        "power": 26.8,
+        "land": 7.5,
+        "community": 15.5
       },
       "annual_musd": {
-        "revenue": 168.0,
-        "operating_cost": 42.0,
-        "community": 0.8,
-        "ebitda": 125.2,
-        "local_tax": 13.9
+        "revenue": 235.2,
+        "operating_cost": 58.8,
+        "community": 3.8,
+        "ebitda": 172.6,
+        "local_tax": 19.1
       },
       "payback_years": 9.2,
-      "community_investment_musd": 24.0,
-      "community_share_of_revenue_pct": 1.4,
+      "community_investment_musd": 53.0,
+      "community_share_of_revenue_pct": 2.3,
       "horizon_years": 10,
       "jobs": {
-        "construction_peak": 500,
-        "permanent": 35
+        "construction_peak": 700,
+        "permanent": 49
       },
       "commitment_costs": [
         {
-          "commitment": "No on-site combustion generation; grid power with battery backup",
-          "upfront_musd": 12.0,
-          "annual_musd": 0
+          "commitment": "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time",
+          "upfront_musd": 9.5,
+          "annual_musd": 1.1
         },
         {
-          "commitment": "Independent air-quality monitoring near the site, published online",
+          "commitment": "Local emissions offset fund: electrify diesel trucks and school buses in nearby neighborhoods",
           "upfront_musd": 0,
-          "annual_musd": 0.15
+          "annual_musd": 2.0
         },
         {
           "commitment": "Skilled-trades apprenticeship program with local colleges",
@@ -581,28 +589,33 @@
           "annual_musd": 0.05
         },
         {
-          "commitment": "Sound walls and low-noise cooling on residential edges",
-          "upfront_musd": 4.0,
+          "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+          "upfront_musd": 6.0,
           "annual_musd": 0
         }
       ],
       "local_equivalents": [
         {
           "label": "teacher salaries a year",
-          "value": 220,
+          "value": 310,
           "from": "local tax"
         },
         {
           "label": "miles of road resurfaced a year",
-          "value": 14,
+          "value": 19,
           "from": "local tax"
+        },
+        {
+          "label": "households' yearly water use saved",
+          "value": 3700,
+          "from": "near-zero-water cooling vs. evaporative (~408M gallons a year)"
         }
       ],
       "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $40,000 per acre in TN.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -612,17 +625,17 @@
       "package": {
         "options": [
           {
-            "commitment": "No on-site combustion generation; grid power with battery backup",
+            "commitment": "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time",
             "category": "health",
-            "upfront_musd": 12.0,
-            "annual_musd": 0,
+            "upfront_musd": 9.5,
+            "annual_musd": 1.1,
             "selected": true
           },
           {
-            "commitment": "Independent air-quality monitoring near the site, published online",
+            "commitment": "Local emissions offset fund: electrify diesel trucks and school buses in nearby neighborhoods",
             "category": "health",
             "upfront_musd": 0,
-            "annual_musd": 0.15,
+            "annual_musd": 2.0,
             "selected": true
           },
           {
@@ -640,17 +653,31 @@
             "selected": true
           },
           {
-            "commitment": "Sound walls and low-noise cooling on residential edges",
-            "category": "concern:noise",
-            "upfront_musd": 4.0,
+            "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+            "category": "water",
+            "upfront_musd": 6.0,
             "annual_musd": 0,
             "selected": true
+          },
+          {
+            "commitment": "Independent fenceline air monitoring, published in real time",
+            "category": "health",
+            "upfront_musd": 0.5,
+            "annual_musd": 0.15,
+            "selected": false
           },
           {
             "commitment": "Community health liaison with quarterly public updates",
             "category": "health",
             "upfront_musd": 0,
             "annual_musd": 0.1,
+            "selected": false
+          },
+          {
+            "commitment": "No on-site combustion generation; grid power with battery backup",
+            "category": "health",
+            "upfront_musd": 12.0,
+            "annual_musd": 0,
             "selected": false
           },
           {
@@ -661,55 +688,51 @@
             "selected": false
           },
           {
-            "commitment": "Annual county road-repair fund, sized to the project's tax contribution",
-            "category": "infrastructure",
+            "commitment": "Pay the full cost of grid upgrades the project requires",
+            "category": "energy_costs",
             "upfront_musd": 0,
-            "annual_musd": 1.0,
-            "selected": false
-          },
-          {
-            "commitment": "Construction traffic plan that keeps trucks off residential roads",
-            "category": "infrastructure",
-            "upfront_musd": 0.5,
             "annual_musd": 0,
+            "cost_note": "In power infrastructure cost",
             "selected": false
           },
           {
-            "commitment": "Intersection upgrades at the site entrance before construction starts",
-            "category": "infrastructure",
-            "upfront_musd": 2.0,
-            "annual_musd": 0,
-            "selected": false
-          },
-          {
-            "commitment": "Published noise limits with independent monitoring",
-            "category": "concern:noise",
+            "commitment": "Accept a large-load tariff so residential rates don't absorb the project",
+            "category": "energy_costs",
             "upfront_musd": 0,
-            "annual_musd": 0.08,
+            "annual_musd": 0,
+            "cost_note": "Paid through the tenant's power bill",
+            "selected": false
+          },
+          {
+            "commitment": "Reduce load during grid peaks when the utility asks",
+            "category": "energy_costs",
+            "upfront_musd": 0,
+            "annual_musd": 0,
+            "cost_note": "Lost compute hours; may earn utility payments",
             "selected": false
           }
         ],
         "top_issues": [
           {
             "category": "health",
-            "issue": "Air quality",
-            "salience": 0.9
+            "issue": "Air quality near gas turbines",
+            "salience": 0.5
           },
           {
             "category": "jobs",
-            "issue": "Local job training",
-            "salience": 0.7
+            "issue": "Local jobs and who gets them",
+            "salience": 0.35714285714285715
           },
           {
-            "category": "infrastructure",
-            "issue": "Road repair backlog",
-            "salience": 0.5
+            "category": "energy_costs",
+            "issue": "Grid strain and power bills",
+            "salience": 0.14285714285714285
           }
         ],
         "base": {
-          "capex_ex_community_musd": 1139.4,
-          "revenue_musd": 168.0,
-          "operating_cost_musd": 42.0
+          "capex_ex_community_musd": 1574.3,
+          "revenue_musd": 235.2,
+          "operating_cost_musd": 58.8
         }
       }
     },
@@ -726,12 +749,12 @@
           "end_month": 24
         },
         {
-          "phase": "Phase 1 construction (40 MW)",
+          "phase": "Phase 1 construction (60 MW)",
           "start_month": 24,
           "end_month": 42
         },
         {
-          "phase": "Phase 2 build-out (to 100 MW)",
+          "phase": "Phase 2 build-out (to 140 MW)",
           "start_month": 42,
           "end_month": 66
         }
@@ -741,72 +764,72 @@
     },
     "risks": [
       {
-        "risk": "Site data not yet confirmed: grid queue congestion.",
+        "risk": "Site data not yet confirmed: zoning.",
         "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
       },
       {
-        "risk": "Interconnection timing at the 161 kV substation sets the first-power date.",
+        "risk": "Interconnection timing at the 500 kV substation sets the first-power date.",
         "mitigation": "File interconnection requests at site control; size Phase 1 to available capacity."
       },
       {
-        "risk": "Resident concern about air quality.",
-        "mitigation": "No on-site combustion generation; grid power with battery backup"
+        "risk": "Resident concern about health.",
+        "mitigation": "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time"
       },
       {
-        "risk": "Resident concern about noise.",
-        "mitigation": "Sound walls and low-noise cooling on residential edges"
+        "risk": "Resident concern about water.",
+        "mitigation": "Closed-loop or air-cooled design with near-zero water draw for cooling"
       }
     ],
     "status": "draft",
-    "is_sample": true
+    "is_sample": false
   },
   {
-    "id": "prop-47157-b",
-    "site_id": "site-47157-b",
+    "id": "prop-47157-D010700057",
+    "site_id": "site-47157-D010700057",
     "issue_ids": [
       "iss-47157-2",
-      "iss-47157-3"
+      "iss-47157-5"
     ],
-    "title": "Local-jobs campus with a county road fund",
-    "pitch": "An apprenticeship program and public local-hiring targets put the jobs where residents can see them. A dedicated road fund turns part of the project's tax contribution into the repairs residents keep asking for.",
+    "title": "Local-jobs campus with no cost shift to ratepayers",
+    "pitch": "An apprenticeship program and public local-hiring targets put the jobs where residents can see them. Paying its full grid costs and flexing during peaks keeps the project off residents' electricity bills.",
     "commitments": [
       "Skilled-trades apprenticeship program with local colleges",
       "Local-hiring target for construction and operations, reported publicly",
-      "Annual county road-repair fund, sized to the project's tax contribution",
-      "Construction traffic plan that keeps trucks off residential roads",
-      "No on-site combustion generation; grid power with battery backup"
+      "Pay the full cost of grid upgrades the project requires",
+      "Accept a large-load tariff so residential rates don't absorb the project",
+      "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time"
     ],
     "rationale": [
-      "North Shelby Parcel scores 67 (promising): 161 kV substation 6.5 km away, 120 acres.",
-      "Residents rank local job training as a top local issue (salience 70%). Commitment: skilled-trades apprenticeship program with local colleges.",
-      "Residents rank road repair backlog as a top local issue (salience 50%). Commitment: annual county road-repair fund, sized to the project's tax contribution.",
-      "\u201cAir quality\u201d is one of the most-raised concerns about data centers here. Commitment: no on-site combustion generation; grid power with battery backup."
+      "216-acre tract scores 94 (strong): 500 kV substation 0.9 mi away, 216 acres.",
+      "Residents rank local jobs and who gets them as a top local issue (salience 36%). Commitment: skilled-trades apprenticeship program with local colleges.",
+      "Residents rank grid strain and power bills as a top local issue (salience 14%). Commitment: pay the full cost of grid upgrades the project requires.",
+      "\u201cHealth\u201d is one of the most-raised concerns about data centers here. Commitment: every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time."
     ],
     "community_fit": 100,
     "economics": {
-      "it_capacity_mw": 90,
-      "phase1_mw": 40,
+      "it_capacity_mw": 160,
+      "phase1_mw": 60,
       "capex_musd": {
-        "total": 1051.8,
-        "building": 990.0,
-        "power": 44.5,
-        "land": 4.8,
-        "community": 12.5
+        "total": 1807.3,
+        "building": 1760.0,
+        "power": 29.2,
+        "land": 8.6,
+        "community": 9.5
       },
       "annual_musd": {
-        "revenue": 151.2,
-        "operating_cost": 37.8,
-        "community": 1.6,
-        "ebitda": 111.7,
-        "local_tax": 12.6
+        "revenue": 268.8,
+        "operating_cost": 67.2,
+        "community": 1.8,
+        "ebitda": 199.9,
+        "local_tax": 21.7
       },
-      "payback_years": 9.4,
-      "community_investment_musd": 29.0,
-      "community_share_of_revenue_pct": 1.9,
+      "payback_years": 9.0,
+      "community_investment_musd": 27.0,
+      "community_share_of_revenue_pct": 1.0,
       "horizon_years": 10,
       "jobs": {
-        "construction_peak": 450,
-        "permanent": 31
+        "construction_peak": 800,
+        "permanent": 56
       },
       "commitment_costs": [
         {
@@ -820,30 +843,30 @@
           "annual_musd": 0.05
         },
         {
-          "commitment": "Annual county road-repair fund, sized to the project's tax contribution",
+          "commitment": "Pay the full cost of grid upgrades the project requires",
           "upfront_musd": 0,
-          "annual_musd": 1.0
-        },
-        {
-          "commitment": "Construction traffic plan that keeps trucks off residential roads",
-          "upfront_musd": 0.5,
           "annual_musd": 0
         },
         {
-          "commitment": "No on-site combustion generation; grid power with battery backup",
-          "upfront_musd": 12.0,
+          "commitment": "Accept a large-load tariff so residential rates don't absorb the project",
+          "upfront_musd": 0,
           "annual_musd": 0
+        },
+        {
+          "commitment": "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time",
+          "upfront_musd": 9.5,
+          "annual_musd": 1.1
         }
       ],
       "local_equivalents": [
         {
           "label": "teacher salaries a year",
-          "value": 200,
+          "value": 350,
           "from": "local tax"
         },
         {
           "label": "miles of road resurfaced a year",
-          "value": 13,
+          "value": 22,
           "from": "local tax"
         }
       ],
@@ -851,7 +874,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $40,000 per acre in TN.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -875,30 +898,39 @@
             "selected": true
           },
           {
-            "commitment": "Annual county road-repair fund, sized to the project's tax contribution",
-            "category": "infrastructure",
+            "commitment": "Pay the full cost of grid upgrades the project requires",
+            "category": "energy_costs",
             "upfront_musd": 0,
-            "annual_musd": 1.0,
+            "annual_musd": 0,
+            "cost_note": "In power infrastructure cost",
             "selected": true
           },
           {
-            "commitment": "Construction traffic plan that keeps trucks off residential roads",
-            "category": "infrastructure",
+            "commitment": "Accept a large-load tariff so residential rates don't absorb the project",
+            "category": "energy_costs",
+            "upfront_musd": 0,
+            "annual_musd": 0,
+            "cost_note": "Paid through the tenant's power bill",
+            "selected": true
+          },
+          {
+            "commitment": "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time",
+            "category": "health",
+            "upfront_musd": 9.5,
+            "annual_musd": 1.1,
+            "selected": true
+          },
+          {
+            "commitment": "Local emissions offset fund: electrify diesel trucks and school buses in nearby neighborhoods",
+            "category": "health",
+            "upfront_musd": 0,
+            "annual_musd": 2.0,
+            "selected": false
+          },
+          {
+            "commitment": "Independent fenceline air monitoring, published in real time",
+            "category": "health",
             "upfront_musd": 0.5,
-            "annual_musd": 0,
-            "selected": true
-          },
-          {
-            "commitment": "No on-site combustion generation; grid power with battery backup",
-            "category": "health",
-            "upfront_musd": 12.0,
-            "annual_musd": 0,
-            "selected": true
-          },
-          {
-            "commitment": "Independent air-quality monitoring near the site, published online",
-            "category": "health",
-            "upfront_musd": 0,
             "annual_musd": 0.15,
             "selected": false
           },
@@ -910,6 +942,13 @@
             "selected": false
           },
           {
+            "commitment": "No on-site combustion generation; grid power with battery backup",
+            "category": "health",
+            "upfront_musd": 12.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
             "commitment": "Hiring pipeline for program graduates",
             "category": "jobs",
             "upfront_musd": 0,
@@ -917,48 +956,42 @@
             "selected": false
           },
           {
-            "commitment": "Intersection upgrades at the site entrance before construction starts",
-            "category": "infrastructure",
-            "upfront_musd": 2.0,
-            "annual_musd": 0,
-            "selected": false
-          },
-          {
-            "commitment": "Sound walls and low-noise cooling on residential edges",
-            "category": "concern:noise",
-            "upfront_musd": 4.0,
-            "annual_musd": 0,
-            "selected": false
-          },
-          {
-            "commitment": "Published noise limits with independent monitoring",
-            "category": "concern:noise",
+            "commitment": "Reduce load during grid peaks when the utility asks",
+            "category": "energy_costs",
             "upfront_musd": 0,
-            "annual_musd": 0.08,
+            "annual_musd": 0,
+            "cost_note": "Lost compute hours; may earn utility payments",
+            "selected": false
+          },
+          {
+            "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+            "category": "water",
+            "upfront_musd": 6.0,
+            "annual_musd": 0,
             "selected": false
           }
         ],
         "top_issues": [
           {
             "category": "health",
-            "issue": "Air quality",
-            "salience": 0.9
+            "issue": "Air quality near gas turbines",
+            "salience": 0.5
           },
           {
             "category": "jobs",
-            "issue": "Local job training",
-            "salience": 0.7
+            "issue": "Local jobs and who gets them",
+            "salience": 0.35714285714285715
           },
           {
-            "category": "infrastructure",
-            "issue": "Road repair backlog",
-            "salience": 0.5
+            "category": "energy_costs",
+            "issue": "Grid strain and power bills",
+            "salience": 0.14285714285714285
           }
         ],
         "base": {
-          "capex_ex_community_musd": 1039.3,
-          "revenue_musd": 151.2,
-          "operating_cost_musd": 37.8
+          "capex_ex_community_musd": 1797.8,
+          "revenue_musd": 268.8,
+          "operating_cost_musd": 67.2
         }
       }
     },
@@ -975,12 +1008,12 @@
           "end_month": 24
         },
         {
-          "phase": "Phase 1 construction (40 MW)",
+          "phase": "Phase 1 construction (60 MW)",
           "start_month": 24,
           "end_month": 42
         },
         {
-          "phase": "Phase 2 build-out (to 90 MW)",
+          "phase": "Phase 2 build-out (to 160 MW)",
           "start_month": 42,
           "end_month": 66
         }
@@ -990,24 +1023,24 @@
     },
     "risks": [
       {
-        "risk": "Site data not yet confirmed: grid queue congestion.",
+        "risk": "Site data not yet confirmed: zoning.",
         "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
       },
       {
-        "risk": "Interconnection timing at the 161 kV substation sets the first-power date.",
+        "risk": "Interconnection timing at the 500 kV substation sets the first-power date.",
         "mitigation": "File interconnection requests at site control; size Phase 1 to available capacity."
       },
       {
-        "risk": "Resident concern about air quality.",
-        "mitigation": "No on-site combustion generation; grid power with battery backup"
+        "risk": "Resident concern about health.",
+        "mitigation": "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time"
       },
       {
-        "risk": "Resident concern about noise.",
+        "risk": "Resident concern about water.",
         "mitigation": "Address directly in public engagement and the benefits agreement."
       }
     ],
     "status": "draft",
-    "is_sample": true
+    "is_sample": false
   },
   {
     "id": "prop-53025-b",
@@ -1026,7 +1059,7 @@
       "Sound walls and low-noise cooling on residential edges"
     ],
     "rationale": [
-      "Moses Lake Parcel scores 77 (strong): 230 kV substation 3.1 km away, 180 acres.",
+      "Moses Lake Parcel scores 77 (strong): 230 kV substation 1.9 mi away, 180 acres.",
       "Residents rank groundwater and aquifer levels as a top local issue (salience 90%). Commitment: closed-loop or air-cooled design with near-zero water draw for cooling.",
       "Residents rank school funding as a top local issue (salience 60%). Commitment: technical-education partnership with local high schools.",
       "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
@@ -1105,7 +1138,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $20,000 per acre in WA.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -1284,7 +1317,7 @@
       "Closed-loop or air-cooled design with near-zero water draw for cooling"
     ],
     "rationale": [
-      "Quincy Industrial Park scores 75 (strong): 115 kV substation 0.8 km away, 95 acres.",
+      "Quincy Industrial Park scores 75 (strong): 115 kV substation 0.5 mi away, 95 acres.",
       "Residents rank school funding as a top local issue (salience 60%). Commitment: technical-education partnership with local high schools.",
       "Residents rank affordable housing as a top local issue (salience 50%). Commitment: contribution to a local workforce-housing fund.",
       "\u201cWater use\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
@@ -1363,7 +1396,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $20,000 per acre in WA.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -1542,7 +1575,7 @@
       "Contribution to a local workforce-housing fund"
     ],
     "rationale": [
-      "Survey 158, Block 64 scores 91 (strong): 345 kV substation 0.8 km away, 501 acres.",
+      "Survey 158, Block 64 scores 91 (strong): 345 kV substation 0.5 mi away, 501 acres.",
       "Residents rank water supply reliability as a top local issue (salience 60%). Commitment: closed-loop or air-cooled design with near-zero water draw for cooling.",
       "Residents rank local jobs and training as a top local issue (salience 60%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "\u201cHousing\u201d is one of the most-raised concerns about data centers here. Commitment: contribution to a local workforce-housing fund."
@@ -1621,7 +1654,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $4,000 per acre in TX.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -1778,7 +1811,7 @@
       "Closed-loop or air-cooled design with near-zero water draw for cooling"
     ],
     "rationale": [
-      "Survey 228, Block 64 scores 88 (strong): 345 kV substation 2.0 km away, 321 acres.",
+      "Survey 228, Block 64 scores 88 (strong): 345 kV substation 1.2 mi away, 321 acres.",
       "Residents rank local jobs and training as a top local issue (salience 60%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "Residents rank housing affordability as a top local issue (salience 30%). Commitment: contribution to a local workforce-housing fund.",
       "\u201cWater\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
@@ -1857,7 +1890,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $4,000 per acre in TX.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -2013,7 +2046,7 @@
       "Sound walls and low-noise cooling on residential edges"
     ],
     "rationale": [
-      "1015 Mitchell Bend scores 93 (strong): 345 kV substation 0.7 km away, 309 acres.",
+      "1015 Mitchell Bend scores 94 (strong): 345 kV substation 0.4 mi away, 309 acres.",
       "Residents rank water use and the Paluxy watershed as a top local issue (salience 90%). Commitment: closed-loop or air-cooled design with near-zero water draw for cooling.",
       "Residents rank noise from industrial sites as a top local issue (salience 80%). Commitment: written community benefits agreement with annual public reporting.",
       "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
@@ -2087,7 +2120,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $4,000 per acre in TX.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -2212,7 +2245,7 @@
     },
     "risks": [
       {
-        "risk": "Site data not yet confirmed: land cover, zoning.",
+        "risk": "Site data not yet confirmed: zoning.",
         "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
       },
       {
@@ -2247,7 +2280,7 @@
       "Closed-loop or air-cooled design with near-zero water draw for cooling"
     ],
     "rationale": [
-      "477-acre tract scores 92 (strong): 345 kV substation 1.0 km away, 477 acres.",
+      "477-acre tract scores 93 (strong): 345 kV substation 0.6 mi away, 477 acres.",
       "Residents rank noise from industrial sites as a top local issue (salience 80%). Commitment: written community benefits agreement with annual public reporting.",
       "Residents rank traffic and rural roads as a top local issue (salience 60%). Commitment: annual county road-repair fund, sized to the project's tax contribution.",
       "\u201cWater\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
@@ -2321,7 +2354,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $4,000 per acre in TX.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -2446,7 +2479,7 @@
     },
     "risks": [
       {
-        "risk": "Site data not yet confirmed: land cover, zoning.",
+        "risk": "Site data not yet confirmed: zoning.",
         "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
       },
       {

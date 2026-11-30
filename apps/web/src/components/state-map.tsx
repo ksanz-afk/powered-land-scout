@@ -44,6 +44,13 @@ export function StateMap({ geojsonUrl, explorable }: { geojsonUrl: string; explo
         },
       });
       map.addLayer({ id: "line", type: "line", source: "counties", paint: { "line-color": "#ffffff", "line-width": 0.6 } });
+      map.addLayer({
+        id: "analyzed",
+        type: "line",
+        source: "counties",
+        filter: ["in", ["get", "fips"], ["literal", explorable]],
+        paint: { "line-color": "#1d1d1f", "line-width": 2.5 },
+      });
       map.on("mousemove", "fill", (e) => {
         const p = e.features?.[0]?.properties as Record<string, number | string> | undefined;
         if (!p) return;
@@ -52,8 +59,8 @@ export function StateMap({ geojsonUrl, explorable }: { geojsonUrl: string; explo
           .setLngLat(e.lngLat)
           .setHTML(
             `<div style="font:600 13px system-ui">${p.name} County</div>` +
-              `<div style="font:12px system-ui;color:#52514e">Power index ${p.power_index} · ${p.substations_345kv} at 345 kV+ · ${p.substations_115kv} at 115 kV+</div>` +
-              (explorable.includes(String(p.fips)) ? `<div style="font:12px system-ui;color:#2a78d6;margin-top:2px">Click to explore</div>` : ""),
+              `<div style="font:12px system-ui;color:#52514e">Grid access ${p.power_index} · ${p.substations_345kv} at 345 kV+ · ${p.substations_115kv} at 115 kV+${String(p.metro) === "true" ? " · metro core" : ""}</div>` +
+              (explorable.includes(String(p.fips)) ? `<div style="font:12px system-ui;color:#2a78d6;margin-top:2px">Analyzed · click to explore</div>` : ""),
           )
           .addTo(map);
       });

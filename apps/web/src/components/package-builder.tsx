@@ -78,7 +78,7 @@ export function PackageBuilder({ pkg, horizonYears }: { pkg: ProposalPackage; ho
                       {o.upfront_musd ? money(o.upfront_musd) : ""}
                       {o.upfront_musd && o.annual_musd ? " + " : ""}
                       {o.annual_musd ? `${money(o.annual_musd)}/yr` : ""}
-                      {!o.upfront_musd && !o.annual_musd ? "No added cost" : ""}
+                      {!o.upfront_musd && !o.annual_musd ? (o.cost_note ?? "No added cost") : ""}
                     </span>
                   </label>
                 );

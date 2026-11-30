@@ -9,7 +9,10 @@
     python run.py enrich-substations inputs/x.json S W N E
                                                   fill substation distance/kV from OSM
     python run.py enrich-queue inputs/taylor_candidates.json --gis ../../data/ercot/GIS_Report_October2026.xlsx
-                                                  fill county_queue_gw from ERCOT's GIS Report
+    python run.py enrich-queue inputs/shelby_candidates.json --lbnl ../../data/lbnl/LBNL_Ix_Queue_Data_File_thru2025.xlsx
+                                                  fill county_queue_gw (ERCOT for Texas, LBNL elsewhere)
+    python run.py enrich-landcover inputs/hood_candidates.json
+                                                  fill missing land cover from USGS NLCD 2021
     python run.py enrich-water inputs/taylor_candidates.json
                                                   fill water_stress from WRI Aqueduct 4.0 + HydroBASINS
     python run.py enrich-fiber inputs/taylor_candidates.json --fcc ../../data/fcc/fiber_48441_48221.csv
@@ -54,16 +57,28 @@ def score(paths):
         print(f"  excluded {e['id']}: {', '.join(e['reasons'])}")
 
 
-def build_candidates(shp, fips, substations_cache, out, min_acres, max_km, min_kv, top, flood=False):
-    """Real parcels -> scored candidate features for one county (top N kept)."""
+def build_candidates(shp, fips, substations_cache, out, min_acres, max_km, min_kv, top, flood=False, landuse=None):
+    """Real parcels -> scored candidate features for one county (top N kept).
+
+    `shp` is a TxGIO parcel shapefile, or a Memphis tax-parcel GeoJSON with `landuse`
+    (an Overpass land-use response) for Shelby County, TN."""
     from sources.geo import nearest
     from sources.osm_substations import parse_overpass
-    from sources.txgio_parcels import load_parcels
+    if str(shp).endswith(".geojson"):
+        from sources.memphis_parcels import load_parcels as memphis_parcels
+
+        parcels = memphis_parcels(shp, min_acres, landuse)
+        source = "City of Memphis tax parcel {pid}; land use from OpenStreetMap"
+    else:
+        from sources.txgio_parcels import load_parcels
+
+        parcels = load_parcels(shp, min_acres)
+        source = "TxGIO StratMap 2026 parcel {pid}"
 
     config = load_config()
     subs = parse_overpass(json.loads(Path(substations_cache).read_text()))
     candidates = []
-    for p in load_parcels(shp, min_acres):
+    for p in parcels:
         hit = nearest(p["lat"], p["lng"], subs, min_kv=min_kv)
         if not hit or hit[0] > max_km:
             continue
@@ -89,7 +104,7 @@ def build_candidates(shp, fips, substations_cache, out, min_acres, max_km, min_k
             "zoning_label": use.get("label") or "Unknown land use",
             "protected_land": False,
             "is_sample": False,
-            "notes": (f"TxGIO StratMap 2026 parcel {p['prop_id']}. Substation from OpenStreetMap. "
+            "notes": (f"{source.format(pid=p['prop_id'])}. Substation from OpenStreetMap. "
                       + ("Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral."
                          if flood else "Fiber, water stress and flood risk not yet sourced, so they count as neutral.")),
         })
@@ -124,22 +139,29 @@ def build_candidates(shp, fips, substations_cache, out, min_acres, max_km, min_k
 COUNTY_NAMES = ROOT / "data/census/cb_2023_us_county_20m.dbf"
 
 
-def enrich_queue(paths, gis):
-    """Set county_queue_gw (queued generation, GW) on each candidate from ERCOT's GIS Report."""
-    from sources.ercot_queue import queued_mw_by_county
+def enrich_queue(paths, gis=None, lbnl=None):
+    """Set county_queue_gw (queued generation, GW) per candidate from ERCOT's GIS Report
+    (Texas, monthly) or LBNL Queued Up (nationwide, annual)."""
     from sources.shapefile_lite import read_dbf
 
-    queued = queued_mw_by_county(gis)
-    names = {r["geoid"]: r["name"] for r in read_dbf(COUNTY_NAMES, ["geoid", "name"]) if r}
-    label = Path(gis).stem.replace("_", " ")
+    if gis:
+        from sources.ercot_queue import queued_mw_by_county
+
+        by_name = queued_mw_by_county(gis)
+        names = {r["geoid"]: r["name"] for r in read_dbf(COUNTY_NAMES, ["geoid", "name"]) if r}
+        lookup = lambda fips: by_name.get(names.get(fips, "").title(), 0.0)
+        note = f"Grid queue from ERCOT {Path(gis).stem.replace('_', ' ')}."
+    else:
+        from sources.lbnl_queue import queued_mw_by_fips
+
+        by_fips = queued_mw_by_fips(lbnl)
+        lookup = lambda fips: by_fips.get(fips, 0.0)
+        note = "Grid queue from LBNL Queued Up (active requests through 2025)."
     for path in paths:
         rows = json.loads(Path(path).read_text())
         for c in rows:
-            county = names.get(c["fips"], "").title()
-            c["county_queue_gw"] = round(queued.get(county, 0.0) / 1000, 2)
-            note = f"Grid queue from ERCOT {label}."
-            if note not in c.get("notes", ""):
-                c["notes"] = f"{c.get('notes', '').rstrip()} {note}".strip()
+            c["county_queue_gw"] = round(lookup(c["fips"]) / 1000, 2)
+            _add_note(c, note)
         Path(path).write_text(json.dumps(rows, indent=2) + "\n")
         print(f"{path}: {len(rows)} candidates; queue {rows[0]['county_queue_gw'] if rows else '-'} GW")
 
@@ -206,6 +228,32 @@ def enrich_fiber(paths, fcc_csv):
         print(f"{path}: fiber km {[c.get('fiber_km') for c in rows]}")
 
 
+NLCD_CACHE = ROOT / "data/nlcd_points.json"
+
+
+def enrich_landcover(paths):
+    """Fill land_cover from USGS NLCD 2021 where parcel records have none; label unmapped land use."""
+    from sources.nlcd_landcover import CLASSES, nlcd_class
+
+    for path in paths:
+        rows = json.loads(Path(path).read_text())
+        filled = 0
+        for c in rows:
+            if c.get("land_cover"):
+                continue
+            code = nlcd_class(c["lat"], c["lng"], cache=NLCD_CACHE)
+            if code in CLASSES:
+                cover, label = CLASSES[code]
+                c["land_cover"] = cover
+                filled += 1
+                if c.get("zoning_label") in (None, "Land use not mapped", "Unknown land use") or str(
+                        c.get("zoning_label", "")).startswith("Mostly undeveloped"):
+                    c["zoning_label"] = f"{label} (USGS land cover)"
+                _add_note(c, "Land cover from USGS NLCD 2021.")
+        Path(path).write_text(json.dumps(rows, indent=2) + "\n")
+        print(f"{path}: land cover filled for {filled} of {len(rows)}")
+
+
 def enrich_substations(path, bbox, min_kv, cache=None):
     from sources.geo import nearest
     from sources.osm_substations import fetch_substations
@@ -238,9 +286,13 @@ if __name__ == "__main__":
     b.add_argument("--min-kv", type=float, default=115)
     b.add_argument("--top", type=int, default=8)
     b.add_argument("--flood", action="store_true", help="look up FEMA flood zones for the shortlist")
+    b.add_argument("--landuse", help="Overpass land-use response (for parcel GeoJSON without land-use codes)")
     q = sub.add_parser("enrich-queue")
     q.add_argument("paths", nargs="+")
-    q.add_argument("--gis", required=True, help="ERCOT GIS Report .xlsx")
+    q.add_argument("--gis", help="ERCOT GIS Report .xlsx (Texas)")
+    q.add_argument("--lbnl", help="LBNL Queued Up data file .xlsx (nationwide)")
+    lc = sub.add_parser("enrich-landcover")
+    lc.add_argument("paths", nargs="+")
     w = sub.add_parser("enrich-water")
     w.add_argument("paths", nargs="+")
     fb = sub.add_parser("enrich-fiber")
@@ -258,9 +310,11 @@ if __name__ == "__main__":
         score(args.paths)
     elif args.cmd == "build-candidates":
         build_candidates(args.shp, args.fips, args.substations, args.out, args.min_acres,
-                         args.max_km, args.min_kv, args.top, args.flood)
+                         args.max_km, args.min_kv, args.top, args.flood, args.landuse)
     elif args.cmd == "enrich-queue":
-        enrich_queue(args.paths, args.gis)
+        enrich_queue(args.paths, args.gis, args.lbnl)
+    elif args.cmd == "enrich-landcover":
+        enrich_landcover(args.paths)
     elif args.cmd == "enrich-water":
         enrich_water(args.paths)
     elif args.cmd == "enrich-fiber":

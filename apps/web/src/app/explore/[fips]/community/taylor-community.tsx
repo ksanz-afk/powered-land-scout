@@ -4,7 +4,17 @@ import { Panel } from "@/components/section";
 import { titleCase } from "@/lib/format";
 import type { CommunityIssue, CommunitySignal } from "@/lib/types";
 
-const topicLabels: Record<string, string> = { water: "Water", jobs: "Jobs", housing: "Housing", infrastructure: "Roads", roads: "Roads" };
+const topicLabels: Record<string, string> = {
+  water: "Water",
+  jobs: "Jobs",
+  housing: "Housing",
+  infrastructure: "Roads",
+  roads: "Roads",
+  health: "Air quality",
+  energy_costs: "Power and bills",
+  grid: "Grid",
+  taxes: "Taxes",
+};
 
 const STANCE: Record<string, { label: string; color: string }> = {
   support: { label: "Supportive", color: "var(--viz-community)" },
@@ -68,10 +78,24 @@ export function TaylorCommunity({ signals, issues, score }: {
           </div>
         </div>
       </Panel>
+      <ReviewedComments signals={signals} issues={issues} score={score} sourceLabel="one Abilene Reddit thread" />
+    </>
+  );
+}
+
+/** Score, topic bars and the reviewed comments for any county with a reviewed comment sample. */
+export function ReviewedComments({ signals, issues, score, sourceLabel }: {
+  signals: CommunitySignal[];
+  issues: CommunityIssue[];
+  score: number | null;
+  sourceLabel: string;
+}) {
+  return (
+    <>
       <div className="grid items-start gap-5 md:grid-cols-[0.85fr_1.15fr]">
         <div>
           <ScoreTile
-            title={`${signals.length} selected comments from one Abilene Reddit thread`}
+            title={`${signals.length} selected comments from ${sourceLabel}`}
             score={score}
             tone="community"
             caption={`${signals.filter((s) => s.stance_on_dc === "support").length} in favor · ${signals.filter((s) => s.stance_on_dc === "oppose").length} opposed`}
