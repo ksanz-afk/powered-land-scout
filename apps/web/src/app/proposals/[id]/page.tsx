@@ -3,6 +3,10 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BarList } from "@/components/bar-list";
+import { CountUp, Reveal } from "@/components/motion";
+import { PackageBuilder } from "@/components/package-builder";
+import { SatelliteMap } from "@/components/satellite-map";
+import { SitePlan } from "@/components/site-plan";
 import { PrintButton } from "@/components/print-button";
 import { SamplePill } from "@/components/sample-pill";
 import { ScoreTile } from "@/components/score-tile";
@@ -10,7 +14,7 @@ import { Panel } from "@/components/section";
 import { StatGrid } from "@/components/stat-grid";
 import { TimelineChart } from "@/components/timeline-chart";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
-import { getCounty, getIssues, getProposal, getProposals, getSentiment, getSite } from "@/lib/data";
+import { getCounty, getProposal, getProposals, getSentiment, getSignalsByCounty, getSite } from "@/lib/data";
 import { money, pct, titleCase } from "@/lib/format";
 import { communityScore } from "@/lib/scores";
 
@@ -27,15 +31,34 @@ export async function generateMetadata(props: PageProps<"/proposals/[id]">): Pro
 
 const clean = (text: string) => text.replace(/^Sample:\s*/, "");
 
-function Section({ n, title, children }: { n: number; title: string; children: React.ReactNode }) {
+const ICONS: Record<string, string> = {
+  glance: "M4 13h4v7H4zM10 8h4v12h-4zM16 4h4v16h-4z",
+  site: "M12 2l8 4v12l-8 4-8-4V6zM4 6l8 4 8-4M12 10v12",
+  voices: "M4 5h16v10H9l-5 4z",
+  package: "M5 12l4 4 10-10",
+  time: "M12 6v6l4 2M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18z",
+  money: "M12 3v18M16 7H10a3 3 0 0 0 0 6h4a3 3 0 0 1 0 6H8",
+  why: "M9 9a3 3 0 1 1 4 2.8c-.6.3-1 .9-1 1.6V15M12 18h.01",
+  risk: "M12 3l10 18H2zM12 10v4M12 17h.01",
+  notes: "M6 3h9l3 3v15H6zM9 9h6M9 13h6M9 17h4",
+};
+
+function Section({ n, icon, title, children }: { n: number; icon: string; title: string; children: React.ReactNode }) {
   return (
-    <section className="space-y-5 break-inside-avoid">
-      <h2 className="flex items-baseline gap-3 text-2xl font-semibold">
-        <span className="text-base font-medium text-muted-foreground">{String(n).padStart(2, "0")}</span>
-        {title}
-      </h2>
-      {children}
-    </section>
+    <Reveal>
+      <section className="space-y-5 break-inside-avoid">
+        <h2 className="flex items-center gap-3 text-2xl font-semibold">
+          <span className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#e3edf9] to-[#d5f0e5]">
+            <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="#1d1d1f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
+              <path d={ICONS[icon]} />
+            </svg>
+          </span>
+          <span className="text-sm font-medium tabular-nums text-muted-foreground">{String(n).padStart(2, "0")}</span>
+          {title}
+        </h2>
+        {children}
+      </section>
+    </Reveal>
   );
 }
 
@@ -43,16 +66,32 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
   const { id } = await props.params;
   const proposal = await getProposal(id);
   if (!proposal) notFound();
-  const [site, issues] = await Promise.all([getSite(proposal.site_id), getIssues(proposal.issue_ids)]);
+  const site = await getSite(proposal.site_id);
   const [county, sentiment] = site
     ? await Promise.all([getCounty(site.fips), getSentiment(site.fips)])
     : [undefined, undefined];
   const e = proposal.economics;
   const t = proposal.timeline;
+  const signals = site ? (await getSignalsByCounty(site.fips)).filter((x) => !x.is_sample) : [];
+  const selected = e.package.options.filter((o) => o.selected);
+  let counter = 0;
+  const next = () => ++counter;
+  const voices = signals
+    .map((sig) => ({ sig, answer: selected.find((o) => o.category === sig.topic)?.commitment }))
+    .sort((a, b) => Number(!!b.answer) - Number(!!a.answer) || Number(b.sig.stance_on_dc === "oppose") - Number(a.sig.stance_on_dc === "oppose"))
+    .slice(0, 4);
 
   return (
     <article className="mx-auto max-w-5xl space-y-14">
-      <header className="space-y-6">
+      <header className="relative space-y-6 overflow-hidden rounded-[36px] bg-white px-6 py-8 shadow-[0_2px_30px_rgba(0,0,0,0.05)] ring-1 ring-black/5 sm:px-10 sm:py-10 print:rounded-none print:px-0 print:shadow-none print:ring-0">
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(42,120,214,0.18),transparent_65%)] print:hidden"
+        />
+        <div
+          aria-hidden
+          className="pointer-events-none absolute -bottom-32 left-1/3 size-[380px] rounded-full bg-[radial-gradient(circle,rgba(27,175,122,0.16),transparent_65%)] print:hidden"
+        />
         <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
           {county ? (
             <Link
@@ -72,9 +111,9 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
           <span>{titleCase(proposal.status)}</span>
           <SamplePill show={proposal.is_sample} />
         </div>
-        <h1 className="text-5xl font-semibold leading-[1.08]">{clean(proposal.title)}</h1>
+        <h1 className="relative text-5xl font-semibold leading-[1.08]">{clean(proposal.title)}</h1>
         <p className="max-w-3xl text-xl leading-relaxed text-foreground/75">{proposal.pitch}</p>
-        <dl className="grid gap-x-8 gap-y-4 border-y border-black/10 py-6 text-sm sm:grid-cols-4">
+        <dl className="relative grid gap-x-8 gap-y-4 border-t border-black/10 pt-6 text-sm sm:grid-cols-4">
           <div>
             <dt className="text-muted-foreground">Location</dt>
             <dd className="mt-1 font-medium">
@@ -110,7 +149,7 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
         </dl>
       </header>
 
-      <Section n={1} title="At a glance">
+      <Section n={next()} icon="glance" title="At a glance">
         <StatGrid
           stats={[
             { label: "Total investment", value: money(e.capex_musd.total), hint: "Building, power, land, community" },
@@ -133,6 +172,22 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             },
           ]}
         />
+        {e.local_equivalents.length > 0 ? (
+          <div className="rounded-[28px] bg-gradient-to-br from-[#f4f8fd] to-[#f1faf5] p-7 ring-1 ring-black/5">
+            <p className="text-sm font-medium text-muted-foreground">What it means locally</p>
+            <div className={`mt-4 grid gap-6 ${e.local_equivalents.length === 3 ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}>
+              {e.local_equivalents.map((q) => (
+                <div key={q.label}>
+                  <p className="text-4xl font-semibold tracking-tight">
+                    <CountUp value={q.value} />
+                  </p>
+                  <p className="mt-1 text-[15px]">{q.label}</p>
+                  <p className="mt-1 text-xs text-muted-foreground">From {q.from}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+        ) : null}
         <div className="grid gap-6 lg:grid-cols-3">
           <ScoreTile
             title="Site Score"
@@ -157,13 +212,115 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
         </div>
       </Section>
 
-      <Section n={2} title="Timeline">
+      <Section n={next()} icon="site" title="The site">
+        {site ? (
+          <SatelliteMap
+            parcel={{ lat: site.lat, lng: site.lng }}
+            substation={
+              site.substation_lat != null && site.substation_lng != null
+                ? { lat: site.substation_lat, lng: site.substation_lng }
+                : null
+            }
+            label={site.name}
+          />
+        ) : null}
+        <Panel title="Concept site plan">
+          <SitePlan
+            mw={e.it_capacity_mw}
+            phase1Mw={e.phase1_mw}
+            substationKv={site?.substation_kv ?? null}
+            substationKm={site?.nearest_substation_km ?? null}
+            categories={selected.map((o) => o.category)}
+            commitments={proposal.commitments}
+          />
+        </Panel>
+      </Section>
+
+      {voices.length > 0 ? (
+        <Section n={next()} icon="voices" title="What residents told us">
+          <div className="grid gap-5 md:grid-cols-2">
+            {voices.map(({ sig, answer }) => (
+              <figure key={sig.id} className="flex flex-col rounded-[28px] bg-white p-7 shadow-[0_2px_20px_rgba(0,0,0,0.05)] ring-1 ring-black/5">
+                <blockquote className="flex-1 text-xl leading-snug">&ldquo;{sig.excerpt}&rdquo;</blockquote>
+                <figcaption className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span
+                      className="size-2 rounded-full"
+                      style={{ background: sig.stance_on_dc === "oppose" ? "var(--viz-oppose)" : "var(--viz-support)" }}
+                      aria-hidden
+                    />
+                    {sig.stance_on_dc === "oppose" ? "Opposed" : sig.stance_on_dc === "support" ? "Supportive" : "Neutral"}
+                  </span>
+                  <span>· {sig.source.split(" · ")[0]}</span>
+                  {sig.source_url ? (
+                    <a href={sig.source_url} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                      Original ↗
+                    </a>
+                  ) : null}
+                </figcaption>
+                {answer ? (
+                  <p className="mt-4 rounded-2xl bg-[var(--viz-community-track)] px-4 py-3 text-sm">
+                    <span className="font-medium">This project answers with:</span> {answer}
+                  </p>
+                ) : null}
+              </figure>
+            ))}
+          </div>
+        </Section>
+      ) : null}
+
+      <Section n={next()} icon="package" title="Community package">
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
+          <Panel title="What it addresses" subtitle="Local issues, by how much residents raise them">
+            <BarList
+              items={e.package.top_issues
+                .filter((i) => selected.some((o) => o.category === i.category))
+                .map((i) => ({
+                  key: i.category,
+                  label: i.issue,
+                  value: i.salience,
+                  note: `${titleCase(i.category)} · ${pct(i.salience)}`,
+                }))}
+              empty="No linked issues."
+            />
+          </Panel>
+          <Panel title="Commitments" subtitle="What the developer would put in writing, with estimated cost">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Commitment</TableHead>
+                  <TableHead className="text-right">One-time</TableHead>
+                  <TableHead className="text-right">Per year</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {e.commitment_costs.map((c) => (
+                  <TableRow key={c.commitment}>
+                    <TableCell className="whitespace-normal">{c.commitment}</TableCell>
+                    <TableCell className="text-right tabular-nums">{c.upfront_musd ? money(c.upfront_musd) : "—"}</TableCell>
+                    <TableCell className="text-right tabular-nums">{c.annual_musd ? money(c.annual_musd) : "—"}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Panel>
+        </div>
+              <div className="space-y-3 print:hidden">
+          <h3 className="text-lg font-semibold">Shape the package</h3>
+          <p className="text-sm text-muted-foreground">
+            Toggle commitments to see how community fit, cost and payback change. Uses the same assumptions as above.
+          </p>
+          <PackageBuilder pkg={e.package} horizonYears={e.horizon_years} />
+        </div>
+      </Section>
+
+      <Section n={next()} icon="time" title="Timeline">
         <Panel>
           <TimelineChart timeline={t} />
         </Panel>
       </Section>
 
-      <Section n={3} title="Financials">
+      <Section n={next()} icon="money" title="Financials">
         <div className="grid gap-6 lg:grid-cols-2">
           <Panel title="Investment" subtitle={`${money(e.capex_musd.total)} total, by component`}>
             <BarList
@@ -197,43 +354,7 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
         </div>
       </Section>
 
-      <Section n={4} title="Community benefits">
-        <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
-          <Panel title="What it addresses" subtitle="Local issues, by how much residents raise them">
-            <BarList
-              items={issues.map((i) => ({
-                key: i.id,
-                label: clean(i.issue),
-                value: i.salience,
-                note: `${titleCase(i.category)} · ${pct(i.salience)}`,
-              }))}
-              empty="No linked issues."
-            />
-          </Panel>
-          <Panel title="Commitments" subtitle="What the developer would put in writing, with estimated cost">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Commitment</TableHead>
-                  <TableHead className="text-right">One-time</TableHead>
-                  <TableHead className="text-right">Per year</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {e.commitment_costs.map((c) => (
-                  <TableRow key={c.commitment}>
-                    <TableCell className="whitespace-normal">{c.commitment}</TableCell>
-                    <TableCell className="text-right tabular-nums">{c.upfront_musd ? money(c.upfront_musd) : "—"}</TableCell>
-                    <TableCell className="text-right tabular-nums">{c.annual_musd ? money(c.annual_musd) : "—"}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Panel>
-        </div>
-      </Section>
-
-      <Section n={5} title="Why this site and these terms">
+      <Section n={next()} icon="why" title="Why this site and these terms">
         <Panel>
           <ol className="space-y-4">
             {proposal.rationale.map((reason, i) => (
@@ -248,7 +369,7 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
         </Panel>
       </Section>
 
-      <Section n={6} title="Risks and mitigations">
+      <Section n={next()} icon="risk" title="Risks and mitigations">
         <Panel>
           <Table>
             <TableHeader>
@@ -269,7 +390,7 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
         </Panel>
       </Section>
 
-      <Section n={7} title="Assumptions">
+      <Section n={next()} icon="notes" title="Assumptions">
         <div className="rounded-[28px] bg-black/[0.03] p-7 text-sm leading-relaxed text-foreground/75">
           <p className="font-medium text-foreground">{e.basis}</p>
           <ul className="mt-4 list-disc space-y-2 pl-5">

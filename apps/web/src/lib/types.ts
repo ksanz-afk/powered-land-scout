@@ -33,6 +33,8 @@ export type Site = {
   acres: number | null;
   nearest_substation_km: number | null;
   substation_kv: number | null;
+  substation_lat?: number | null;
+  substation_lng?: number | null;
   est_available_mw: number;
   fiber_km: number | null;
   water_risk: WaterRisk;
@@ -105,6 +107,22 @@ export type ProposalEconomics = {
   commitment_costs: { commitment: string; upfront_musd: number; annual_musd: number }[];
   basis: string;
   assumptions: string[];
+  local_equivalents: { label: string; value: number; from: string }[];
+  package: ProposalPackage;
+};
+
+export type PackageOption = {
+  commitment: string;
+  category: string;
+  upfront_musd: number;
+  annual_musd: number;
+  selected: boolean;
+};
+
+export type ProposalPackage = {
+  options: PackageOption[];
+  top_issues: { category: string; issue: string; salience: number }[];
+  base: { capex_ex_community_musd: number; revenue_musd: number; operating_cost_musd: number };
 };
 
 export type ProposalTimeline = {

@@ -77,5 +77,17 @@ class EconomicsTests(unittest.TestCase):
         self.assertTrue(any("Interconnection" in r["risk"] for r in self.out["risks"]))
 
 
+class FitTests(unittest.TestCase):
+    def test_fit_counts_issues_any_commitment_covers(self):
+        # Water + roads paired; schools (salience 0.3) not covered -> 1.5 / 1.8
+        out = propose([COUNTY], [site("site-a", 90)], ISSUES, [], load_playbook())[0]
+        self.assertEqual(out["community_fit"], round(100 * 1.5 / 1.8))
+
+    def test_concern_commitment_raises_fit_when_it_covers_an_issue(self):
+        sentiment = [{"fips": "00001", "top_concerns": ["schools"]}]
+        out = propose([COUNTY], [site("site-a", 90)], ISSUES, sentiment, load_playbook())[0]
+        self.assertEqual(out["community_fit"], 100)
+
+
 if __name__ == "__main__":
     unittest.main()
