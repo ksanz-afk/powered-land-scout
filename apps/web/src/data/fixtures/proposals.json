@@ -518,18 +518,18 @@
       "iss-47157-1",
       "iss-47157-2"
     ],
-    "title": "Zero-combustion campus with local job training",
-    "pitch": "No on-site turbines means none of the emissions behind past local backlash, verified by independent monitoring. An apprenticeship program and public local-hiring targets put the jobs where residents can see them.",
+    "title": "Clean-gas campus with local job training",
+    "pitch": "Turbines with emissions controls and public monitoring, permitted before they run, plus a fund that cuts other local emissions, answer the air-quality concerns behind past local backlash. An apprenticeship program and public local-hiring targets put the jobs where residents can see them.",
     "commitments": [
-      "No on-site combustion generation; grid power with battery backup",
-      "Independent air-quality monitoring near the site, published online",
+      "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs",
+      "Local emissions offset fund: electrify diesel trucks and school buses in nearby neighborhoods",
       "Skilled-trades apprenticeship program with local colleges",
       "Local-hiring target for construction and operations, reported publicly",
       "Closed-loop or air-cooled design with near-zero water draw for cooling"
     ],
     "rationale": [
       "187-acre tract scores 94 (strong): 500 kV substation 0.4 mi away, 187 acres.",
-      "Residents rank air quality near gas turbines as a top local issue (salience 50%). Commitment: no on-site combustion generation; grid power with battery backup.",
+      "Residents rank air quality near gas turbines as a top local issue (salience 50%). Commitment: low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs.",
       "Residents rank local jobs and who gets them as a top local issue (salience 36%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "\u201cWater\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
     ],
@@ -538,22 +538,22 @@
       "it_capacity_mw": 140,
       "phase1_mw": 60,
       "capex_musd": {
-        "total": 1592.3,
+        "total": 1589.8,
         "building": 1540.0,
         "power": 26.8,
         "land": 7.5,
-        "community": 18.0
+        "community": 15.5
       },
       "annual_musd": {
         "revenue": 235.2,
         "operating_cost": 58.8,
-        "community": 0.8,
-        "ebitda": 175.6,
+        "community": 3.8,
+        "ebitda": 172.6,
         "local_tax": 19.1
       },
-      "payback_years": 9.1,
-      "community_investment_musd": 26.0,
-      "community_share_of_revenue_pct": 1.1,
+      "payback_years": 9.2,
+      "community_investment_musd": 53.0,
+      "community_share_of_revenue_pct": 2.3,
       "horizon_years": 10,
       "jobs": {
         "construction_peak": 700,
@@ -561,14 +561,14 @@
       },
       "commitment_costs": [
         {
-          "commitment": "No on-site combustion generation; grid power with battery backup",
-          "upfront_musd": 12.0,
-          "annual_musd": 0
+          "commitment": "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs",
+          "upfront_musd": 9.5,
+          "annual_musd": 1.1
         },
         {
-          "commitment": "Independent air-quality monitoring near the site, published online",
+          "commitment": "Local emissions offset fund: electrify diesel trucks and school buses in nearby neighborhoods",
           "upfront_musd": 0,
-          "annual_musd": 0.15
+          "annual_musd": 2.0
         },
         {
           "commitment": "Skilled-trades apprenticeship program with local colleges",
@@ -617,17 +617,17 @@
       "package": {
         "options": [
           {
-            "commitment": "No on-site combustion generation; grid power with battery backup",
+            "commitment": "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs",
             "category": "health",
-            "upfront_musd": 12.0,
-            "annual_musd": 0,
+            "upfront_musd": 9.5,
+            "annual_musd": 1.1,
             "selected": true
           },
           {
-            "commitment": "Independent air-quality monitoring near the site, published online",
+            "commitment": "Local emissions offset fund: electrify diesel trucks and school buses in nearby neighborhoods",
             "category": "health",
             "upfront_musd": 0,
-            "annual_musd": 0.15,
+            "annual_musd": 2.0,
             "selected": true
           },
           {
@@ -652,10 +652,24 @@
             "selected": true
           },
           {
+            "commitment": "Independent fenceline air monitoring, published in real time",
+            "category": "health",
+            "upfront_musd": 0.5,
+            "annual_musd": 0.15,
+            "selected": false
+          },
+          {
             "commitment": "Community health liaison with quarterly public updates",
             "category": "health",
             "upfront_musd": 0,
             "annual_musd": 0.1,
+            "selected": false
+          },
+          {
+            "commitment": "No on-site combustion generation; grid power with battery backup",
+            "category": "health",
+            "upfront_musd": 12.0,
+            "annual_musd": 0,
             "selected": false
           },
           {
@@ -684,13 +698,6 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
-            "selected": false
-          },
-          {
-            "commitment": "Public, real-time water-use dashboard",
-            "category": "water",
-            "upfront_musd": 0.3,
-            "annual_musd": 0.1,
             "selected": false
           }
         ],
@@ -755,7 +762,7 @@
       },
       {
         "risk": "Resident concern about health.",
-        "mitigation": "No on-site combustion generation; grid power with battery backup"
+        "mitigation": "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs"
       },
       {
         "risk": "Resident concern about water.",
@@ -779,35 +786,35 @@
       "Local-hiring target for construction and operations, reported publicly",
       "Pay the full cost of grid upgrades the project requires",
       "Accept a large-load tariff so residential rates don't absorb the project",
-      "No on-site combustion generation; grid power with battery backup"
+      "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs"
     ],
     "rationale": [
       "216-acre tract scores 94 (strong): 500 kV substation 0.9 mi away, 216 acres.",
       "Residents rank local jobs and who gets them as a top local issue (salience 36%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "Residents rank grid strain and power bills as a top local issue (salience 14%). Commitment: pay the full cost of grid upgrades the project requires.",
-      "\u201cHealth\u201d is one of the most-raised concerns about data centers here. Commitment: no on-site combustion generation; grid power with battery backup."
+      "\u201cHealth\u201d is one of the most-raised concerns about data centers here. Commitment: low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs."
     ],
     "community_fit": 100,
     "economics": {
       "it_capacity_mw": 160,
       "phase1_mw": 60,
       "capex_musd": {
-        "total": 1809.8,
+        "total": 1807.3,
         "building": 1760.0,
         "power": 29.2,
         "land": 8.6,
-        "community": 12.0
+        "community": 9.5
       },
       "annual_musd": {
         "revenue": 268.8,
         "operating_cost": 67.2,
-        "community": 0.7,
-        "ebitda": 201.0,
+        "community": 1.8,
+        "ebitda": 199.9,
         "local_tax": 21.7
       },
       "payback_years": 9.0,
-      "community_investment_musd": 18.5,
-      "community_share_of_revenue_pct": 0.7,
+      "community_investment_musd": 27.0,
+      "community_share_of_revenue_pct": 1.0,
       "horizon_years": 10,
       "jobs": {
         "construction_peak": 800,
@@ -835,9 +842,9 @@
           "annual_musd": 0
         },
         {
-          "commitment": "No on-site combustion generation; grid power with battery backup",
-          "upfront_musd": 12.0,
-          "annual_musd": 0
+          "commitment": "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs",
+          "upfront_musd": 9.5,
+          "annual_musd": 1.1
         }
       ],
       "local_equivalents": [
@@ -894,16 +901,23 @@
             "selected": true
           },
           {
-            "commitment": "No on-site combustion generation; grid power with battery backup",
+            "commitment": "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs",
             "category": "health",
-            "upfront_musd": 12.0,
-            "annual_musd": 0,
+            "upfront_musd": 9.5,
+            "annual_musd": 1.1,
             "selected": true
           },
           {
-            "commitment": "Independent air-quality monitoring near the site, published online",
+            "commitment": "Local emissions offset fund: electrify diesel trucks and school buses in nearby neighborhoods",
             "category": "health",
             "upfront_musd": 0,
+            "annual_musd": 2.0,
+            "selected": false
+          },
+          {
+            "commitment": "Independent fenceline air monitoring, published in real time",
+            "category": "health",
+            "upfront_musd": 0.5,
             "annual_musd": 0.15,
             "selected": false
           },
@@ -912,6 +926,13 @@
             "category": "health",
             "upfront_musd": 0,
             "annual_musd": 0.1,
+            "selected": false
+          },
+          {
+            "commitment": "No on-site combustion generation; grid power with battery backup",
+            "category": "health",
+            "upfront_musd": 12.0,
+            "annual_musd": 0,
             "selected": false
           },
           {
@@ -933,13 +954,6 @@
             "category": "water",
             "upfront_musd": 6.0,
             "annual_musd": 0,
-            "selected": false
-          },
-          {
-            "commitment": "Public, real-time water-use dashboard",
-            "category": "water",
-            "upfront_musd": 0.3,
-            "annual_musd": 0.1,
             "selected": false
           }
         ],
@@ -1004,7 +1018,7 @@
       },
       {
         "risk": "Resident concern about health.",
-        "mitigation": "No on-site combustion generation; grid power with battery backup"
+        "mitigation": "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs"
       },
       {
         "risk": "Resident concern about water.",

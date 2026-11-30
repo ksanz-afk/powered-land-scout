@@ -558,7 +558,7 @@
     "topic": "health",
     "title": "Gas turbines and the air we breathe",
     "concern": "Is the data center polluting our air?",
-    "dek": "Why on-site gas turbines are the biggest air question for a data center, what happened at Colossus, and what to ask for instead.",
+    "dek": "Why on-site gas turbines are the biggest air question for a data center, what happened at Colossus, and what cleaner gas looks like.",
     "sections": [
       {
         "heading": "Why turbines matter",
@@ -574,17 +574,19 @@
         ]
       },
       {
-        "heading": "What a project can commit to",
+        "heading": "What cleaner gas looks like",
         "paragraphs": [
-          "The cleanest option is no on-site combustion at all: power from the grid, with batteries for backup. Independent air monitoring near the site, published online, lets neighbors see the numbers for themselves.",
-          "Both projects proposed in this tool commit to no on-site combustion generation, with grid power and battery backup, estimated at $12 million. One also funds independent air-quality monitoring."
+          "Many large campuses can't get enough power from the grid quickly, so on-site gas is often part of the plan. What matters is how it's run. Selective catalytic reduction, a standard emissions control, removes most of a turbine's nitrogen oxides. Continuous emissions monitoring on each unit shows what actually comes out, and every unit should be permitted before it runs.",
+          "A project can also offset its local impact, for example by funding the switch from diesel trucks and school buses to electric ones in nearby neighborhoods, so the area's total pollution goes down.",
+          "The leading project proposed in this tool commits to low-NOx turbines with selective catalytic reduction and continuous monitoring, permitted before any unit runs, plus a local emissions offset fund. Independent fenceline monitoring and an all-grid option are available as add-ons."
         ]
       }
     ],
     "ask": [
-      "Will the campus burn any fuel on site, including for backup? How many hours a year?",
-      "Will you fund independent air monitoring near the site and publish the results?",
-      "What permits will you need, and when are the public hearings?"
+      "Will every turbine be permitted before it runs? How many units, and for how long?",
+      "What emissions controls will the turbines use, and will stack monitoring be public in real time?",
+      "Will you fund independent air monitoring at the fence line?",
+      "Is on-site gas a bridge to grid power, and if so, by when?"
     ],
     "keywords": [
       "air",
@@ -611,7 +613,7 @@
       }
     ],
     "is_sample": false,
-    "body": "Why on-site gas turbines are the biggest air question for a data center, what happened at Colossus, and what to ask for instead."
+    "body": "Why on-site gas turbines are the biggest air question for a data center, what happened at Colossus, and what cleaner gas looks like."
   },
   {
     "id": "edu-47157-jobs",

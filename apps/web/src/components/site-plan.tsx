@@ -76,7 +76,9 @@ export function SitePlan({
     { label: "Training center with local colleges", show: has("jobs") },
     { label: "School technical program", show: has("education") },
     { label: "Workforce housing fund", show: has("housing") },
-    { label: "Air-quality monitoring station", show: mentions("air-quality") },
+    { label: "Emissions controls and stack monitoring", show: mentions("selective catalytic") },
+    { label: "Fenceline air monitoring", show: mentions("fenceline") },
+    { label: "Local emissions offset fund", show: mentions("offset fund") },
     { label: "Fire and EMS support", show: has("public_safety") },
     { label: "Habitat restoration", show: mentions("habitat") },
   ].filter((f) => f.show);
