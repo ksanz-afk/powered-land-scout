@@ -5,7 +5,8 @@
     "topic": "data_centers",
     "title": "What does a data center need?",
     "body": "The computers need a steady power supply and cooling. For a proposed site, ask who would pay for grid upgrades and how the operator would report water use.",
-    "is_sample": true
+    "is_sample": true,
+    "slug": "general-1"
   },
   {
     "id": "edu-53025-1",
@@ -13,7 +14,8 @@
     "topic": "water",
     "title": "How data center cooling uses water",
     "body": "Some cooling systems let water evaporate to carry heat away. Ask how much water the site would need on a hot day and where it would come from.",
-    "is_sample": true
+    "is_sample": true,
+    "slug": "53025-1"
   },
   {
     "id": "edu-47157-1",
@@ -21,7 +23,8 @@
     "topic": "health",
     "title": "On-site power and local air quality",
     "body": "If a site plans to run generators, ask what fuel they would burn, how often they would run and where you can read the air permit.",
-    "is_sample": true
+    "is_sample": true,
+    "slug": "47157-1"
   },
   {
     "id": "edu-48441-cooling",
@@ -29,29 +32,12 @@
     "topic": "water",
     "title": "How closed-loop cooling works",
     "concern": "Will a data center drain our lakes?",
-    "body": "Most of a data center's water use comes from evaporative cooling, which evaporates water to carry heat away. A closed-loop system circulates the same coolant through sealed pipes and releases the heat to the air, so after the initial fill it needs little new water.",
-    "points": [
-      "Evaporative cooling towers lose water as vapor and need constant top-ups. That is where most data center water use comes from.",
-      "Closed-loop and air-cooled designs recirculate coolant in sealed pipes. They need occasional top-ups, not a constant draw.",
-      "Many closed loops circulate water mixed with glycol, an antifreeze. Either way the loop is sealed, so top-ups are small compared with evaporative towers.",
-      "Residents have heard very different numbers, from “less water per year than a single household” to “about 10 million gallons a year.” Metered, published figures would settle it.",
-      "The trade-off is electricity: on hot days, fans and chillers work harder, so a closed-loop campus uses more power than an evaporative one.",
-      "For the Taylor County proposal, the planning estimate is about 875 million gallons a year saved compared with evaporative cooling, roughly what 8,000 households use in a year.",
-      "Abilene's Lake Fort Phantom Hill and Hubbard Creek Lake together held 41% of their available capacity in November 2026."
-    ],
+    "body": "Why some data centers use far less water than others, and what to ask before one is built.",
     "ask": [
       "Will the campus use closed-loop or air cooling, and will that be written into the development agreement?",
-      "How much water does the initial fill and yearly top-up need, from which source, and will you publish metered figures?",
-      "Will water use be reported publicly, and how often?",
+      "How much water does the initial fill and yearly top-up need, and from which source?",
+      "Will metered water use be published, and how often?",
       "Where will the extra electricity come from, and who pays for it?"
-    ],
-    "responds_to": [
-      "sig-48441-reviewed-12",
-      "sig-48441-reviewed-09",
-      "sig-48441-reviewed-10",
-      "sig-48441-reviewed-01",
-      "sig-48441-reviewed-03",
-      "sig-48441-reviewed-04"
     ],
     "keywords": [
       "water",
@@ -72,7 +58,37 @@
         "url": "https://abilenetx.gov/saveabilenewater"
       }
     ],
-    "is_sample": false
+    "is_sample": false,
+    "slug": "closed-loop-cooling",
+    "dek": "Why some data centers use far less water than others, and what to ask before one is built.",
+    "sections": [
+      {
+        "heading": "Where data center water goes",
+        "paragraphs": [
+          "Computers turn electricity into heat, and that heat has to go somewhere. Most data center water use comes from evaporative cooling: cooling towers evaporate water to carry heat away, and the evaporated water has to be replaced continuously. The draw is highest on hot, dry days, which in West Texas is also when water is scarcest."
+        ]
+      },
+      {
+        "heading": "How a closed loop is different",
+        "paragraphs": [
+          "A closed-loop system circulates the same coolant, often water mixed with glycol (an antifreeze), through sealed pipes. Instead of evaporating water, it releases heat to the air through fans and heat exchangers. After the initial fill, the loop needs only occasional top-ups.",
+          "Air-cooled designs work on the same principle. Neither eliminates water use entirely, but both use a small fraction of what an evaporative system does."
+        ]
+      },
+      {
+        "heading": "The trade-off",
+        "paragraphs": [
+          "Closed-loop and air-cooled campuses use more electricity, especially in summer, because fans and chillers work harder when the outside air is hot. That shifts the question from water to power: where the extra electricity comes from, and who pays for it."
+        ]
+      },
+      {
+        "heading": "What it means in Taylor County",
+        "paragraphs": [
+          "Abilene's two main reservoirs, Lake Fort Phantom Hill and Hubbard Creek Lake, held 41% of their available capacity in November 2026.",
+          "The campus proposed here would use closed-loop cooling. Its planning estimate is about 875 million gallons a year less than an evaporative design, roughly what 8,000 households use in a year. Because estimates vary widely, metered water use, published regularly, is the most useful commitment a developer can make."
+        ]
+      }
+    ]
   },
   {
     "id": "edu-48441-jobs",
@@ -80,25 +96,11 @@
     "topic": "jobs",
     "title": "Where data center jobs come from",
     "concern": "Will there be jobs after construction ends?",
-    "body": "Construction brings the most jobs, for a few years. Once the campus is running, a much smaller permanent staff operates it: technicians, electricians, facilities and security staff.",
-    "points": [
-      "Construction employment depends on campus size. The planning estimate for a 300 MW campus here is about 1,500 workers at peak.",
-      "Permanent staff is much smaller: about 105 roles at full build in the planning estimate, many of them skilled trades.",
-      "Residents raise both sides: some say high-paying jobs went to locals, others say many jobs went to people who moved in. Local-hiring targets with public reporting address both.",
-      "Worker spending and new tax revenue can support other local jobs, but those effects vary by project and are harder to measure.",
-      "Training pipelines matter: 12 people from the Abilene region completed a 15-week data-center operator course at Texas State Technical College in June 2026."
-    ],
+    "body": "Construction brings the most jobs. Here's what lasts after the cranes leave, and who gets hired.",
     "ask": [
       "How many permanent jobs, in which roles, and at what pay?",
       "What share of construction and permanent hires will be local, and will you report it publicly?",
-      "Will you fund apprenticeships or training with local colleges?"
-    ],
-    "responds_to": [
-      "sig-48441-reviewed-09",
-      "sig-48441-reviewed-02",
-      "sig-48441-reviewed-03",
-      "sig-48441-reviewed-04",
-      "sig-48441-reviewed-06"
+      "Will you fund apprenticeships or training with local colleges and high schools?"
     ],
     "keywords": [
       "job",
@@ -122,7 +124,37 @@
         "url": "https://www.tstc.edu/blog/2026/06/23/first-cohort-of-data-center-operators-graduate-from-tstc/"
       }
     ],
-    "is_sample": false
+    "is_sample": false,
+    "slug": "data-center-jobs",
+    "dek": "Construction brings the most jobs. Here's what lasts after the cranes leave, and who gets hired.",
+    "sections": [
+      {
+        "heading": "Two phases of hiring",
+        "paragraphs": [
+          "A data center campus hires in two very different waves. Construction lasts several years and brings the largest crowd: electricians, ironworkers, equipment operators and many other trades. For a 300 MW campus like the one proposed here, the planning estimate is about 1,500 workers at the peak.",
+          "Once the campus is running, a much smaller permanent staff operates it. The planning estimate is about 105 permanent roles at full build."
+        ]
+      },
+      {
+        "heading": "What the permanent jobs are",
+        "paragraphs": [
+          "Most permanent roles are skilled and well paid: data center technicians, electricians, mechanical and controls specialists, facilities managers and security staff. Many do not require a four-year degree, but they do require training."
+        ]
+      },
+      {
+        "heading": "Who gets hired",
+        "paragraphs": [
+          "Whether these jobs go to people who already live here depends on local training. In June 2026, 12 people from the Abilene region completed a 15-week data center operator course at Texas State Technical College.",
+          "When there aren't enough trained local candidates, employers recruit from elsewhere, which can add pressure on housing. Local-hiring targets, reported publicly, help keep both in check."
+        ]
+      },
+      {
+        "heading": "Ripple effects",
+        "paragraphs": [
+          "Worker spending and new tax revenue can support jobs at local restaurants, shops and contractors. Those effects are real but harder to measure, and they vary from project to project."
+        ]
+      }
+    ]
   },
   {
     "id": "edu-48441-housing",
@@ -130,21 +162,11 @@
     "topic": "housing",
     "title": "Data centers and rent",
     "concern": "Will rents go up?",
-    "body": "The biggest housing pressure usually comes during construction, when hundreds of workers arrive and need short-term places to stay. The permanent staff is small by comparison.",
-    "points": [
-      "A construction peak can tighten short-term rentals and hotels in a smaller market for a year or two.",
-      "A permanent staff of around a hundred adds less pressure, though well-paid roles can compete for the same homes.",
-      "Developers can offset this with temporary crew housing, contributions to a workforce-housing fund, or partnerships on new units. The Taylor County proposal includes a $5M workforce-housing contribution."
-    ],
+    "body": "Why housing pressure peaks during construction, and what can ease it.",
     "ask": [
-      "Where will construction crews stay at peak?",
+      "Where will construction crews stay at the peak?",
       "Will you contribute to local workforce housing, and how much?",
       "Will you share hiring timelines so the city and landlords can plan?"
-    ],
-    "responds_to": [
-      "sig-48441-reviewed-13",
-      "sig-48441-reviewed-09",
-      "sig-48441-reviewed-01"
     ],
     "keywords": [
       "rent",
@@ -161,7 +183,30 @@
       "apartment"
     ],
     "sources": [],
-    "is_sample": false
+    "is_sample": false,
+    "slug": "rent-and-housing",
+    "dek": "Why housing pressure peaks during construction, and what can ease it.",
+    "sections": [
+      {
+        "heading": "When the pressure peaks",
+        "paragraphs": [
+          "The biggest strain on housing usually comes during construction, when hundreds of workers arrive and need somewhere to stay for months at a time. In a smaller market, that can tighten short-term rentals, apartments and hotels for a year or two."
+        ]
+      },
+      {
+        "heading": "After construction",
+        "paragraphs": [
+          "The permanent staff is much smaller, around a hundred people for a campus of this size. That adds less pressure, though well-paid roles can still compete for the same homes as existing residents."
+        ]
+      },
+      {
+        "heading": "What can help",
+        "paragraphs": [
+          "Developers and counties have several tools: temporary housing for construction crews, contributions to a local workforce-housing fund, and partnerships on new units. Sharing hiring timelines early lets the city and landlords plan ahead.",
+          "The project proposed in Taylor County includes a $5 million contribution to a workforce-housing fund."
+        ]
+      }
+    ]
   },
   {
     "id": "edu-48441-roads",
@@ -169,19 +214,11 @@
     "topic": "infrastructure",
     "title": "Trucks, traffic and county roads",
     "concern": "Who fixes the roads?",
-    "body": "Construction brings heavy equipment, concrete trucks and deliveries for several years, often on county roads that weren't built for them.",
-    "points": [
-      "Most truck traffic happens during construction. Once the campus is running, traffic drops to staff commutes and occasional deliveries.",
-      "Counties can negotiate road-use agreements that set truck routes and hours and require the developer to repair damage.",
-      "Local tax revenue can also fund road work. For this proposal, the planning estimate is equivalent to about 40 miles of resurfacing a year."
-    ],
+    "body": "Construction traffic is temporary, but road wear isn't. Here's how counties plan for it.",
     "ask": [
       "Which roads will construction traffic use, and at what hours?",
       "Will you sign a road-use and repair agreement with the county?",
       "Will you fund intersection or turn-lane upgrades near the site?"
-    ],
-    "responds_to": [
-      "sig-48441-reviewed-01"
     ],
     "keywords": [
       "road",
@@ -196,6 +233,28 @@
       "dust"
     ],
     "sources": [],
-    "is_sample": false
+    "is_sample": false,
+    "slug": "roads-and-traffic",
+    "dek": "Construction traffic is temporary, but road wear isn't. Here's how counties plan for it.",
+    "sections": [
+      {
+        "heading": "What to expect",
+        "paragraphs": [
+          "Building a campus brings heavy equipment, concrete trucks and a steady stream of deliveries for several years, often on county roads that weren't built for that load. Once the campus is running, traffic drops to staff commutes and occasional deliveries."
+        ]
+      },
+      {
+        "heading": "Road-use agreements",
+        "paragraphs": [
+          "Counties can negotiate road-use agreements before construction starts. These typically set truck routes and hours, and require the developer to repair damage, sometimes backed by a bond."
+        ]
+      },
+      {
+        "heading": "Paying for upkeep",
+        "paragraphs": [
+          "New tax revenue can also fund road work. For the project proposed here, the planning estimate of local tax revenue is equivalent to resurfacing about 40 miles of road a year."
+        ]
+      }
+    ]
   }
 ]

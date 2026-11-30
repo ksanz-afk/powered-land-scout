@@ -170,14 +170,16 @@ export type EducationContent = {
   topic: string;
   title: string;
   body: string;
-  /** The resident question this explainer answers. */
+  /** URL slug for the article page. */
+  slug?: string;
+  /** The resident question this article answers. */
   concern?: string;
-  points?: string[];
+  /** One-line summary shown on cards and under the title. */
+  dek?: string;
+  sections?: { heading: string; paragraphs: string[] }[];
   /** Questions residents can ask a developer. */
   ask?: string[];
-  /** Community signal IDs this explainer responds to. */
-  responds_to?: string[];
-  /** Words that route a resident's question to this explainer. */
+  /** Words that route a resident's question to this article. */
   keywords?: string[];
   sources?: { label: string; url: string }[];
   is_sample: boolean;

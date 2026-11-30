@@ -3,7 +3,7 @@
 import Link from "next/link";
 import { useState, useSyncExternalStore } from "react";
 
-type Explainer = { id: string; title: string; concern?: string; body: string; topic: string; keywords?: string[] };
+type Explainer = { id: string; slug: string; title: string; concern?: string; body: string; topic: string; keywords?: string[] };
 type Submission = { kind: string; topic: string; message: string; at: string };
 
 const KINDS = ["A concern", "A change I'd like to see", "A project idea"];
@@ -65,8 +65,9 @@ export function ConcernBox({ fips, countyName, explainers }: { fips: string; cou
     }`;
 
   return (
-    <section className="rounded-[28px] bg-white p-7 shadow-[0_2px_20px_rgba(0,0,0,0.05)] ring-1 ring-black/5 sm:p-9">
-      <h2 className="text-2xl font-semibold">Live in {countyName}? Have your say</h2>
+    <section id="have-your-say" className="scroll-mt-24 rounded-[32px] bg-white p-8 shadow-[0_2px_24px_rgba(0,0,0,0.06)] ring-1 ring-black/5 sm:p-10">
+      <p className="text-sm font-medium text-muted-foreground">For {countyName} residents</p>
+      <h2 className="mt-1 text-3xl font-semibold">Ask a question or share a concern</h2>
       <p className="mt-1 max-w-2xl text-[15px] text-muted-foreground">
         Ask about something you&rsquo;re worried about, or tell the county what you&rsquo;d like to see from a project.
       </p>
@@ -121,22 +122,22 @@ export function ConcernBox({ fips, countyName, explainers }: { fips: string; cou
           </div>
           {answer ? (
             <div className="rounded-2xl bg-[var(--viz-community-track)]/60 p-5">
-              <p className="text-sm font-medium text-muted-foreground">From the explainer &ldquo;{answer.title}&rdquo;</p>
+              <p className="text-sm font-medium text-muted-foreground">From the guide &ldquo;{answer.title}&rdquo;</p>
               <p className="mt-2 text-[15px] leading-relaxed">{answer.body}</p>
-              <Link href={`/learn/${fips}#${answer.id}`} className="mt-3 inline-block text-sm font-medium underline underline-offset-4">
-                What to know and what to ask →
+              <Link href={`/learn/${fips}/${answer.slug}`} className="mt-3 inline-block text-sm font-medium underline underline-offset-4">
+                Read the full guide →
               </Link>
             </div>
           ) : answer === null ? (
             <div className="rounded-2xl bg-black/[0.03] p-5 text-[15px]">
-              We don&rsquo;t have an explainer on that yet.{" "}
+              We don&rsquo;t have a guide on that yet.{" "}
               <button type="button" className="font-medium underline underline-offset-4" onClick={() => { setTab("share"); setKind(KINDS[0]); setMessage(question); }}>
                 Send it to the county instead
               </button>
               .
             </div>
           ) : null}
-          <p className="text-xs text-muted-foreground">Answers come from this county&rsquo;s explainers, not a live chatbot.</p>
+          <p className="text-xs text-muted-foreground">Answers come from the guides above, not a live chatbot.</p>
         </div>
       ) : (
         <form className="mt-5 space-y-4" onSubmit={submit}>
