@@ -54,3 +54,14 @@ node --experimental-strip-types --test test_score.mjs
 ```
 
 To regenerate the Taylor rows, run `python reviewed.py`. For another county, supply a reviewed input with `--case path/to/case.json` and retain any issue IDs used by proposals. Record sources in `docs/data-sources.md`. Open `/explore/48441/community` for Taylor or `/learn` for the education hub.
+
+## Quotes are verbatim
+
+Quotes shown in the app (`excerpt`, `quote`, `quotes_by_topic`) must be the commenter's exact words. Skip text only with an ellipsis (…). Before committing new quotes, save the source thread as `.json` from a browser into `data/reddit/` (not committed) and run:
+
+```sh
+python verify_quotes.py inputs/taylor-reviewed.json ../../data/reddit/abilene-1pf0ac8.json
+```
+
+Never store usernames, and never quote a private person by name.
+

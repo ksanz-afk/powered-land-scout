@@ -4,6 +4,8 @@
  * not to scale.
  */
 
+import { miles } from "@/lib/format";
+
 type Props = {
   mw: number;
   phase1Mw: number;
@@ -178,7 +180,7 @@ export function SitePlan({
         </g>
         <text x="732" y="140" fontSize="12" fill={BLUE} fontWeight="600" textAnchor="middle">Substation</text>
         <text x="732" y="156" fontSize="11" fill={MUTED} textAnchor="middle">
-          {substationKv ?? "?"} kV{substationKm !== null ? ` · ${substationKm} km` : ""}
+          {substationKv ?? "?"} kV{substationKm !== null ? ` · ${miles(substationKm)}` : ""}
         </text>
         <rect x="535" y="150" width="20" height="20" rx="4" fill={BLUE} />
         <text x="545" y="190" fontSize="10" fill={MUTED} textAnchor="middle">switchyard</text>

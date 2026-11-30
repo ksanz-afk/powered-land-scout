@@ -16,7 +16,7 @@
       "Sound walls and low-noise cooling on residential edges"
     ],
     "rationale": [
-      "Ashburn Corridor Parcel scores 85 (strong): 230 kV substation 1.2 km away, 85 acres.",
+      "Ashburn Corridor Parcel scores 85 (strong): 230 kV substation 0.7 mi away, 85 acres.",
       "Residents rank traffic and road capacity as a top local issue (salience 80%). Commitment: annual county road-repair fund, sized to the project's tax contribution.",
       "Residents rank school capacity as a top local issue (salience 60%). Commitment: technical-education partnership with local high schools.",
       "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
@@ -90,7 +90,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $1,000,000 per acre in VA.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -272,7 +272,7 @@
       "Sound walls and low-noise cooling on residential edges"
     ],
     "rationale": [
-      "West Leesburg Parcel scores 67 (promising): 115 kV substation 4.8 km away, 140 acres.",
+      "West Leesburg Parcel scores 67 (promising): 115 kV substation 3.0 mi away, 140 acres.",
       "Residents rank school capacity as a top local issue (salience 60%). Commitment: technical-education partnership with local high schools.",
       "Residents rank electricity rates as a top local issue (salience 50%). Commitment: pay the full cost of grid upgrades the project requires.",
       "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
@@ -346,7 +346,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $1,000,000 per acre in VA.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -528,7 +528,7 @@
       "Sound walls and low-noise cooling on residential edges"
     ],
     "rationale": [
-      "South Memphis Industrial Tract scores 84 (strong): 161 kV substation 2.0 km away, 210 acres.",
+      "South Memphis Industrial Tract scores 84 (strong): 161 kV substation 1.2 mi away, 210 acres.",
       "Residents rank air quality as a top local issue (salience 90%). Commitment: no on-site combustion generation; grid power with battery backup.",
       "Residents rank local job training as a top local issue (salience 70%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
@@ -602,7 +602,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $40,000 per acre in TN.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -777,7 +777,7 @@
       "No on-site combustion generation; grid power with battery backup"
     ],
     "rationale": [
-      "North Shelby Parcel scores 67 (promising): 161 kV substation 6.5 km away, 120 acres.",
+      "North Shelby Parcel scores 67 (promising): 161 kV substation 4.0 mi away, 120 acres.",
       "Residents rank local job training as a top local issue (salience 70%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "Residents rank road repair backlog as a top local issue (salience 50%). Commitment: annual county road-repair fund, sized to the project's tax contribution.",
       "\u201cAir quality\u201d is one of the most-raised concerns about data centers here. Commitment: no on-site combustion generation; grid power with battery backup."
@@ -851,7 +851,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $40,000 per acre in TN.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -1026,7 +1026,7 @@
       "Sound walls and low-noise cooling on residential edges"
     ],
     "rationale": [
-      "Moses Lake Parcel scores 77 (strong): 230 kV substation 3.1 km away, 180 acres.",
+      "Moses Lake Parcel scores 77 (strong): 230 kV substation 1.9 mi away, 180 acres.",
       "Residents rank groundwater and aquifer levels as a top local issue (salience 90%). Commitment: closed-loop or air-cooled design with near-zero water draw for cooling.",
       "Residents rank school funding as a top local issue (salience 60%). Commitment: technical-education partnership with local high schools.",
       "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
@@ -1105,7 +1105,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $20,000 per acre in WA.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -1284,7 +1284,7 @@
       "Closed-loop or air-cooled design with near-zero water draw for cooling"
     ],
     "rationale": [
-      "Quincy Industrial Park scores 75 (strong): 115 kV substation 0.8 km away, 95 acres.",
+      "Quincy Industrial Park scores 75 (strong): 115 kV substation 0.5 mi away, 95 acres.",
       "Residents rank school funding as a top local issue (salience 60%). Commitment: technical-education partnership with local high schools.",
       "Residents rank affordable housing as a top local issue (salience 50%). Commitment: contribution to a local workforce-housing fund.",
       "\u201cWater use\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
@@ -1363,7 +1363,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $20,000 per acre in WA.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -1542,7 +1542,7 @@
       "Contribution to a local workforce-housing fund"
     ],
     "rationale": [
-      "Survey 158, Block 64 scores 91 (strong): 345 kV substation 0.8 km away, 501 acres.",
+      "Survey 158, Block 64 scores 91 (strong): 345 kV substation 0.5 mi away, 501 acres.",
       "Residents rank water supply reliability as a top local issue (salience 60%). Commitment: closed-loop or air-cooled design with near-zero water draw for cooling.",
       "Residents rank local jobs and training as a top local issue (salience 60%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "\u201cHousing\u201d is one of the most-raised concerns about data centers here. Commitment: contribution to a local workforce-housing fund."
@@ -1621,7 +1621,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $4,000 per acre in TX.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -1778,7 +1778,7 @@
       "Closed-loop or air-cooled design with near-zero water draw for cooling"
     ],
     "rationale": [
-      "Survey 228, Block 64 scores 88 (strong): 345 kV substation 2.0 km away, 321 acres.",
+      "Survey 228, Block 64 scores 88 (strong): 345 kV substation 1.2 mi away, 321 acres.",
       "Residents rank local jobs and training as a top local issue (salience 60%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "Residents rank housing affordability as a top local issue (salience 30%). Commitment: contribution to a local workforce-housing fund.",
       "\u201cWater\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
@@ -1857,7 +1857,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $4,000 per acre in TX.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -2013,7 +2013,7 @@
       "Sound walls and low-noise cooling on residential edges"
     ],
     "rationale": [
-      "1015 Mitchell Bend scores 93 (strong): 345 kV substation 0.7 km away, 309 acres.",
+      "1015 Mitchell Bend scores 93 (strong): 345 kV substation 0.4 mi away, 309 acres.",
       "Residents rank water use and the Paluxy watershed as a top local issue (salience 90%). Commitment: closed-loop or air-cooled design with near-zero water draw for cooling.",
       "Residents rank noise from industrial sites as a top local issue (salience 80%). Commitment: written community benefits agreement with annual public reporting.",
       "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
@@ -2087,7 +2087,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $4,000 per acre in TX.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",
@@ -2247,7 +2247,7 @@
       "Closed-loop or air-cooled design with near-zero water draw for cooling"
     ],
     "rationale": [
-      "477-acre tract scores 92 (strong): 345 kV substation 1.0 km away, 477 acres.",
+      "477-acre tract scores 92 (strong): 345 kV substation 0.6 mi away, 477 acres.",
       "Residents rank noise from industrial sites as a top local issue (salience 80%). Commitment: written community benefits agreement with annual public reporting.",
       "Residents rank traffic and rural roads as a top local issue (salience 60%). Commitment: annual county road-repair fund, sized to the project's tax contribution.",
       "\u201cWater\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
@@ -2321,7 +2321,7 @@
       "assumptions": [
         "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
         "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
-        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Power infrastructure: $25M substation plus $4.8M per mile of line to the nearest substation.",
         "Land: $4,000 per acre in TX.",
         "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
         "Local tax: 1.2% of project cost per year, before abatements.",

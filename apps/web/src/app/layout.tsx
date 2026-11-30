@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 
+import { Orbs } from "@/components/orbs";
 import { SiteHeader } from "@/components/site-header";
 import { Tour } from "@/components/tour";
 import "./globals.css";
@@ -21,7 +22,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     <html lang="en" className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}>
       <body className="flex min-h-full flex-col bg-background font-sans text-foreground">
         <SiteHeader />
-        <main className="mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8">{children}</main>
+        <div className="relative flex flex-1 flex-col">
+          <Orbs />
+          <main className="relative mx-auto w-full max-w-6xl flex-1 px-5 py-10 sm:px-8">{children}</main>
+        </div>
         <footer className="border-t border-black/5">
           <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-muted-foreground sm:px-8">
             Powered Land Scout prototype. Demo data: sites, signals and projects marked &ldquo;Sample&rdquo; are

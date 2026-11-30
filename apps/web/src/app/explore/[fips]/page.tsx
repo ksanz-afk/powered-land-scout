@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 
+import { miles } from "@/lib/format";
+
 import { BarList } from "@/components/bar-list";
 import { SampleBadge, ScoreBadge } from "@/components/score-badge";
 import { ScoreTile } from "@/components/score-tile";
@@ -82,7 +84,7 @@ export default async function CountyOverviewPage(props: PageProps<"/explore/[fip
                 <p className="truncate font-medium">{site.name}</p>
                 <p className="mt-1 text-sm text-muted-foreground">
                   {site.acres ?? "?"} acres · {site.substation_kv ?? "?"} kV substation ·{" "}
-                  {site.nearest_substation_km ?? "?"} km
+                  {miles(site.nearest_substation_km)}
                 </p>
                 <div className="mt-2">
                   <SampleBadge show={site.is_sample} />

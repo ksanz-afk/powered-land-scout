@@ -25,6 +25,13 @@ export function waterRiskLabel(site: Site): string {
   return titleCase(site.water_risk);
 }
 
+/** Kilometers (as stored) -> "0.6 mi". */
+export function miles(km: number | null | undefined): string {
+  if (km === null || km === undefined) return "—";
+  const mi = km * 0.621371;
+  return `${mi < 10 ? mi.toFixed(1) : Math.round(mi).toLocaleString()} mi`;
+}
+
 /** USD millions -> "$3.3B", "$504M", "$12.5M", "$300K". */
 export function money(musd: number): string {
   if (musd >= 1000) return `$${(musd / 1000).toFixed(1)}B`;

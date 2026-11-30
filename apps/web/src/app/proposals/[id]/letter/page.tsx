@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 
 import { PrintButton } from "@/components/print-button";
 import { getCounty, getProposal, getProposals, getSite } from "@/lib/data";
-import { money } from "@/lib/format";
+import { miles, money } from "@/lib/format";
 
 export async function generateStaticParams() {
   const proposals = await getProposals();
@@ -56,7 +56,7 @@ export default async function LetterPage(props: PageProps<"/proposals/[id]/lette
         <p className="mt-6">Dear Commissioners,</p>
         <p className="mt-4">
           We are writing to introduce a proposed {e.it_capacity_mw} MW data center campus at {site.name}, about{" "}
-          {site.nearest_substation_km} km from an existing {site.substation_kv} kV substation, and to ask for an
+          {miles(site.nearest_substation_km)} from an existing {site.substation_kv} kV substation, and to ask for an
           early conversation with the Court and residents before any filing.
         </p>
         <p className="mt-4">

@@ -12,7 +12,7 @@ const STEPS = [
   { path: "/explore/48441/community", title: "What people are saying", body: "Ten comments from a local Abilene discussion: five for data centers, five against. Water and jobs come up most." },
   { path: "/proposals/prop-48441-33606", title: "A project built around it", body: "The top parcel, with commitments on water and jobs, plus costs, timeline and risks. Change the package, or save it as a PDF." },
   { path: "/compare", title: "Taylor vs. Hood", body: "Hood's power and land score even higher, but residents there have fought data centers at the county and in court. Hood comes back \"Not now.\"" },
-  { path: "/texas", title: "Where to look next", body: "Every Texas county, ranked by how much powered land it has." },
+  { path: "/texas", title: "Where to look next", body: "Every Texas county, ranked by grid access, with the ones worth analyzing next." },
 ];
 
 export function Tour() {

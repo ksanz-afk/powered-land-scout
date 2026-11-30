@@ -8,7 +8,7 @@ import { Panel } from "@/components/section";
 import { SitesMap } from "@/components/sites-map";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { getCounty, getSitesByCounty } from "@/lib/data";
-import { pct, waterRiskLabel } from "@/lib/format";
+import { miles, pct, waterRiskLabel } from "@/lib/format";
 import { energyScore, factorSummary } from "@/lib/scores";
 
 export async function generateMetadata(props: PageProps<"/explore/[fips]/energy">): Promise<Metadata> {
@@ -52,7 +52,7 @@ export default async function EnergyPage(props: PageProps<"/explore/[fips]/energ
           {
             label: "Closest substation",
             value: sites.some((s) => s.nearest_substation_km !== null)
-              ? `${Math.min(...sites.map((s) => s.nearest_substation_km ?? Infinity))} km`
+              ? miles(Math.min(...sites.map((s) => s.nearest_substation_km ?? Infinity)))
               : "—",
           },
           {
@@ -97,10 +97,10 @@ export default async function EnergyPage(props: PageProps<"/explore/[fips]/energ
                 </TableCell>
                 <TableCell className="text-right tabular-nums">{site.acres ?? "—"}</TableCell>
                 <TableCell className="text-right tabular-nums">
-                  {site.substation_kv ?? "—"} kV · {site.nearest_substation_km ?? "?"} km
+                  {site.substation_kv ?? "—"} kV · {miles(site.nearest_substation_km)}
                 </TableCell>
                 <TableCell className="text-right tabular-nums">
-                  {site.fiber_km === null ? "—" : `${site.fiber_km} km`}
+                  {miles(site.fiber_km)}
                 </TableCell>
                 <TableCell>{waterRiskLabel(site)}</TableCell>
               </TableRow>

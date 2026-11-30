@@ -12,11 +12,8 @@ export function SiteHeader() {
           Powered Land Scout
         </Link>
         <nav className="flex items-center gap-4 text-[13px] text-muted-foreground sm:gap-6">
-          <Link href="/texas" className="transition-colors hover:text-foreground">
-            Find land
-          </Link>
-          <Link href="/derisk/48441" className="transition-colors hover:text-foreground">
-            Derisk
+          <Link href="/" className="transition-colors hover:text-foreground">
+            Home
           </Link>
           <Link href="/compare" className="transition-colors hover:text-foreground">
             Compare

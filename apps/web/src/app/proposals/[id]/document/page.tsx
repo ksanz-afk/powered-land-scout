@@ -7,7 +7,7 @@ import { AutoPrint, IssueDate } from "@/components/doc-print";
 import { PrintButton } from "@/components/print-button";
 import { SitePlan } from "@/components/site-plan";
 import { getCounty, getProposal, getProposals, getSite } from "@/lib/data";
-import { money, titleCase, waterRiskLabel } from "@/lib/format";
+import { miles, money, titleCase, waterRiskLabel } from "@/lib/format";
 
 export async function generateStaticParams() {
   const proposals = await getProposals();
@@ -65,7 +65,7 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
     ["Flood hazard", b.hazard?.known ? `${titleCase(String(b.hazard.value))} (outside mapped floodplain)` : verify, src("FEMA NFHL")],
     [
       "Nearest substation",
-      site.substation_kv ? `${site.substation_kv} kV, ${site.nearest_substation_km} km` : verify,
+      site.substation_kv ? `${site.substation_kv} kV, ${miles(site.nearest_substation_km)}` : verify,
       src("OpenStreetMap power data"),
     ],
     [
@@ -73,7 +73,7 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
       b.grid_congestion?.known ? `${b.grid_congestion.value} GW of generation queued in ${county.name}` : verify,
       src(county.state === "TX" ? "ERCOT GIS Report, Oct 2026" : "Interconnection queue"),
     ],
-    ["Fiber", site.fiber_km !== null && site.fiber_km !== undefined ? `${site.fiber_km} km to fiber service` : verify, src("FCC National Broadband Map (fiber-served blocks)")],
+    ["Fiber", site.fiber_km !== null && site.fiber_km !== undefined ? `${miles(site.fiber_km)} to fiber service` : verify, src("FCC National Broadband Map (fiber-served blocks)")],
     ["Water stress", waterValue, src("WRI Aqueduct 4.0")],
   ];
 
@@ -81,7 +81,7 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
     ["Location", `${county.name}, ${stateName}`],
     ["Parcel", `${site.name} · ${site.acres?.toLocaleString()} acres`],
     ["IT capacity", `${e.it_capacity_mw} MW (Phase 1: ${e.phase1_mw} MW)`],
-    ["Interconnection", `${site.substation_kv} kV substation, ${site.nearest_substation_km} km`],
+    ["Interconnection", `${site.substation_kv} kV substation, ${miles(site.nearest_substation_km)}`],
     ["First power", years(t.first_power_month)],
     ["Full build", years(t.full_build_month)],
     ["Estimated investment", money(e.capex_musd.total)],

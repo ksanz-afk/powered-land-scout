@@ -15,7 +15,7 @@ import { StatGrid } from "@/components/stat-grid";
 import { TimelineChart } from "@/components/timeline-chart";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { getCounty, getProposal, getProposals, getSentiment, getSignalsByCounty, getSite } from "@/lib/data";
-import { money, pct, titleCase } from "@/lib/format";
+import { miles, money, pct, titleCase } from "@/lib/format";
 import { communityScore } from "@/lib/scores";
 
 export async function generateStaticParams() {
@@ -350,7 +350,7 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             title="Site Score"
             tone="energy"
             score={site?.score ?? null}
-            caption={site ? `${site.substation_kv ?? "?"} kV substation ${site.nearest_substation_km ?? "?"} km away` : "—"}
+            caption={site ? `${site.substation_kv ?? "?"} kV substation ${miles(site.nearest_substation_km)} away` : "—"}
             href={site ? `/sites/${site.id}` : undefined}
           />
           <ScoreTile
