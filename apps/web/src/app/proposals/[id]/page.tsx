@@ -294,7 +294,7 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             waterHouseholds={e.local_equivalents.find((q) => q.label.includes("water"))?.value ?? null}
           />
                 </Fold>
-        <Fold title="Try a different package" hint="Toggle commitments and see fit, cost and payback change">
+        <Fold title="Customize a package" hint="Toggle commitments and see fit, cost and payback change">
           <PackageBuilder pkg={e.package} horizonYears={e.horizon_years} />
         </Fold>
         <Fold title="Numbers at a glance" hint="Revenue, payback, local tax, what it means locally, scores">
