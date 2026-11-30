@@ -92,8 +92,8 @@ The engine scores rules, not hand-picked places, so it runs on any county:
 3. Take top-scoring parcels in counties without existing data center
    clusters, and hand those counties to the community scrubber.
 
-Strong power + little existing development + a supportive or persuadable
-community is the greenfield product.
+Strong power + little existing development + a community whose top
+concerns a project can address is the greenfield product.
 
 ## Open questions
 

@@ -53,8 +53,8 @@ export function countyVerdict({
   if (community !== null) reasons.push(`Community sentiment ${community}: ${community >= 50 ? "balanced or supportive" : "leaning opposed"}.`);
   if (bestFit !== null) reasons.push(`Best project covers ${bestFit}% of what residents care about most.`);
   if (energy !== null && energy >= 70 && community !== null && community >= 50 && (bestFit ?? 0) >= 70) {
-    return { verdict: "pursue", headline: "Strong site, persuadable community", reasons };
+    return { verdict: "pursue", headline: "Strong site, and residents' top concerns can be met", reasons };
   }
   if (flags.length) reasons.push(`Watch the public record: ${flagList}.`);
-  return { verdict: "conditions", headline: "Workable with the right commitments", reasons };
+  return { verdict: "conditions", headline: "Workable site; commitments need to match local concerns", reasons };
 }
