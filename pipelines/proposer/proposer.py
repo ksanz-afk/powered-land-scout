@@ -153,6 +153,8 @@ def package_options(commitments, county_issues, sentiment, playbook):
         options.append({"commitment": c, "category": commitment_category(c, playbook),
                         "upfront_musd": costs.get(c, {}).get("upfront", 0),
                         "annual_musd": costs.get(c, {}).get("annual", 0),
+                        **({"cost_note": playbook["commitment_cost_notes"][c]}
+                           if c in playbook.get("commitment_cost_notes", {}) else {}),
                         "selected": c in commitments})
     return options[:12]
 

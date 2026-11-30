@@ -153,6 +153,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "In power infrastructure cost",
             "selected": false
           },
           {
@@ -160,6 +161,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Paid through the tenant's power bill",
             "selected": false
           },
           {
@@ -167,6 +169,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Lost compute hours; may earn utility payments",
             "selected": false
           },
           {
@@ -181,6 +184,7 @@
             "category": "concern:transmission lines",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Design choice; may lengthen lines",
             "selected": false
           }
         ],
@@ -374,6 +378,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "In power infrastructure cost",
             "selected": true
           },
           {
@@ -381,6 +386,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Paid through the tenant's power bill",
             "selected": true
           },
           {
@@ -423,6 +429,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Lost compute hours; may earn utility payments",
             "selected": false
           },
           {
@@ -437,6 +444,7 @@
             "category": "concern:transmission lines",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Design choice; may lengthen lines",
             "selected": false
           }
         ],
@@ -684,6 +692,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "In power infrastructure cost",
             "selected": false
           },
           {
@@ -691,6 +700,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Paid through the tenant's power bill",
             "selected": false
           },
           {
@@ -698,6 +708,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Lost compute hours; may earn utility payments",
             "selected": false
           }
         ],
@@ -891,6 +902,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "In power infrastructure cost",
             "selected": true
           },
           {
@@ -898,6 +910,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Paid through the tenant's power bill",
             "selected": true
           },
           {
@@ -947,6 +960,7 @@
             "category": "energy_costs",
             "upfront_musd": 0,
             "annual_musd": 0,
+            "cost_note": "Lost compute hours; may earn utility payments",
             "selected": false
           },
           {

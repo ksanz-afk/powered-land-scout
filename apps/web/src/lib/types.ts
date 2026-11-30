@@ -132,6 +132,8 @@ export type PackageOption = {
   upfront_musd: number;
   annual_musd: number;
   selected: boolean;
+  /** Where a commitment's cost lands when it isn't capital spending. */
+  cost_note?: string;
 };
 
 export type ProposalPackage = {

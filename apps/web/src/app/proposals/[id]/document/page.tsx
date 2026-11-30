@@ -301,7 +301,12 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
               {selected.map((o, i) => (
                 <tr key={o.commitment}>
                   <td>C-{i + 1}</td>
-                  <td>{o.commitment}</td>
+                  <td>
+                    {o.commitment}
+                    {o.cost_note && !o.upfront_musd && !o.annual_musd ? (
+                      <span className="block text-[8pt] text-neutral-500">{o.cost_note}</span>
+                    ) : null}
+                  </td>
                   <td className="text-neutral-600">{issueFor(o.category) ?? titleCase(o.category)}</td>
                   <td className="num">{usd(o.upfront_musd)}</td>
                   <td className="num">{usd(o.annual_musd)}</td>

@@ -265,5 +265,12 @@
       "annual": 1.1
     }
   },
-  "commitment_costs_note": "Planning estimates in USD millions. Zero means the cost is covered elsewhere (e.g. grid upgrades in the power-infrastructure capex) or is rate design rather than spending. Emissions controls: selective catalytic reduction plus oxidation catalyst and continuous emissions monitoring on each stack for ~150 MW of turbines (~$9.5M installed, ~$1.1M/yr reagent, catalyst and monitoring); independent fenceline monitors (~$0.5M, ~$0.15M/yr); local offset fund sized at $2M/yr."
+  "commitment_costs_note": "Planning estimates in USD millions. Zero means the cost is covered elsewhere (e.g. grid upgrades in the power-infrastructure capex) or is rate design rather than spending. Emissions controls: selective catalytic reduction plus oxidation catalyst and continuous emissions monitoring on each stack for ~150 MW of turbines (~$9.5M installed, ~$1.1M/yr reagent, catalyst and monitoring); independent fenceline monitors (~$0.5M, ~$0.15M/yr); local offset fund sized at $2M/yr.",
+  "commitment_cost_notes": {
+    "Pay the full cost of grid upgrades the project requires": "In power infrastructure cost",
+    "Accept a large-load tariff so residential rates don't absorb the project": "Paid through the tenant's power bill",
+    "Reduce load during grid peaks when the utility asks": "Lost compute hours; may earn utility payments",
+    "Match consumption with new clean-energy procurement in the region": "Paid through the tenant's power contract",
+    "Route new lines along existing corridors where possible, with public input on routing": "Design choice; may lengthen lines"
+  }
 }
