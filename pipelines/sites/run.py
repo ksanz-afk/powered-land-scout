@@ -48,7 +48,7 @@ def score(paths):
         print(f"  excluded {e['id']}: {', '.join(e['reasons'])}")
 
 
-def build_candidates(shp, fips, substations_cache, out, min_acres, max_km, min_kv, top):
+def build_candidates(shp, fips, substations_cache, out, min_acres, max_km, min_kv, top, flood=False):
     """Real parcels -> scored candidate features for one county (top N kept)."""
     from sources.geo import nearest
     from sources.osm_substations import parse_overpass
@@ -84,9 +84,23 @@ def build_candidates(shp, fips, substations_cache, out, min_acres, max_km, min_k
             "protected_land": False,
             "is_sample": False,
             "notes": (f"TxGIO StratMap 2026 parcel {p['prop_id']}. Substation from OpenStreetMap. "
-                      "Fiber, water stress and flood risk not yet sourced, so they count as neutral."),
+                      + ("Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral."
+                         if flood else "Fiber, water stress and flood risk not yet sourced, so they count as neutral.")),
         })
     scored, _ = score_run(candidates, config)
+    if flood:
+        from sources.fema_flood import flood_zone
+
+        shortlist = {s["id"] for s in scored[: top * 3]}
+        for c in candidates:
+            if c["id"] in shortlist:
+                try:
+                    c["flood_zone"], c["fema_zone"] = flood_zone(c["lat"], c["lng"])
+                except Exception as exc:  # network hiccup: leave as unknown
+                    print(f"  FEMA lookup failed for {c['id']}: {exc}")
+        scored, excluded = score_run(candidates, config)
+        if excluded:
+            print(f"  {len(excluded)} shortlisted parcels excluded after FEMA check (floodplain)")
     # One parcel per named tract, so the shortlist covers different areas.
     keep, names = set(), set()
     for site in scored:
@@ -132,6 +146,7 @@ if __name__ == "__main__":
     b.add_argument("--max-km", type=float, default=10)
     b.add_argument("--min-kv", type=float, default=115)
     b.add_argument("--top", type=int, default=8)
+    b.add_argument("--flood", action="store_true", help="look up FEMA flood zones for the shortlist")
     e = sub.add_parser("enrich-substations")
     e.add_argument("path")
     e.add_argument("bbox", nargs=4, type=float, metavar=("S", "W", "N", "E"))
@@ -144,7 +159,7 @@ if __name__ == "__main__":
         score(args.paths)
     elif args.cmd == "build-candidates":
         build_candidates(args.shp, args.fips, args.substations, args.out, args.min_acres,
-                         args.max_km, args.min_kv, args.top)
+                         args.max_km, args.min_kv, args.top, args.flood)
     elif args.cmd == "enrich-substations":
         enrich_substations(args.path, args.bbox, args.min_kv, args.cache)
     else:

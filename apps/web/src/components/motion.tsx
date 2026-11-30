@@ -38,13 +38,16 @@ function useEnter<T extends Element>(onEnter: () => void) {
 export function CountUp({ value, format }: { value: number; format?: "int" | "decimal" }) {
   const [shown, setShown] = useState(value);
   const ref = useEnter<HTMLSpanElement>(() => {
-    const start = performance.now();
+    let start: number | null = null;
     const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / 900);
+      start ??= now; // first frame's own timestamp, so elapsed time is never negative
+      const t = Math.max(0, Math.min(1, (now - start) / 900));
       setShown(value * (1 - Math.pow(1 - t, 3)));
       if (t < 1) requestAnimationFrame(tick);
     };
     requestAnimationFrame(tick);
+    // Safety net: if animation frames are paused, still land on the final value.
+    setTimeout(() => setShown(value), 1100);
   });
   const fmt = (n: number) => (format === "decimal" ? n.toFixed(1) : Math.round(n).toLocaleString());
   return (
@@ -62,12 +65,11 @@ export function GrowBar({ percent, color, className = "" }: { percent: number; c
   const ref = useEnter<HTMLDivElement>(() => {
     setAnimate(false);
     setWidth(0);
-    requestAnimationFrame(() =>
-      requestAnimationFrame(() => {
-        setAnimate(true);
-        setWidth(target);
-      }),
-    );
+    // A short timeout (not rAF) so the bar always reaches its target, even in background tabs.
+    setTimeout(() => {
+      setAnimate(true);
+      setWidth(target);
+    }, 40);
   });
   return (
     <div

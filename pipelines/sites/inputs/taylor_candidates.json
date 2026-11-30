@@ -15,12 +15,13 @@
     "land_cover": "grassland",
     "fiber_km": null,
     "water_stress": null,
-    "flood_zone": null,
+    "flood_zone": "minimal",
     "zoning_status": "agricultural",
     "zoning_label": "Pasture land (local code 1P,2P)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 70828. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral."
+    "notes": "TxGIO StratMap 2026 parcel 70828. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "fema_zone": "X"
   },
   {
     "id": "site-48441-51945",
@@ -38,12 +39,13 @@
     "land_cover": "grassland",
     "fiber_km": null,
     "water_stress": null,
-    "flood_zone": null,
+    "flood_zone": "minimal",
     "zoning_status": "agricultural",
     "zoning_label": "Pasture land (local code 2P,3P)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 51945. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral."
+    "notes": "TxGIO StratMap 2026 parcel 51945. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "fema_zone": "X"
   },
   {
     "id": "site-48441-72151",
@@ -61,12 +63,13 @@
     "land_cover": "grassland",
     "fiber_km": null,
     "water_stress": null,
-    "flood_zone": null,
+    "flood_zone": "minimal",
     "zoning_status": "agricultural",
     "zoning_label": "Pasture land (local code 1P,2P)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 72151. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral."
+    "notes": "TxGIO StratMap 2026 parcel 72151. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "fema_zone": "X"
   },
   {
     "id": "site-48441-48739",
@@ -84,12 +87,13 @@
     "land_cover": "grassland",
     "fiber_km": null,
     "water_stress": null,
-    "flood_zone": null,
+    "flood_zone": "minimal",
     "zoning_status": "agricultural",
     "zoning_label": "Pasture land (local code 1P,2P)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 48739. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral."
+    "notes": "TxGIO StratMap 2026 parcel 48739. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "fema_zone": "X"
   },
   {
     "id": "site-48441-33606",
@@ -107,12 +111,13 @@
     "land_cover": "grassland",
     "fiber_km": null,
     "water_stress": null,
-    "flood_zone": null,
+    "flood_zone": "minimal",
     "zoning_status": "agricultural",
     "zoning_label": "Pasture land (local code 2P,3P)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 33606. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral."
+    "notes": "TxGIO StratMap 2026 parcel 33606. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "fema_zone": "X"
   },
   {
     "id": "site-48441-1093719",
@@ -130,12 +135,13 @@
     "land_cover": "grassland",
     "fiber_km": null,
     "water_stress": null,
-    "flood_zone": null,
+    "flood_zone": "minimal",
     "zoning_status": "agricultural",
     "zoning_label": "Pasture land (local code 4P,6T)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 1093719. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral."
+    "notes": "TxGIO StratMap 2026 parcel 1093719. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "fema_zone": "X"
   },
   {
     "id": "site-48441-44910",
@@ -153,12 +159,13 @@
     "land_cover": "grassland",
     "fiber_km": null,
     "water_stress": null,
-    "flood_zone": null,
+    "flood_zone": "minimal",
     "zoning_status": "agricultural",
     "zoning_label": "Pasture land (local code 2P,3P)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 44910. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral."
+    "notes": "TxGIO StratMap 2026 parcel 44910. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "fema_zone": "X"
   },
   {
     "id": "site-48441-36827",
@@ -176,11 +183,12 @@
     "land_cover": "developed",
     "fiber_km": null,
     "water_stress": null,
-    "flood_zone": null,
+    "flood_zone": "minimal",
     "zoning_status": "mixed",
     "zoning_label": "Commercial (state land-use F1)",
     "protected_land": false,
     "is_sample": false,
-    "notes": "TxGIO StratMap 2026 parcel 36827. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral."
+    "notes": "TxGIO StratMap 2026 parcel 36827. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "fema_zone": "X"
   }
 ]

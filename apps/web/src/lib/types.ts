@@ -3,6 +3,13 @@
 
 export type Fips = string;
 
+export type CountyEvent = { date: string; event: string; source: string; url: string };
+
+export type CountyContext = {
+  flags: ("organized_opposition" | "litigation" | "moratorium_votes" | "permits_denied")[];
+  events: CountyEvent[];
+};
+
 export type County = {
   fips: Fips;
   name: string;
@@ -11,6 +18,7 @@ export type County = {
   lat: number;
   lng: number;
   summary: string;
+  context: CountyContext;
 };
 
 export type WaterRisk = "low" | "medium" | "high";
@@ -67,6 +75,7 @@ export type CountySentiment = {
   signal_count: number;
   top_concerns: string[];
   is_sample: boolean;
+  basis?: string;
 };
 
 export type IssueCategory =

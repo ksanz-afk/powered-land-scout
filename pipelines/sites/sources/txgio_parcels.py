@@ -13,8 +13,12 @@ from sources.shapefile_lite import is_geographic, read_records
 
 # Shapefile (DBF) column names are capped at 10 characters, so the schema's
 # gis_area_unit / stat_land_use arrive as gis_area_u / stat_land_.
-FIELDS = ["prop_id", "gis_area", "gis_area_u", "legal_area", "lgl_area_u",
-          "stat_land_", "loc_land_u", "legal_desc", "situs_num", "situs_stre", "situs_st_1", "situs_city"]
+FIELDS = ["prop_id", "geo_id", "gis_area", "gis_area_u", "legal_area", "lgl_area_u",
+          "stat_land_", "loc_land_u", "legal_desc", "imp_value", "situs_num", "situs_stre", "situs_st_1", "situs_city"]
+
+# When a county supplies no land-use codes at all, use improvement value as a
+# proxy: parcels with little built on them are mostly raw or ranch land.
+MAX_IMPROVEMENT_USD = 250_000
 
 # State category letter -> (keep?, zoning_status, land_cover, label)
 LAND_USE = {
@@ -82,18 +86,28 @@ def survey_name(legal):
     return f"Survey {sur.group(1)}" + (f", Block {blk.group(1)}" if blk else "")
 
 
-def parcel_name(row):
+def parcel_name(row, uid=None, size=None):
     street = " ".join(x for x in (row.get("situs_num"), row.get("situs_stre"), row.get("situs_st_1")) if x)
     if street:
         return street.title()
-    return survey_name(row.get("legal_desc")) or f"Parcel {row.get('prop_id') or '?'}"
+    fallback = f"{round(size)}-acre tract" if size else f"Parcel {uid or row.get('prop_id') or '?'}"
+    return survey_name(row.get("legal_desc")) or fallback
+
+
+def parcel_id(row, index):
+    """Stable ID: property ID, else the county geographic ID, else the row number."""
+    pid = (row.get("prop_id") or "").strip()
+    if pid and pid != "0":
+        return pid
+    gid = (row.get("geo_id") or "").strip()
+    return gid.replace(".", "-") if gid else f"r{index}"
 
 
 def load_parcels(shp_path, min_acres):
     shp_path = Path(shp_path)
     if not is_geographic(shp_path.with_suffix(".prj")):
         raise SystemExit(f"{shp_path.name} is not in lat/lng coordinates; reprojection isn't supported yet.")
-    for row, (lng, lat) in read_records(shp_path, FIELDS):
+    for index, (row, (lng, lat)) in enumerate(read_records(shp_path, FIELDS)):
         size = acres(row)
         if size is None or size < min_acres:
             continue
@@ -102,9 +116,20 @@ def load_parcels(shp_path, min_acres):
             continue
         if use is None:
             use = classify_local(row.get("loc_land_u"))
+        if use is None and not row.get("stat_land_") and not row.get("loc_land_u"):
+            improvement = row.get("imp_value")
+            try:
+                improvement = float(improvement) if improvement not in (None, "") else None
+            except ValueError:
+                improvement = None
+            if improvement is None or improvement > MAX_IMPROVEMENT_USD:
+                continue
+            use = {"zoning_status": None, "land_cover": None,
+                   "label": f"Mostly undeveloped (no land-use code; improvements under ${MAX_IMPROVEMENT_USD // 1000}K)"}
+        uid = parcel_id(row, index)
         yield {
-            "prop_id": row.get("prop_id"),
-            "name": parcel_name(row),
+            "prop_id": uid,
+            "name": parcel_name(row, uid, size),
             "lat": round(lat, 6),
             "lng": round(lng, 6),
             "acres": round(size),

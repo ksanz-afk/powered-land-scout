@@ -6,6 +6,9 @@ import { SampleBadge, ScoreBadge } from "@/components/score-badge";
 import { ScoreTile } from "@/components/score-tile";
 import { Panel } from "@/components/section";
 import { SitesMap } from "@/components/sites-map";
+import { PublicRecord } from "@/components/public-record";
+import { VerdictCard } from "@/components/verdict-card";
+import { getCountySummary } from "@/lib/county-summary";
 import { getCounty, getIssuesByCounty, getProposalsByCounty, getSentiment, getSitesByCounty } from "@/lib/data";
 import { communityScore, energyScore, factorSummary, strengthsAndWatchOuts } from "@/lib/scores";
 
@@ -23,6 +26,8 @@ export default async function CountyOverviewPage(props: PageProps<"/explore/[fip
     getIssuesByCounty(fips),
     getProposalsByCounty(fips),
   ]);
+  const county = (await getCounty(fips))!;
+  const summary = await getCountySummary(county);
   const energy = energyScore(sites);
   const community = communityScore(sentiment);
   const { strengths, watchOuts } = strengthsAndWatchOuts(factorSummary(sites));
@@ -30,6 +35,7 @@ export default async function CountyOverviewPage(props: PageProps<"/explore/[fip
 
   return (
     <div className="space-y-8">
+      <VerdictCard verdict={summary.verdict} headline={summary.headline} reasons={summary.reasons} />
       <div className="grid gap-6 md:grid-cols-2">
         <ScoreTile
           title="Energy Score"
@@ -42,7 +48,11 @@ export default async function CountyOverviewPage(props: PageProps<"/explore/[fip
           title="Community Sentiment Score"
           tone="community"
           score={community}
-          caption="How residents talk about data centers. 50 is balanced."
+          caption={
+            summary.provisional
+              ? "Provisional, from public reporting; pending reviewed comments. 50 is balanced."
+              : "How residents talk about data centers. 50 is balanced."
+          }
           href={`/explore/${fips}/community`}
         />
       </div>
@@ -111,6 +121,12 @@ export default async function CountyOverviewPage(props: PageProps<"/explore/[fip
           ))}
         </div>
       </section>
+
+      {county.context?.events?.length ? (
+        <Panel title="Public record" subtitle="Documented events that shape what's possible here">
+          <PublicRecord events={county.context.events} />
+        </Panel>
+      ) : null}
 
       <Panel
         title="Topics residents care about"

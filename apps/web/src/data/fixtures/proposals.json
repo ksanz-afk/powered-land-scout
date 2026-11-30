@@ -1542,7 +1542,7 @@
       "Contribution to a local workforce-housing fund"
     ],
     "rationale": [
-      "Survey 227, Block 64 scores 82 (strong): 345 kV substation 0.9 km away, 658 acres.",
+      "Survey 227, Block 64 scores 84 (strong): 345 kV substation 0.9 km away, 658 acres.",
       "Residents rank water supply reliability as a top local issue (salience 60%). Commitment: closed-loop or air-cooled design with near-zero water draw for cooling.",
       "Residents rank local jobs and training as a top local issue (salience 60%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "\u201cHousing\u201d is one of the most-raised concerns about data centers here. Commitment: contribution to a local workforce-housing fund."
@@ -1746,7 +1746,7 @@
     },
     "risks": [
       {
-        "risk": "Site data not yet confirmed: grid queue congestion, distance to fiber, water stress, flood risk.",
+        "risk": "Site data not yet confirmed: grid queue congestion, distance to fiber, water stress.",
         "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
       },
       {
@@ -1782,7 +1782,7 @@
       "Closed-loop or air-cooled design with near-zero water draw for cooling"
     ],
     "rationale": [
-      "Survey 158, Block 64 scores 82 (strong): 345 kV substation 0.8 km away, 501 acres.",
+      "Survey 158, Block 64 scores 84 (strong): 345 kV substation 0.8 km away, 501 acres.",
       "Residents rank local jobs and training as a top local issue (salience 60%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "Residents rank housing affordability as a top local issue (salience 30%). Commitment: contribution to a local workforce-housing fund.",
       "\u201cWater\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
@@ -1986,7 +1986,7 @@
     },
     "risks": [
       {
-        "risk": "Site data not yet confirmed: grid queue congestion, distance to fiber, water stress, flood risk.",
+        "risk": "Site data not yet confirmed: grid queue congestion, distance to fiber, water stress.",
         "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
       },
       {
@@ -2000,6 +2000,474 @@
       {
         "risk": "Resident concern about housing.",
         "mitigation": "Contribution to a local workforce-housing fund"
+      }
+    ],
+    "status": "draft",
+    "is_sample": false
+  },
+  {
+    "id": "prop-48221-r32835",
+    "site_id": "site-48221-r32835",
+    "issue_ids": [
+      "iss-48221-1",
+      "iss-48221-2"
+    ],
+    "title": "Water-positive campus with a community benefits agreement",
+    "pitch": "Cooling that draws close to no water keeps the campus off Hood County's supply, which residents rank as a top concern. A written benefits agreement commits the project to what residents raised.",
+    "commitments": [
+      "Closed-loop or air-cooled design with near-zero water draw for cooling",
+      "Public, real-time water-use dashboard",
+      "Written community benefits agreement with annual public reporting",
+      "Sound walls and low-noise cooling on residential edges"
+    ],
+    "rationale": [
+      "477-acre tract scores 82 (strong): 345 kV substation 1.0 km away, 477 acres.",
+      "Residents rank water use and the Paluxy watershed as a top local issue (salience 90%). Commitment: closed-loop or air-cooled design with near-zero water draw for cooling.",
+      "Residents rank noise from industrial sites as a top local issue (salience 80%). Commitment: written community benefits agreement with annual public reporting.",
+      "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
+    ],
+    "community_fit": 74,
+    "economics": {
+      "it_capacity_mw": 300,
+      "phase1_mw": 120,
+      "capex_musd": {
+        "total": 3340.2,
+        "building": 3300.0,
+        "power": 28.0,
+        "land": 1.9,
+        "community": 10.3
+      },
+      "annual_musd": {
+        "revenue": 504.0,
+        "operating_cost": 126.0,
+        "community": 0.3,
+        "ebitda": 377.6,
+        "local_tax": 40.1
+      },
+      "payback_years": 8.8,
+      "community_investment_musd": 13.8,
+      "community_share_of_revenue_pct": 0.3,
+      "horizon_years": 10,
+      "jobs": {
+        "construction_peak": 1500,
+        "permanent": 105
+      },
+      "commitment_costs": [
+        {
+          "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+          "upfront_musd": 6.0,
+          "annual_musd": 0
+        },
+        {
+          "commitment": "Public, real-time water-use dashboard",
+          "upfront_musd": 0.3,
+          "annual_musd": 0.1
+        },
+        {
+          "commitment": "Written community benefits agreement with annual public reporting",
+          "upfront_musd": 0,
+          "annual_musd": 0.25
+        },
+        {
+          "commitment": "Sound walls and low-noise cooling on residential edges",
+          "upfront_musd": 4.0,
+          "annual_musd": 0
+        }
+      ],
+      "local_equivalents": [
+        {
+          "label": "teacher salaries a year",
+          "value": 650,
+          "from": "local tax"
+        },
+        {
+          "label": "miles of road resurfaced a year",
+          "value": 40,
+          "from": "local tax"
+        },
+        {
+          "label": "households' yearly water use saved",
+          "value": 8000,
+          "from": "near-zero-water cooling vs. evaporative (~875M gallons a year)"
+        }
+      ],
+      "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
+      "assumptions": [
+        "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
+        "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
+        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Land: $4,000 per acre in TX.",
+        "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
+        "Local tax: 1.2% of project cost per year, before abatements.",
+        "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
+        "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
+      ],
+      "package": {
+        "options": [
+          {
+            "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+            "category": "water",
+            "upfront_musd": 6.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Public, real-time water-use dashboard",
+            "category": "water",
+            "upfront_musd": 0.3,
+            "annual_musd": 0.1,
+            "selected": true
+          },
+          {
+            "commitment": "Written community benefits agreement with annual public reporting",
+            "category": "other",
+            "upfront_musd": 0,
+            "annual_musd": 0.25,
+            "selected": true
+          },
+          {
+            "commitment": "Sound walls and low-noise cooling on residential edges",
+            "category": "concern:noise",
+            "upfront_musd": 4.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Fund local water-supply resilience projects",
+            "category": "water",
+            "upfront_musd": 0,
+            "annual_musd": 0.5,
+            "selected": false
+          },
+          {
+            "commitment": "Annual county road-repair fund, sized to the project's tax contribution",
+            "category": "infrastructure",
+            "upfront_musd": 0,
+            "annual_musd": 1.0,
+            "selected": false
+          },
+          {
+            "commitment": "Construction traffic plan that keeps trucks off residential roads",
+            "category": "infrastructure",
+            "upfront_musd": 0.5,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Intersection upgrades at the site entrance before construction starts",
+            "category": "infrastructure",
+            "upfront_musd": 2.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Published noise limits with independent monitoring",
+            "category": "concern:noise",
+            "upfront_musd": 0,
+            "annual_musd": 0.08,
+            "selected": false
+          }
+        ],
+        "top_issues": [
+          {
+            "category": "water",
+            "issue": "Water use and the Paluxy watershed",
+            "salience": 0.9
+          },
+          {
+            "category": "other",
+            "issue": "Noise from industrial sites",
+            "salience": 0.8
+          },
+          {
+            "category": "infrastructure",
+            "issue": "Traffic and rural roads",
+            "salience": 0.6
+          }
+        ],
+        "base": {
+          "capex_ex_community_musd": 3329.9,
+          "revenue_musd": 504.0,
+          "operating_cost_musd": 126.0
+        }
+      }
+    },
+    "timeline": {
+      "phases": [
+        {
+          "phase": "Site control and community engagement",
+          "start_month": 0,
+          "end_month": 6
+        },
+        {
+          "phase": "Interconnection studies and permits",
+          "start_month": 6,
+          "end_month": 18
+        },
+        {
+          "phase": "Phase 1 construction (120 MW)",
+          "start_month": 18,
+          "end_month": 36
+        },
+        {
+          "phase": "Phase 2 build-out (to 300 MW)",
+          "start_month": 36,
+          "end_month": 60
+        }
+      ],
+      "first_power_month": 36,
+      "full_build_month": 60
+    },
+    "risks": [
+      {
+        "risk": "Site data not yet confirmed: grid queue congestion, land cover, distance to fiber, water stress, zoning.",
+        "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
+      },
+      {
+        "risk": "Interconnection timing at the 345 kV substation sets the first-power date.",
+        "mitigation": "File interconnection requests at site control; size Phase 1 to available capacity."
+      },
+      {
+        "risk": "Resident concern about water.",
+        "mitigation": "Closed-loop or air-cooled design with near-zero water draw for cooling"
+      },
+      {
+        "risk": "Resident concern about noise.",
+        "mitigation": "Sound walls and low-noise cooling on residential edges"
+      }
+    ],
+    "status": "draft",
+    "is_sample": false
+  },
+  {
+    "id": "prop-48221-47431",
+    "site_id": "site-48221-47431",
+    "issue_ids": [
+      "iss-48221-2",
+      "iss-48221-3"
+    ],
+    "title": "Community-partner campus with a county road fund",
+    "pitch": "A written benefits agreement commits the project to what residents raised. A dedicated road fund turns part of the project's tax contribution into the repairs residents keep asking for.",
+    "commitments": [
+      "Written community benefits agreement with annual public reporting",
+      "Annual county road-repair fund, sized to the project's tax contribution",
+      "Construction traffic plan that keeps trucks off residential roads",
+      "Closed-loop or air-cooled design with near-zero water draw for cooling"
+    ],
+    "rationale": [
+      "1015 Mitchell Bend scores 82 (strong): 345 kV substation 0.7 km away, 309 acres.",
+      "Residents rank noise from industrial sites as a top local issue (salience 80%). Commitment: written community benefits agreement with annual public reporting.",
+      "Residents rank traffic and rural roads as a top local issue (salience 60%). Commitment: annual county road-repair fund, sized to the project's tax contribution.",
+      "\u201cWater\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
+    ],
+    "community_fit": 100,
+    "economics": {
+      "it_capacity_mw": 230,
+      "phase1_mw": 90,
+      "capex_musd": {
+        "total": 2564.8,
+        "building": 2530.0,
+        "power": 27.1,
+        "land": 1.2,
+        "community": 6.5
+      },
+      "annual_musd": {
+        "revenue": 386.4,
+        "operating_cost": 96.6,
+        "community": 1.2,
+        "ebitda": 288.5,
+        "local_tax": 30.8
+      },
+      "payback_years": 8.9,
+      "community_investment_musd": 19.0,
+      "community_share_of_revenue_pct": 0.5,
+      "horizon_years": 10,
+      "jobs": {
+        "construction_peak": 1150,
+        "permanent": 80
+      },
+      "commitment_costs": [
+        {
+          "commitment": "Written community benefits agreement with annual public reporting",
+          "upfront_musd": 0,
+          "annual_musd": 0.25
+        },
+        {
+          "commitment": "Annual county road-repair fund, sized to the project's tax contribution",
+          "upfront_musd": 0,
+          "annual_musd": 1.0
+        },
+        {
+          "commitment": "Construction traffic plan that keeps trucks off residential roads",
+          "upfront_musd": 0.5,
+          "annual_musd": 0
+        },
+        {
+          "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+          "upfront_musd": 6.0,
+          "annual_musd": 0
+        }
+      ],
+      "local_equivalents": [
+        {
+          "label": "teacher salaries a year",
+          "value": 500,
+          "from": "local tax"
+        },
+        {
+          "label": "miles of road resurfaced a year",
+          "value": 31,
+          "from": "local tax"
+        },
+        {
+          "label": "households' yearly water use saved",
+          "value": 6100,
+          "from": "near-zero-water cooling vs. evaporative (~671M gallons a year)"
+        }
+      ],
+      "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
+      "assumptions": [
+        "Capacity: 0.75 MW of IT load per acre, capped by the substation's voltage class; Phase 1 is 40% of the campus.",
+        "Building and electrical/mechanical fit-out: $11M per MW (typical $9-13M); servers excluded.",
+        "Power infrastructure: $25M substation plus $3M per km of line to the nearest substation.",
+        "Land: $4,000 per acre in TX.",
+        "Lease: $140/kW-month (typical $110-180); operating cost 25% of revenue.",
+        "Local tax: 1.2% of project cost per year, before abatements.",
+        "Jobs: 5 construction workers per MW at peak, 0.35 permanent per MW.",
+        "Community commitment costs are planning estimates per commitment; zero means covered elsewhere (e.g. grid upgrades in power infrastructure) or rate design rather than spending."
+      ],
+      "package": {
+        "options": [
+          {
+            "commitment": "Written community benefits agreement with annual public reporting",
+            "category": "other",
+            "upfront_musd": 0,
+            "annual_musd": 0.25,
+            "selected": true
+          },
+          {
+            "commitment": "Annual county road-repair fund, sized to the project's tax contribution",
+            "category": "infrastructure",
+            "upfront_musd": 0,
+            "annual_musd": 1.0,
+            "selected": true
+          },
+          {
+            "commitment": "Construction traffic plan that keeps trucks off residential roads",
+            "category": "infrastructure",
+            "upfront_musd": 0.5,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Closed-loop or air-cooled design with near-zero water draw for cooling",
+            "category": "water",
+            "upfront_musd": 6.0,
+            "annual_musd": 0,
+            "selected": true
+          },
+          {
+            "commitment": "Public, real-time water-use dashboard",
+            "category": "water",
+            "upfront_musd": 0.3,
+            "annual_musd": 0.1,
+            "selected": false
+          },
+          {
+            "commitment": "Fund local water-supply resilience projects",
+            "category": "water",
+            "upfront_musd": 0,
+            "annual_musd": 0.5,
+            "selected": false
+          },
+          {
+            "commitment": "Intersection upgrades at the site entrance before construction starts",
+            "category": "infrastructure",
+            "upfront_musd": 2.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Sound walls and low-noise cooling on residential edges",
+            "category": "concern:noise",
+            "upfront_musd": 4.0,
+            "annual_musd": 0,
+            "selected": false
+          },
+          {
+            "commitment": "Published noise limits with independent monitoring",
+            "category": "concern:noise",
+            "upfront_musd": 0,
+            "annual_musd": 0.08,
+            "selected": false
+          }
+        ],
+        "top_issues": [
+          {
+            "category": "water",
+            "issue": "Water use and the Paluxy watershed",
+            "salience": 0.9
+          },
+          {
+            "category": "other",
+            "issue": "Noise from industrial sites",
+            "salience": 0.8
+          },
+          {
+            "category": "infrastructure",
+            "issue": "Traffic and rural roads",
+            "salience": 0.6
+          }
+        ],
+        "base": {
+          "capex_ex_community_musd": 2558.3,
+          "revenue_musd": 386.4,
+          "operating_cost_musd": 96.6
+        }
+      }
+    },
+    "timeline": {
+      "phases": [
+        {
+          "phase": "Site control and community engagement",
+          "start_month": 0,
+          "end_month": 6
+        },
+        {
+          "phase": "Interconnection studies and permits",
+          "start_month": 6,
+          "end_month": 18
+        },
+        {
+          "phase": "Phase 1 construction (90 MW)",
+          "start_month": 18,
+          "end_month": 36
+        },
+        {
+          "phase": "Phase 2 build-out (to 230 MW)",
+          "start_month": 36,
+          "end_month": 60
+        }
+      ],
+      "first_power_month": 36,
+      "full_build_month": 60
+    },
+    "risks": [
+      {
+        "risk": "Site data not yet confirmed: grid queue congestion, land cover, distance to fiber, water stress, zoning.",
+        "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
+      },
+      {
+        "risk": "Interconnection timing at the 345 kV substation sets the first-power date.",
+        "mitigation": "File interconnection requests at site control; size Phase 1 to available capacity."
+      },
+      {
+        "risk": "Resident concern about water.",
+        "mitigation": "Closed-loop or air-cooled design with near-zero water draw for cooling"
+      },
+      {
+        "risk": "Resident concern about noise.",
+        "mitigation": "Address directly in public engagement and the benefits agreement."
       }
     ],
     "status": "draft",

@@ -202,7 +202,7 @@
     "fiber_km": null,
     "water_risk": "medium",
     "zoning": "Pasture land (local code 1P,2P)",
-    "score": 82,
+    "score": 84,
     "score_breakdown": {
       "power_proximity": {
         "label": "Distance to substation",
@@ -262,11 +262,11 @@
       },
       "hazard": {
         "label": "Flood risk",
-        "value": null,
-        "normalized": 0.5,
+        "value": "minimal",
+        "normalized": 1.0,
         "weight": 0.05,
-        "points": 2.5,
-        "known": false
+        "points": 5.0,
+        "known": true
       },
       "zoning": {
         "label": "Zoning",
@@ -277,8 +277,8 @@
         "known": true
       }
     },
-    "confidence": 0.7,
-    "notes": "TxGIO StratMap 2026 parcel 72151. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral.",
+    "confidence": 0.75,
+    "notes": "TxGIO StratMap 2026 parcel 72151. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
     "is_sample": false
   },
   {
@@ -296,7 +296,7 @@
     "fiber_km": null,
     "water_risk": "medium",
     "zoning": "Pasture land (local code 2P,3P)",
-    "score": 82,
+    "score": 84,
     "score_breakdown": {
       "power_proximity": {
         "label": "Distance to substation",
@@ -356,11 +356,11 @@
       },
       "hazard": {
         "label": "Flood risk",
-        "value": null,
-        "normalized": 0.5,
+        "value": "minimal",
+        "normalized": 1.0,
         "weight": 0.05,
-        "points": 2.5,
-        "known": false
+        "points": 5.0,
+        "known": true
       },
       "zoning": {
         "label": "Zoning",
@@ -371,8 +371,8 @@
         "known": true
       }
     },
-    "confidence": 0.7,
-    "notes": "TxGIO StratMap 2026 parcel 33606. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral.",
+    "confidence": 0.75,
+    "notes": "TxGIO StratMap 2026 parcel 33606. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
     "is_sample": false
   },
   {
@@ -390,7 +390,7 @@
     "fiber_km": null,
     "water_risk": "medium",
     "zoning": "Commercial (state land-use F1)",
-    "score": 81,
+    "score": 84,
     "score_breakdown": {
       "power_proximity": {
         "label": "Distance to substation",
@@ -450,11 +450,11 @@
       },
       "hazard": {
         "label": "Flood risk",
-        "value": null,
-        "normalized": 0.5,
+        "value": "minimal",
+        "normalized": 1.0,
         "weight": 0.05,
-        "points": 2.5,
-        "known": false
+        "points": 5.0,
+        "known": true
       },
       "zoning": {
         "label": "Zoning",
@@ -465,102 +465,8 @@
         "known": true
       }
     },
-    "confidence": 0.7,
-    "notes": "TxGIO StratMap 2026 parcel 36827. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral.",
-    "is_sample": false
-  },
-  {
-    "id": "site-48441-48739",
-    "fips": "48441",
-    "name": "Fm 2404",
-    "lat": 32.516062,
-    "lng": -99.771978,
-    "acres": 395,
-    "nearest_substation_km": 1.8,
-    "substation_kv": 345,
-    "substation_lat": 32.504089,
-    "substation_lng": -99.785326,
-    "est_available_mw": 300,
-    "fiber_km": null,
-    "water_risk": "medium",
-    "zoning": "Pasture land (local code 1P,2P)",
-    "score": 80,
-    "score_breakdown": {
-      "power_proximity": {
-        "label": "Distance to substation",
-        "value": 1.8,
-        "normalized": 0.92,
-        "weight": 0.25,
-        "points": 23.0,
-        "known": true
-      },
-      "power_capacity": {
-        "label": "Substation voltage",
-        "value": 345,
-        "normalized": 1.0,
-        "weight": 0.2,
-        "points": 20.0,
-        "known": true
-      },
-      "grid_congestion": {
-        "label": "Grid queue congestion",
-        "value": null,
-        "normalized": 0.5,
-        "weight": 0.05,
-        "points": 2.5,
-        "known": false
-      },
-      "land_size": {
-        "label": "Parcel size",
-        "value": 395,
-        "normalized": 1.0,
-        "weight": 0.15,
-        "points": 15.0,
-        "known": true
-      },
-      "land_suitability": {
-        "label": "Land cover",
-        "value": "grassland",
-        "normalized": 0.8,
-        "weight": 0.05,
-        "points": 4.0,
-        "known": true
-      },
-      "fiber": {
-        "label": "Distance to fiber",
-        "value": null,
-        "normalized": 0.5,
-        "weight": 0.1,
-        "points": 5.0,
-        "known": false
-      },
-      "water": {
-        "label": "Water stress",
-        "value": null,
-        "normalized": 0.5,
-        "weight": 0.1,
-        "points": 5.0,
-        "known": false
-      },
-      "hazard": {
-        "label": "Flood risk",
-        "value": null,
-        "normalized": 0.5,
-        "weight": 0.05,
-        "points": 2.5,
-        "known": false
-      },
-      "zoning": {
-        "label": "Zoning",
-        "value": "agricultural",
-        "normalized": 0.5,
-        "weight": 0.05,
-        "points": 2.5,
-        "known": true
-      }
-    },
-    "confidence": 0.7,
-    "notes": "TxGIO StratMap 2026 parcel 48739. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral.",
+    "confidence": 0.75,
+    "notes": "TxGIO StratMap 2026 parcel 36827. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
     "is_sample": false
   },
   {
@@ -578,7 +484,7 @@
     "fiber_km": null,
     "water_risk": "medium",
     "zoning": "Pasture land (local code 1P,2P)",
-    "score": 79,
+    "score": 82,
     "score_breakdown": {
       "power_proximity": {
         "label": "Distance to substation",
@@ -638,11 +544,11 @@
       },
       "hazard": {
         "label": "Flood risk",
-        "value": null,
-        "normalized": 0.5,
+        "value": "minimal",
+        "normalized": 1.0,
         "weight": 0.05,
-        "points": 2.5,
-        "known": false
+        "points": 5.0,
+        "known": true
       },
       "zoning": {
         "label": "Zoning",
@@ -653,8 +559,290 @@
         "known": true
       }
     },
-    "confidence": 0.7,
-    "notes": "TxGIO StratMap 2026 parcel 70828. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral.",
+    "confidence": 0.75,
+    "notes": "TxGIO StratMap 2026 parcel 70828. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "is_sample": false
+  },
+  {
+    "id": "site-48441-48739",
+    "fips": "48441",
+    "name": "Fm 2404",
+    "lat": 32.516062,
+    "lng": -99.771978,
+    "acres": 395,
+    "nearest_substation_km": 1.8,
+    "substation_kv": 345,
+    "substation_lat": 32.504089,
+    "substation_lng": -99.785326,
+    "est_available_mw": 300,
+    "fiber_km": null,
+    "water_risk": "medium",
+    "zoning": "Pasture land (local code 1P,2P)",
+    "score": 82,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 1.8,
+        "normalized": 0.92,
+        "weight": 0.25,
+        "points": 23.0,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 345,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 395,
+        "normalized": 1.0,
+        "weight": 0.15,
+        "points": 15.0,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": "grassland",
+        "normalized": 0.8,
+        "weight": 0.05,
+        "points": 4.0,
+        "known": true
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": "agricultural",
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": true
+      }
+    },
+    "confidence": 0.75,
+    "notes": "TxGIO StratMap 2026 parcel 48739. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "is_sample": false
+  },
+  {
+    "id": "site-48221-r32835",
+    "fips": "48221",
+    "name": "477-acre tract",
+    "lat": 32.298154,
+    "lng": -97.800115,
+    "acres": 477,
+    "nearest_substation_km": 1.0,
+    "substation_kv": 345,
+    "substation_lat": 32.297768,
+    "substation_lng": -97.78986,
+    "est_available_mw": 300,
+    "fiber_km": null,
+    "water_risk": "medium",
+    "zoning": "Mostly undeveloped (no land-use code; improvements under $250K)",
+    "score": 82,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 1.0,
+        "normalized": 1.0,
+        "weight": 0.25,
+        "points": 25.0,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 345,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 477,
+        "normalized": 1.0,
+        "weight": 0.15,
+        "points": 15.0,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      }
+    },
+    "confidence": 0.65,
+    "notes": "TxGIO StratMap 2026 parcel r32835. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "is_sample": false
+  },
+  {
+    "id": "site-48221-47431",
+    "fips": "48221",
+    "name": "1015 Mitchell Bend",
+    "lat": 32.332498,
+    "lng": -97.73844,
+    "acres": 309,
+    "nearest_substation_km": 0.7,
+    "substation_kv": 345,
+    "substation_lat": 32.335437,
+    "substation_lng": -97.732226,
+    "est_available_mw": 300,
+    "fiber_km": null,
+    "water_risk": "medium",
+    "zoning": "Mostly undeveloped (no land-use code; improvements under $250K)",
+    "score": 82,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 0.7,
+        "normalized": 1.0,
+        "weight": 0.25,
+        "points": 25.0,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 345,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 309,
+        "normalized": 1.0,
+        "weight": 0.15,
+        "points": 15.0,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      }
+    },
+    "confidence": 0.65,
+    "notes": "TxGIO StratMap 2026 parcel 47431. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
     "is_sample": false
   },
   {
@@ -672,7 +860,7 @@
     "fiber_km": null,
     "water_risk": "medium",
     "zoning": "Pasture land (local code 2P,3P)",
-    "score": 78,
+    "score": 81,
     "score_breakdown": {
       "power_proximity": {
         "label": "Distance to substation",
@@ -732,11 +920,11 @@
       },
       "hazard": {
         "label": "Flood risk",
-        "value": null,
-        "normalized": 0.5,
+        "value": "minimal",
+        "normalized": 1.0,
         "weight": 0.05,
-        "points": 2.5,
-        "known": false
+        "points": 5.0,
+        "known": true
       },
       "zoning": {
         "label": "Zoning",
@@ -747,8 +935,196 @@
         "known": true
       }
     },
-    "confidence": 0.7,
-    "notes": "TxGIO StratMap 2026 parcel 51945. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral.",
+    "confidence": 0.75,
+    "notes": "TxGIO StratMap 2026 parcel 51945. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "is_sample": false
+  },
+  {
+    "id": "site-48221-106354",
+    "fips": "48221",
+    "name": "5670 Rollins",
+    "lat": 32.3853,
+    "lng": -97.689361,
+    "acres": 202,
+    "nearest_substation_km": 0.9,
+    "substation_kv": 345,
+    "substation_lat": 32.392605,
+    "substation_lng": -97.68577,
+    "est_available_mw": 300,
+    "fiber_km": null,
+    "water_risk": "medium",
+    "zoning": "Mostly undeveloped (no land-use code; improvements under $250K)",
+    "score": 81,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 0.9,
+        "normalized": 1.0,
+        "weight": 0.25,
+        "points": 25.0,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 345,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 202,
+        "normalized": 0.904,
+        "weight": 0.15,
+        "points": 13.6,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      }
+    },
+    "confidence": 0.65,
+    "notes": "TxGIO StratMap 2026 parcel 106354. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "is_sample": false
+  },
+  {
+    "id": "site-48441-1093719",
+    "fips": "48441",
+    "name": "Old Anson Rd",
+    "lat": 32.506758,
+    "lng": -99.780828,
+    "acres": 108,
+    "nearest_substation_km": 0.5,
+    "substation_kv": 345,
+    "substation_lat": 32.504089,
+    "substation_lng": -99.785326,
+    "est_available_mw": 300,
+    "fiber_km": null,
+    "water_risk": "medium",
+    "zoning": "Pasture land (local code 4P,6T)",
+    "score": 80,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 0.5,
+        "normalized": 1.0,
+        "weight": 0.25,
+        "points": 25.0,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 345,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 108,
+        "normalized": 0.716,
+        "weight": 0.15,
+        "points": 10.7,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": "grassland",
+        "normalized": 0.8,
+        "weight": 0.05,
+        "points": 4.0,
+        "known": true
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": "agricultural",
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": true
+      }
+    },
+    "confidence": 0.75,
+    "notes": "TxGIO StratMap 2026 parcel 1093719. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
     "is_sample": false
   },
   {
@@ -766,7 +1142,7 @@
     "fiber_km": null,
     "water_risk": "medium",
     "zoning": "Pasture land (local code 2P,3P)",
-    "score": 78,
+    "score": 80,
     "score_breakdown": {
       "power_proximity": {
         "label": "Distance to substation",
@@ -826,11 +1202,11 @@
       },
       "hazard": {
         "label": "Flood risk",
-        "value": null,
-        "normalized": 0.5,
+        "value": "minimal",
+        "normalized": 1.0,
         "weight": 0.05,
-        "points": 2.5,
-        "known": false
+        "points": 5.0,
+        "known": true
       },
       "zoning": {
         "label": "Zoning",
@@ -841,8 +1217,478 @@
         "known": true
       }
     },
-    "confidence": 0.7,
-    "notes": "TxGIO StratMap 2026 parcel 44910. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral.",
+    "confidence": 0.75,
+    "notes": "TxGIO StratMap 2026 parcel 44910. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "is_sample": false
+  },
+  {
+    "id": "site-48221-103832",
+    "fips": "48221",
+    "name": "5805 Rollins",
+    "lat": 32.379713,
+    "lng": -97.67503,
+    "acres": 263,
+    "nearest_substation_km": 1.8,
+    "substation_kv": 345,
+    "substation_lat": 32.392605,
+    "substation_lng": -97.68577,
+    "est_available_mw": 300,
+    "fiber_km": null,
+    "water_risk": "medium",
+    "zoning": "Mostly undeveloped (no land-use code; improvements under $250K)",
+    "score": 80,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 1.8,
+        "normalized": 0.92,
+        "weight": 0.25,
+        "points": 23.0,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 345,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 263,
+        "normalized": 1.0,
+        "weight": 0.15,
+        "points": 15.0,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      }
+    },
+    "confidence": 0.65,
+    "notes": "TxGIO StratMap 2026 parcel 103832. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "is_sample": false
+  },
+  {
+    "id": "site-48221-47438",
+    "fips": "48221",
+    "name": "9997 Glen Rose",
+    "lat": 32.318914,
+    "lng": -97.735456,
+    "acres": 221,
+    "nearest_substation_km": 1.9,
+    "substation_kv": 345,
+    "substation_lat": 32.335437,
+    "substation_lng": -97.732226,
+    "est_available_mw": 300,
+    "fiber_km": null,
+    "water_risk": "medium",
+    "zoning": "Mostly undeveloped (no land-use code; improvements under $250K)",
+    "score": 79,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 1.9,
+        "normalized": 0.91,
+        "weight": 0.25,
+        "points": 22.8,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 345,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 221,
+        "normalized": 0.942,
+        "weight": 0.15,
+        "points": 14.1,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      }
+    },
+    "confidence": 0.65,
+    "notes": "TxGIO StratMap 2026 parcel 47438. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "is_sample": false
+  },
+  {
+    "id": "site-48221-46042",
+    "fips": "48221",
+    "name": "8620 Contrary Creek",
+    "lat": 32.342206,
+    "lng": -97.742569,
+    "acres": 133,
+    "nearest_substation_km": 1.0,
+    "substation_kv": 345,
+    "substation_lat": 32.338004,
+    "substation_lng": -97.733322,
+    "est_available_mw": 300,
+    "fiber_km": null,
+    "water_risk": "medium",
+    "zoning": "Mostly undeveloped (no land-use code; improvements under $250K)",
+    "score": 79,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 1.0,
+        "normalized": 1.0,
+        "weight": 0.25,
+        "points": 25.0,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 345,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 133,
+        "normalized": 0.766,
+        "weight": 0.15,
+        "points": 11.5,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      }
+    },
+    "confidence": 0.65,
+    "notes": "TxGIO StratMap 2026 parcel 46042. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "is_sample": false
+  },
+  {
+    "id": "site-48221-93921",
+    "fips": "48221",
+    "name": "901 Coates",
+    "lat": 32.334375,
+    "lng": -97.764914,
+    "acres": 317,
+    "nearest_substation_km": 3.0,
+    "substation_kv": 345,
+    "substation_lat": 32.338004,
+    "substation_lng": -97.733322,
+    "est_available_mw": 300,
+    "fiber_km": null,
+    "water_risk": "medium",
+    "zoning": "Mostly undeveloped (no land-use code; improvements under $250K)",
+    "score": 78,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 3.0,
+        "normalized": 0.8,
+        "weight": 0.25,
+        "points": 20.0,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 345,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 317,
+        "normalized": 1.0,
+        "weight": 0.15,
+        "points": 15.0,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      }
+    },
+    "confidence": 0.65,
+    "notes": "TxGIO StratMap 2026 parcel 93921. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
+    "is_sample": false
+  },
+  {
+    "id": "site-48221-111918",
+    "fips": "48221",
+    "name": "9980 Glen Rose",
+    "lat": 32.321223,
+    "lng": -97.773477,
+    "acres": 305,
+    "nearest_substation_km": 3.0,
+    "substation_kv": 345,
+    "substation_lat": 32.297768,
+    "substation_lng": -97.78986,
+    "est_available_mw": 300,
+    "fiber_km": null,
+    "water_risk": "medium",
+    "zoning": "Mostly undeveloped (no land-use code; improvements under $250K)",
+    "score": 78,
+    "score_breakdown": {
+      "power_proximity": {
+        "label": "Distance to substation",
+        "value": 3.0,
+        "normalized": 0.8,
+        "weight": 0.25,
+        "points": 20.0,
+        "known": true
+      },
+      "power_capacity": {
+        "label": "Substation voltage",
+        "value": 345,
+        "normalized": 1.0,
+        "weight": 0.2,
+        "points": 20.0,
+        "known": true
+      },
+      "grid_congestion": {
+        "label": "Grid queue congestion",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "land_size": {
+        "label": "Parcel size",
+        "value": 305,
+        "normalized": 1.0,
+        "weight": 0.15,
+        "points": 15.0,
+        "known": true
+      },
+      "land_suitability": {
+        "label": "Land cover",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      },
+      "fiber": {
+        "label": "Distance to fiber",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "water": {
+        "label": "Water stress",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.1,
+        "points": 5.0,
+        "known": false
+      },
+      "hazard": {
+        "label": "Flood risk",
+        "value": "minimal",
+        "normalized": 1.0,
+        "weight": 0.05,
+        "points": 5.0,
+        "known": true
+      },
+      "zoning": {
+        "label": "Zoning",
+        "value": null,
+        "normalized": 0.5,
+        "weight": 0.05,
+        "points": 2.5,
+        "known": false
+      }
+    },
+    "confidence": 0.65,
+    "notes": "TxGIO StratMap 2026 parcel 111918. Substation from OpenStreetMap. Flood zone from FEMA NFHL. Fiber and water stress not yet sourced, so they count as neutral.",
     "is_sample": false
   },
   {
@@ -938,100 +1784,6 @@
     "confidence": 0.95,
     "notes": "Illustrative sample parcel. Location and features are placeholders until the source pipelines run.",
     "is_sample": true
-  },
-  {
-    "id": "site-48441-1093719",
-    "fips": "48441",
-    "name": "Old Anson Rd",
-    "lat": 32.506758,
-    "lng": -99.780828,
-    "acres": 108,
-    "nearest_substation_km": 0.5,
-    "substation_kv": 345,
-    "substation_lat": 32.504089,
-    "substation_lng": -99.785326,
-    "est_available_mw": 300,
-    "fiber_km": null,
-    "water_risk": "medium",
-    "zoning": "Pasture land (local code 4P,6T)",
-    "score": 77,
-    "score_breakdown": {
-      "power_proximity": {
-        "label": "Distance to substation",
-        "value": 0.5,
-        "normalized": 1.0,
-        "weight": 0.25,
-        "points": 25.0,
-        "known": true
-      },
-      "power_capacity": {
-        "label": "Substation voltage",
-        "value": 345,
-        "normalized": 1.0,
-        "weight": 0.2,
-        "points": 20.0,
-        "known": true
-      },
-      "grid_congestion": {
-        "label": "Grid queue congestion",
-        "value": null,
-        "normalized": 0.5,
-        "weight": 0.05,
-        "points": 2.5,
-        "known": false
-      },
-      "land_size": {
-        "label": "Parcel size",
-        "value": 108,
-        "normalized": 0.716,
-        "weight": 0.15,
-        "points": 10.7,
-        "known": true
-      },
-      "land_suitability": {
-        "label": "Land cover",
-        "value": "grassland",
-        "normalized": 0.8,
-        "weight": 0.05,
-        "points": 4.0,
-        "known": true
-      },
-      "fiber": {
-        "label": "Distance to fiber",
-        "value": null,
-        "normalized": 0.5,
-        "weight": 0.1,
-        "points": 5.0,
-        "known": false
-      },
-      "water": {
-        "label": "Water stress",
-        "value": null,
-        "normalized": 0.5,
-        "weight": 0.1,
-        "points": 5.0,
-        "known": false
-      },
-      "hazard": {
-        "label": "Flood risk",
-        "value": null,
-        "normalized": 0.5,
-        "weight": 0.05,
-        "points": 2.5,
-        "known": false
-      },
-      "zoning": {
-        "label": "Zoning",
-        "value": "agricultural",
-        "normalized": 0.5,
-        "weight": 0.05,
-        "points": 2.5,
-        "known": true
-      }
-    },
-    "confidence": 0.7,
-    "notes": "TxGIO StratMap 2026 parcel 1093719. Substation from OpenStreetMap. Fiber, water stress and flood risk not yet sourced, so they count as neutral.",
-    "is_sample": false
   },
   {
     "id": "site-53025-a",

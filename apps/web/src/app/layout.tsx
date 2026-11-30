@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
+import { Suspense } from "react";
 import { Geist, Geist_Mono } from "next/font/google";
 
 import { SiteHeader } from "@/components/site-header";
+import { Tour } from "@/components/tour";
 import "./globals.css";
 
 const geistSans = Geist({ variable: "--font-sans", subsets: ["latin"] });
@@ -26,6 +28,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
             illustrative. Map data &copy; OpenStreetMap contributors.
           </p>
         </footer>
+        <Suspense fallback={null}>
+          <Tour />
+        </Suspense>
       </body>
     </html>
   );
