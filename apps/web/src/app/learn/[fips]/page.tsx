@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 
+import { ConcernBox } from "@/components/concern-box";
 import { ExplainerArticle } from "@/components/explainer-article";
 import { PageHeader } from "@/components/page-header";
 import { SampleBadge } from "@/components/score-badge";
@@ -50,6 +51,11 @@ export default async function LearnCountyPage(props: PageProps<"/learn/[fips]">)
           </div>
         </>
       ) : null}
+      <ConcernBox
+        fips={fips}
+        countyName={county.name}
+        explainers={items.map(({ id, title, concern, body, topic, keywords }) => ({ id, title, concern, body, topic, keywords }))}
+      />
       {cards.length > 0 ? (
         <div className="grid gap-4 md:grid-cols-2">
           {cards.map((item) => (
