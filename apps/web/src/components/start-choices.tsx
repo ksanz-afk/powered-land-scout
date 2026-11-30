@@ -30,13 +30,14 @@ export function StartChoices({ counties }: { counties: Option[] }) {
         <div className="mt-6 flex flex-wrap items-center gap-3">
           <select value={state} onChange={(e) => setState(e.target.value)} className={select} aria-label="State">
             <option value="TX">Texas</option>
+            <option value="TN">Tennessee</option>
             <option value="" disabled>
               More states coming
             </option>
           </select>
           <button
             type="button"
-            onClick={() => router.push("/texas")}
+            onClick={() => router.push(state === "TN" ? "/tennessee" : "/texas")}
             className="h-12 rounded-full bg-foreground px-6 text-[15px] font-medium text-background transition hover:opacity-85"
           >
             Explore →

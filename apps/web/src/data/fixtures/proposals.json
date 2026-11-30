@@ -512,8 +512,8 @@
     "is_sample": true
   },
   {
-    "id": "prop-47157-05009700008",
-    "site_id": "site-47157-05009700008",
+    "id": "prop-47157-07708500003",
+    "site_id": "site-47157-07708500003",
     "issue_ids": [
       "iss-47157-1",
       "iss-47157-2"
@@ -528,36 +528,36 @@
       "Closed-loop or air-cooled design with near-zero water draw for cooling"
     ],
     "rationale": [
-      "249-acre tract scores 87 (strong): 500 kV substation 0.7 mi away, 249 acres.",
+      "187-acre tract scores 94 (strong): 500 kV substation 0.4 mi away, 187 acres.",
       "Residents rank air quality near gas turbines as a top local issue (salience 50%). Commitment: no on-site combustion generation; grid power with battery backup.",
       "Residents rank local jobs and who gets them as a top local issue (salience 36%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "\u201cWater\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
     ],
     "community_fit": 86,
     "economics": {
-      "it_capacity_mw": 180,
-      "phase1_mw": 70,
+      "it_capacity_mw": 140,
+      "phase1_mw": 60,
       "capex_musd": {
-        "total": 2036.6,
-        "building": 1980.0,
-        "power": 28.6,
-        "land": 10.0,
+        "total": 1592.3,
+        "building": 1540.0,
+        "power": 26.8,
+        "land": 7.5,
         "community": 18.0
       },
       "annual_musd": {
-        "revenue": 302.4,
-        "operating_cost": 75.6,
+        "revenue": 235.2,
+        "operating_cost": 58.8,
         "community": 0.8,
-        "ebitda": 226.0,
-        "local_tax": 24.4
+        "ebitda": 175.6,
+        "local_tax": 19.1
       },
-      "payback_years": 9.0,
+      "payback_years": 9.1,
       "community_investment_musd": 26.0,
-      "community_share_of_revenue_pct": 0.9,
+      "community_share_of_revenue_pct": 1.1,
       "horizon_years": 10,
       "jobs": {
-        "construction_peak": 900,
-        "permanent": 63
+        "construction_peak": 700,
+        "permanent": 49
       },
       "commitment_costs": [
         {
@@ -589,18 +589,18 @@
       "local_equivalents": [
         {
           "label": "teacher salaries a year",
-          "value": 390,
+          "value": 310,
           "from": "local tax"
         },
         {
           "label": "miles of road resurfaced a year",
-          "value": 24,
+          "value": 19,
           "from": "local tax"
         },
         {
           "label": "households' yearly water use saved",
-          "value": 4800,
-          "from": "near-zero-water cooling vs. evaporative (~525M gallons a year)"
+          "value": 3700,
+          "from": "near-zero-water cooling vs. evaporative (~408M gallons a year)"
         }
       ],
       "basis": "Planning estimates, not quotes. Power is passed through to the tenant and excluded.",
@@ -712,9 +712,9 @@
           }
         ],
         "base": {
-          "capex_ex_community_musd": 2018.6,
-          "revenue_musd": 302.4,
-          "operating_cost_musd": 75.6
+          "capex_ex_community_musd": 1574.3,
+          "revenue_musd": 235.2,
+          "operating_cost_musd": 58.8
         }
       }
     },
@@ -731,12 +731,12 @@
           "end_month": 24
         },
         {
-          "phase": "Phase 1 construction (70 MW)",
+          "phase": "Phase 1 construction (60 MW)",
           "start_month": 24,
           "end_month": 42
         },
         {
-          "phase": "Phase 2 build-out (to 180 MW)",
+          "phase": "Phase 2 build-out (to 140 MW)",
           "start_month": 42,
           "end_month": 66
         }
@@ -746,7 +746,7 @@
     },
     "risks": [
       {
-        "risk": "Site data not yet confirmed: grid queue congestion, land cover, distance to fiber, zoning.",
+        "risk": "Site data not yet confirmed: zoning.",
         "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
       },
       {
@@ -766,8 +766,8 @@
     "is_sample": false
   },
   {
-    "id": "prop-47157-D020900195",
-    "site_id": "site-47157-D020900195",
+    "id": "prop-47157-D010700057",
+    "site_id": "site-47157-D010700057",
     "issue_ids": [
       "iss-47157-2",
       "iss-47157-5"
@@ -782,36 +782,36 @@
       "No on-site combustion generation; grid power with battery backup"
     ],
     "rationale": [
-      "149-acre tract scores 86 (strong): 500 kV substation 0.2 mi away, 149 acres.",
+      "216-acre tract scores 94 (strong): 500 kV substation 0.9 mi away, 216 acres.",
       "Residents rank local jobs and who gets them as a top local issue (salience 36%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "Residents rank grid strain and power bills as a top local issue (salience 14%). Commitment: pay the full cost of grid upgrades the project requires.",
       "\u201cHealth\u201d is one of the most-raised concerns about data centers here. Commitment: no on-site combustion generation; grid power with battery backup."
     ],
     "community_fit": 100,
     "economics": {
-      "it_capacity_mw": 110,
-      "phase1_mw": 40,
+      "it_capacity_mw": 160,
+      "phase1_mw": 60,
       "capex_musd": {
-        "total": 1254.2,
-        "building": 1210.0,
-        "power": 26.2,
-        "land": 6.0,
+        "total": 1809.8,
+        "building": 1760.0,
+        "power": 29.2,
+        "land": 8.6,
         "community": 12.0
       },
       "annual_musd": {
-        "revenue": 184.8,
-        "operating_cost": 46.2,
+        "revenue": 268.8,
+        "operating_cost": 67.2,
         "community": 0.7,
-        "ebitda": 138.0,
-        "local_tax": 15.0
+        "ebitda": 201.0,
+        "local_tax": 21.7
       },
-      "payback_years": 9.1,
+      "payback_years": 9.0,
       "community_investment_musd": 18.5,
-      "community_share_of_revenue_pct": 1.0,
+      "community_share_of_revenue_pct": 0.7,
       "horizon_years": 10,
       "jobs": {
-        "construction_peak": 550,
-        "permanent": 38
+        "construction_peak": 800,
+        "permanent": 56
       },
       "commitment_costs": [
         {
@@ -843,12 +843,12 @@
       "local_equivalents": [
         {
           "label": "teacher salaries a year",
-          "value": 240,
+          "value": 350,
           "from": "local tax"
         },
         {
           "label": "miles of road resurfaced a year",
-          "value": 15,
+          "value": 22,
           "from": "local tax"
         }
       ],
@@ -961,9 +961,9 @@
           }
         ],
         "base": {
-          "capex_ex_community_musd": 1242.2,
-          "revenue_musd": 184.8,
-          "operating_cost_musd": 46.2
+          "capex_ex_community_musd": 1797.8,
+          "revenue_musd": 268.8,
+          "operating_cost_musd": 67.2
         }
       }
     },
@@ -980,12 +980,12 @@
           "end_month": 24
         },
         {
-          "phase": "Phase 1 construction (40 MW)",
+          "phase": "Phase 1 construction (60 MW)",
           "start_month": 24,
           "end_month": 42
         },
         {
-          "phase": "Phase 2 build-out (to 110 MW)",
+          "phase": "Phase 2 build-out (to 160 MW)",
           "start_month": 42,
           "end_month": 66
         }
@@ -995,7 +995,7 @@
     },
     "risks": [
       {
-        "risk": "Site data not yet confirmed: grid queue congestion, distance to fiber.",
+        "risk": "Site data not yet confirmed: zoning.",
         "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
       },
       {
@@ -2018,7 +2018,7 @@
       "Sound walls and low-noise cooling on residential edges"
     ],
     "rationale": [
-      "1015 Mitchell Bend scores 93 (strong): 345 kV substation 0.4 mi away, 309 acres.",
+      "1015 Mitchell Bend scores 94 (strong): 345 kV substation 0.4 mi away, 309 acres.",
       "Residents rank water use and the Paluxy watershed as a top local issue (salience 90%). Commitment: closed-loop or air-cooled design with near-zero water draw for cooling.",
       "Residents rank noise from industrial sites as a top local issue (salience 80%). Commitment: written community benefits agreement with annual public reporting.",
       "\u201cNoise\u201d is one of the most-raised concerns about data centers here. Commitment: sound walls and low-noise cooling on residential edges."
@@ -2217,7 +2217,7 @@
     },
     "risks": [
       {
-        "risk": "Site data not yet confirmed: land cover, zoning.",
+        "risk": "Site data not yet confirmed: zoning.",
         "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
       },
       {
@@ -2252,7 +2252,7 @@
       "Closed-loop or air-cooled design with near-zero water draw for cooling"
     ],
     "rationale": [
-      "477-acre tract scores 92 (strong): 345 kV substation 0.6 mi away, 477 acres.",
+      "477-acre tract scores 93 (strong): 345 kV substation 0.6 mi away, 477 acres.",
       "Residents rank noise from industrial sites as a top local issue (salience 80%). Commitment: written community benefits agreement with annual public reporting.",
       "Residents rank traffic and rural roads as a top local issue (salience 60%). Commitment: annual county road-repair fund, sized to the project's tax contribution.",
       "\u201cWater\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
@@ -2451,7 +2451,7 @@
     },
     "risks": [
       {
-        "risk": "Site data not yet confirmed: land cover, zoning.",
+        "risk": "Site data not yet confirmed: zoning.",
         "mitigation": "Confirm with utility, broadband and FEMA records before taking site control."
       },
       {
