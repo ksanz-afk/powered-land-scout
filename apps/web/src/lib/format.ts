@@ -8,10 +8,20 @@ export function titleCase(value: string): string {
 
 import type { Site } from "@/lib/types";
 
-/** Water risk only when the water factor has real data. */
+/** WRI Aqueduct baseline water stress bands (score 0-5). */
+export function waterStressBand(score: number): string {
+  if (score < 1) return "Low";
+  if (score < 2) return "Low–medium";
+  if (score < 3) return "Medium–high";
+  if (score < 4) return "High";
+  return "Extremely high";
+}
+
+/** Water risk only when the water factor has real data; Aqueduct band when the score is known. */
 export function waterRiskLabel(site: Site): string {
-  const known = site.score_breakdown?.water?.known;
-  if (known === false) return "Not sourced";
+  const water = site.score_breakdown?.water;
+  if (water?.known === false) return "Not sourced";
+  if (typeof water?.value === "number") return waterStressBand(water.value);
   return titleCase(site.water_risk);
 }
 

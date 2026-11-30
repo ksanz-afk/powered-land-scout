@@ -7,7 +7,7 @@ import { AutoPrint, IssueDate } from "@/components/doc-print";
 import { PrintButton } from "@/components/print-button";
 import { SitePlan } from "@/components/site-plan";
 import { getCounty, getProposal, getProposals, getSite } from "@/lib/data";
-import { money, titleCase } from "@/lib/format";
+import { money, titleCase, waterRiskLabel } from "@/lib/format";
 
 export async function generateStaticParams() {
   const proposals = await getProposals();
@@ -54,7 +54,7 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
   // Sample sites carry illustrative values, so no real record is cited for them.
   const src = (record: string) => (site.is_sample ? "Illustrative sample" : record);
   const waterValue = b.water?.known
-    ? `${titleCase(site.water_risk ?? "")} (baseline stress ${b.water.value} of 5)`.trim()
+    ? `${waterRiskLabel(site)} (baseline stress ${b.water.value} of 5)`
     : verify;
   const siteRows: [string, string, string][] = [
     ["Parcel", site.name, src(county.state === "TX" ? "County appraisal district (TxGIO)" : "County parcel records")],
@@ -73,8 +73,8 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
       b.grid_congestion?.known ? `${b.grid_congestion.value} GW of generation queued in ${county.name}` : verify,
       src(county.state === "TX" ? "ERCOT GIS Report, Oct 2026" : "Interconnection queue"),
     ],
-    ["Fiber", site.fiber_km !== null && site.fiber_km !== undefined ? `${site.fiber_km} km` : verify, src("Carrier route maps")],
-    ["Water stress", waterValue, src("WRI Aqueduct / local utility")],
+    ["Fiber", site.fiber_km !== null && site.fiber_km !== undefined ? `${site.fiber_km} km to fiber service` : verify, src("FCC National Broadband Map (fiber-served blocks)")],
+    ["Water stress", waterValue, src("WRI Aqueduct 4.0")],
   ];
 
   const keyData: [string, string][] = [

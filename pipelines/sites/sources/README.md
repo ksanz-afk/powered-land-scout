@@ -10,7 +10,7 @@ candidate features. Log every source in `docs/data-sources.md` first.
 | `ercot_queue.py` | `county_queue_gw` | Working (ERCOT GIS Report, Texas) |
 | LBNL Queued Up | `county_queue_gw` outside ERCOT | To add |
 | `txgio_parcels.py` | `acres`, candidate parcels | Working (Texas) |
-| FCC National Broadband Map | `fiber_km` (proxy) | To add |
-| WRI Aqueduct 4.0 | `water_stress` | To add |
+| `fcc_fiber.py` | `fiber_km` (proxy) | Working (FCC fiber-served blocks + Census block points) |
+| `aqueduct_water.py` | `water_stress` | Working (Aqueduct 4.0 + HydroBASINS level 6) |
 | `fema_flood.py` | `flood_zone` | Working |
 | USGS NLCD | `land_cover` | To add |
