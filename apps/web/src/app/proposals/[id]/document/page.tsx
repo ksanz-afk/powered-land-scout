@@ -40,7 +40,7 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
 
   const e = proposal.economics;
   const t = proposal.timeline;
-  const docNo = `PLS-${site.fips}-${site.id.split("-").pop()}-PP`;
+  const docNo = `PLS-${site.fips}-${site.id.split("-").pop()!.toUpperCase()}-PP`;
   const stateName = STATES[county.state] ?? county.state;
   const body = `${county.name} ${GOVERNING_BODY[county.state] ?? "Board of Commissioners"}`;
   const selected = e.package.options.filter((o) => o.selected);
@@ -51,21 +51,26 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
   const b = site.score_breakdown ?? {};
   const verify = "To be verified";
 
+  // Sample sites carry illustrative values, so no real record is cited for them.
+  const src = (record: string) => (site.is_sample ? "Illustrative sample" : record);
+  const waterValue = b.water?.known
+    ? `${titleCase(site.water_risk ?? "")} (baseline stress ${b.water.value} of 5)`.trim()
+    : verify;
   const siteRows: [string, string, string][] = [
-    ["Parcel", site.name, county.state === "TX" ? "County appraisal district (TxGIO)" : "County parcel records"],
-    ["Site area", `${site.acres?.toLocaleString() ?? "—"} acres`, "Parcel record"],
-    ["Coordinates", `${site.lat.toFixed(5)}, ${site.lng.toFixed(5)}`, "Parcel centroid"],
-    ["Current land use", site.zoning ?? "—", "Appraisal land-use code"],
-    ["Land cover", b.land_suitability?.known ? titleCase(String(b.land_suitability.value)) : verify, "Land-cover screen"],
-    ["Flood hazard", b.hazard?.known ? `${titleCase(String(b.hazard.value))} (outside mapped floodplain)` : verify, "FEMA NFHL"],
+    ["Parcel", site.name, src(county.state === "TX" ? "County appraisal district (TxGIO)" : "County parcel records")],
+    ["Site area", `${site.acres?.toLocaleString() ?? "—"} acres`, src("Parcel record")],
+    ["Coordinates", `${site.lat.toFixed(5)}, ${site.lng.toFixed(5)}`, src("Parcel centroid")],
+    ["Current land use", site.zoning ?? "—", src("Appraisal land-use code")],
+    ["Land cover", b.land_suitability?.known ? titleCase(String(b.land_suitability.value)) : verify, src("Land-cover screen")],
+    ["Flood hazard", b.hazard?.known ? `${titleCase(String(b.hazard.value))} (outside mapped floodplain)` : verify, src("FEMA NFHL")],
     [
       "Nearest substation",
       site.substation_kv ? `${site.substation_kv} kV, ${site.nearest_substation_km} km` : verify,
-      "OpenStreetMap power data",
+      src("OpenStreetMap power data"),
     ],
-    ["Grid queue congestion", verify, "Utility / ISO interconnection queue"],
-    ["Fiber", site.fiber_km !== null && site.fiber_km !== undefined ? `${site.fiber_km} km` : verify, "Carrier route maps"],
-    ["Water stress", b.water?.known ? titleCase(String(b.water.value)) : verify, "WRI Aqueduct / local utility"],
+    ["Grid queue congestion", b.grid_congestion?.known ? titleCase(String(b.grid_congestion.value)) : verify, src("Utility / ISO interconnection queue")],
+    ["Fiber", site.fiber_km !== null && site.fiber_km !== undefined ? `${site.fiber_km} km` : verify, src("Carrier route maps")],
+    ["Water stress", waterValue, src("WRI Aqueduct / local utility")],
   ];
 
   const keyData: [string, string][] = [
@@ -230,6 +235,11 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
               ))}
             </tbody>
           </table>
+          {site.is_sample ? (
+            <p className="doc-note">
+              Site values are illustrative sample data. Confirm against county, FEMA and utility records before use.
+            </p>
+          ) : null}
         </DocSection>
       </section>
 

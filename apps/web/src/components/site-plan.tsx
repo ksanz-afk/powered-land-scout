@@ -142,7 +142,7 @@ export function SitePlan({
           Phase 1 · {phase1Mw} MW
         </text>
         {mw > phase1Mw ? (
-          <text x="505" y="108" fontSize="12" fill={MUTED} fontWeight="600" textAnchor="end">
+          <text x={120 + (phase1 % 3) * 135} y={phase1 < 3 ? 108 : 222} fontSize="12" fill={MUTED} fontWeight="600">
             Phase 2 · +{mw - phase1Mw} MW
           </text>
         ) : null}
