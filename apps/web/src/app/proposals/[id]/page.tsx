@@ -63,6 +63,17 @@ function Section({ n, icon, title, children }: { n: number; icon: string; title:
   );
 }
 
+const TOPIC_WORDS: Record<string, RegExp> = {
+  water: /water|drought|aquifer|lake|natural resource|\bwells?\b/i,
+  jobs: /\bjobs?\b|employ|hir(e|ed|ing)|work(ers|force)?|train|apprentice|career/i,
+  housing: /rent|housing|home prices|afford|mortgage/i,
+  roads: /road|traffic|truck|highway/i,
+  schools: /school|student|teacher/i,
+  electricity: /electric|power bill|utility|rates|grid/i,
+  noise: /noise|loud|\bhum\b/i,
+  taxes: /tax/i,
+};
+
 export default async function ProposalPage(props: PageProps<"/proposals/[id]">) {
   const { id } = await props.params;
   const proposal = await getProposal(id);
@@ -77,10 +88,16 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
   const selected = e.package.options.filter((o) => o.selected);
   let counter = 0;
   const next = () => ++counter;
-  const voices = signals
-    .map((sig) => ({ sig, answer: selected.find((o) => o.category === sig.topic)?.commitment }))
-    .sort((a, b) => Number(!!b.answer) - Number(!!a.answer) || Number(b.sig.stance_on_dc === "oppose") - Number(a.sig.stance_on_dc === "oppose"))
-    .slice(0, 2);
+  // Only pair a quote with a commitment when the quote's own words raise that topic;
+  // the topic tag covers the whole comment, which the short excerpt may not show.
+  const voices: { sig: (typeof signals)[number]; answer: string }[] = [];
+  for (const sig of [...signals].sort((a, b) => Number(b.stance_on_dc === "oppose") - Number(a.stance_on_dc === "oppose"))) {
+    const answer = selected.find((o) => o.category === sig.topic)?.commitment;
+    const words = TOPIC_WORDS[sig.topic];
+    if (!answer || !words?.test(sig.excerpt) || voices.some((v) => v.sig.topic === sig.topic)) continue;
+    voices.push({ sig, answer });
+    if (voices.length === 2) break;
+  }
 
   return (
     <article className="mx-auto max-w-5xl space-y-14">
