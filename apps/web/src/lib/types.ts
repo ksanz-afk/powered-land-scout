@@ -64,7 +64,11 @@ export type CommunitySignal = {
   published_at: string | null;
   stance_on_dc: Stance;
   topic: string;
+  /** Every topic the full comment covers (reviewed cases only). */
+  topics?: string[];
   excerpt: string;
+  /** Longer quote showing the comment's full reasoning, when reviewed. */
+  quote?: string;
   is_sample: boolean;
 };
 
@@ -164,5 +168,15 @@ export type EducationContent = {
   topic: string;
   title: string;
   body: string;
+  /** The resident question this explainer answers. */
+  concern?: string;
+  points?: string[];
+  /** Questions residents can ask a developer. */
+  ask?: string[];
+  /** Community signal IDs this explainer responds to. */
+  responds_to?: string[];
+  /** Words that route a resident's question to this explainer. */
+  keywords?: string[];
+  sources?: { label: string; url: string }[];
   is_sample: boolean;
 };

@@ -11,7 +11,7 @@ export function BarList({ items, empty }: { items: BarItem[]; empty?: string }) 
   return (
     <ul className="space-y-4">
       {items.map((item) => (
-        <li key={item.key} title={`${item.label}: ${pct(item.value)}`}>
+        <li key={item.key} title={`${item.label}: ${item.note ?? pct(item.value)}`}>
           <div className="mb-1.5 flex items-baseline justify-between gap-4 text-[15px]">
             <span>{item.label}</span>
             <span className="text-sm text-muted-foreground">{item.note ?? pct(item.value)}</span>

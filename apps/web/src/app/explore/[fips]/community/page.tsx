@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { BarList } from "@/components/bar-list";
+import { ConcernBox } from "@/components/concern-box";
 import { ProjectCard } from "@/components/project-card";
 import { SampleBadge } from "@/components/score-badge";
 import { ScoreTile } from "@/components/score-tile";
@@ -9,6 +10,7 @@ import { Panel } from "@/components/section";
 import { SentimentBar } from "@/components/sentiment-bar";
 import {
   getCounty,
+  getEducation,
   getIssues,
   getIssuesByCounty,
   getProposalsByCounty,
@@ -29,7 +31,9 @@ export async function generateMetadata(props: PageProps<"/explore/[fips]/communi
 
 export default async function CommunityPage(props: PageProps<"/explore/[fips]/community">) {
   const { fips } = await props.params;
-  const [sentiment, issues, signals, proposals, sites] = await Promise.all([
+  const [county, education, sentiment, issues, signals, proposals, sites] = await Promise.all([
+    getCounty(fips),
+    getEducation(fips),
     getSentiment(fips),
     getIssuesByCounty(fips),
     getSignalsByCounty(fips),
@@ -147,8 +151,14 @@ export default async function CommunityPage(props: PageProps<"/explore/[fips]/co
         )}
       </section>
 
+      <ConcernBox
+        fips={fips}
+        countyName={county?.name ?? "this county"}
+        explainers={education.map(({ id, title, concern, body, topic, keywords }) => ({ id, title, concern, body, topic, keywords }))}
+      />
+
       <Link href={`/learn/${fips}`} className="inline-block text-sm text-muted-foreground hover:text-foreground">
-        Resident education for this county →
+        Explainers for residents of this county →
       </Link>
     </div>
   );

@@ -127,12 +127,14 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             >
               Draft letter to the county
             </Link>
-            <Link
+            <a
               href={`/proposals/${proposal.id}/document?print=1`}
+              target="_blank"
+              rel="noreferrer"
               className="rounded-full bg-foreground px-4 py-1.5 text-sm font-medium text-background transition hover:opacity-85"
             >
               Save as PDF
-            </Link>
+            </a>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
@@ -221,7 +223,7 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
                   <span className="inline-flex items-center gap-1.5">
                     <span
                       className="size-2 rounded-full"
-                      style={{ background: sig.stance_on_dc === "oppose" ? "var(--viz-oppose)" : "var(--viz-support)" }}
+                      style={{ background: sig.stance_on_dc === "oppose" ? "var(--viz-oppose)" : "var(--viz-community)" }}
                       aria-hidden
                     />
                     {sig.stance_on_dc === "oppose" ? "Opposed" : sig.stance_on_dc === "support" ? "Supportive" : "Neutral"}

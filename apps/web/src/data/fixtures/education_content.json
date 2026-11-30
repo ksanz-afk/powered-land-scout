@@ -1,5 +1,192 @@
 [
-  {"id":"edu-general-1","fips":null,"topic":"data_centers","title":"What does a data center need?","body":"The computers need a steady power supply and cooling. For a proposed site, ask who would pay for grid upgrades and how the operator would report water use.","is_sample":true},
-  {"id":"edu-53025-1","fips":"53025","topic":"water","title":"How data center cooling uses water","body":"Some cooling systems let water evaporate to carry heat away. Ask how much water the site would need on a hot day and where it would come from.","is_sample":true},
-  {"id":"edu-47157-1","fips":"47157","topic":"health","title":"On-site power and local air quality","body":"If a site plans to run generators, ask what fuel they would burn, how often they would run and where you can read the air permit.","is_sample":true}
+  {
+    "id": "edu-general-1",
+    "fips": null,
+    "topic": "data_centers",
+    "title": "What does a data center need?",
+    "body": "The computers need a steady power supply and cooling. For a proposed site, ask who would pay for grid upgrades and how the operator would report water use.",
+    "is_sample": true
+  },
+  {
+    "id": "edu-53025-1",
+    "fips": "53025",
+    "topic": "water",
+    "title": "How data center cooling uses water",
+    "body": "Some cooling systems let water evaporate to carry heat away. Ask how much water the site would need on a hot day and where it would come from.",
+    "is_sample": true
+  },
+  {
+    "id": "edu-47157-1",
+    "fips": "47157",
+    "topic": "health",
+    "title": "On-site power and local air quality",
+    "body": "If a site plans to run generators, ask what fuel they would burn, how often they would run and where you can read the air permit.",
+    "is_sample": true
+  },
+  {
+    "id": "edu-48441-cooling",
+    "fips": "48441",
+    "topic": "water",
+    "title": "How closed-loop cooling works",
+    "concern": "Will a data center drain our lakes?",
+    "body": "Most of a data center's water use comes from evaporative cooling, which evaporates water to carry heat away. A closed-loop system circulates the same coolant through sealed pipes and releases the heat to the air, so after the initial fill it needs little new water.",
+    "points": [
+      "Evaporative cooling towers lose water as vapor and need constant top-ups. That is where most data center water use comes from.",
+      "Closed-loop and air-cooled designs recirculate coolant in sealed pipes. They need occasional top-ups, not a constant draw.",
+      "The trade-off is electricity: on hot days, fans and chillers work harder, so a closed-loop campus uses more power than an evaporative one.",
+      "For the Taylor County proposal, the planning estimate is about 875 million gallons a year saved compared with evaporative cooling, roughly what 8,000 households use in a year.",
+      "Abilene's Lake Fort Phantom Hill and Hubbard Creek Lake together held 41% of their available capacity in November 2026."
+    ],
+    "ask": [
+      "Will the campus use closed-loop or air cooling, and will that be written into the development agreement?",
+      "How much water does the initial fill and yearly top-up need, and from which source?",
+      "Will water use be reported publicly, and how often?",
+      "Where will the extra electricity come from, and who pays for it?"
+    ],
+    "responds_to": [
+      "sig-48441-reviewed-10",
+      "sig-48441-reviewed-12",
+      "sig-48441-reviewed-01"
+    ],
+    "keywords": [
+      "water",
+      "lake",
+      "lakes",
+      "drought",
+      "cooling",
+      "aquifer",
+      "drain",
+      "resource",
+      "resources",
+      "well",
+      "supply"
+    ],
+    "sources": [
+      {
+        "label": "City of Abilene lake levels, Nov 23, 2026",
+        "url": "https://abilenetx.gov/saveabilenewater"
+      }
+    ],
+    "is_sample": false
+  },
+  {
+    "id": "edu-48441-jobs",
+    "fips": "48441",
+    "topic": "jobs",
+    "title": "Where data center jobs come from",
+    "concern": "Will there be jobs after construction ends?",
+    "body": "Construction brings the most jobs, for a few years. Once the campus is running, a much smaller permanent staff operates it: technicians, electricians, facilities and security staff.",
+    "points": [
+      "Construction employment depends on campus size. The planning estimate for a 300 MW campus here is about 1,500 workers at peak.",
+      "Permanent staff is much smaller: about 105 roles at full build in the planning estimate, many of them skilled trades.",
+      "Worker spending and new tax revenue can support other local jobs, but those effects vary by project and are harder to measure.",
+      "Training pipelines matter: 12 people from the Abilene region completed a 15-week data-center operator course at Texas State Technical College in June 2026."
+    ],
+    "ask": [
+      "How many permanent jobs, in which roles, and at what pay?",
+      "What share of construction and permanent hires will be local, and will you report it publicly?",
+      "Will you fund apprenticeships or training with local colleges?"
+    ],
+    "responds_to": [
+      "sig-48441-reviewed-09",
+      "sig-48441-reviewed-02",
+      "sig-48441-reviewed-03",
+      "sig-48441-reviewed-04"
+    ],
+    "keywords": [
+      "job",
+      "jobs",
+      "work",
+      "worker",
+      "workers",
+      "hire",
+      "hiring",
+      "employ",
+      "employment",
+      "career",
+      "training",
+      "pay",
+      "wages",
+      "construction"
+    ],
+    "sources": [
+      {
+        "label": "Texas State Technical College, Jun 23, 2026",
+        "url": "https://www.tstc.edu/blog/2026/06/23/first-cohort-of-data-center-operators-graduate-from-tstc/"
+      }
+    ],
+    "is_sample": false
+  },
+  {
+    "id": "edu-48441-housing",
+    "fips": "48441",
+    "topic": "housing",
+    "title": "Data centers and rent",
+    "concern": "Will rents go up?",
+    "body": "The biggest housing pressure usually comes during construction, when hundreds of workers arrive and need short-term places to stay. The permanent staff is small by comparison.",
+    "points": [
+      "A construction peak can tighten short-term rentals and hotels in a smaller market for a year or two.",
+      "A permanent staff of around a hundred adds less pressure, though well-paid roles can compete for the same homes.",
+      "Developers can offset this with temporary crew housing, contributions to a workforce-housing fund, or partnerships on new units. The Taylor County proposal includes a $5M workforce-housing contribution."
+    ],
+    "ask": [
+      "Where will construction crews stay at peak?",
+      "Will you contribute to local workforce housing, and how much?",
+      "Will you share hiring timelines so the city and landlords can plan?"
+    ],
+    "responds_to": [
+      "sig-48441-reviewed-13"
+    ],
+    "keywords": [
+      "rent",
+      "rents",
+      "housing",
+      "home",
+      "homes",
+      "house",
+      "afford",
+      "affordable",
+      "price",
+      "prices",
+      "landlord",
+      "apartment"
+    ],
+    "sources": [],
+    "is_sample": false
+  },
+  {
+    "id": "edu-48441-roads",
+    "fips": "48441",
+    "topic": "infrastructure",
+    "title": "Trucks, traffic and county roads",
+    "concern": "Who fixes the roads?",
+    "body": "Construction brings heavy equipment, concrete trucks and deliveries for several years, often on county roads that weren't built for them.",
+    "points": [
+      "Most truck traffic happens during construction. Once the campus is running, traffic drops to staff commutes and occasional deliveries.",
+      "Counties can negotiate road-use agreements that set truck routes and hours and require the developer to repair damage.",
+      "Local tax revenue can also fund road work. For this proposal, the planning estimate is equivalent to about 40 miles of resurfacing a year."
+    ],
+    "ask": [
+      "Which roads will construction traffic use, and at what hours?",
+      "Will you sign a road-use and repair agreement with the county?",
+      "Will you fund intersection or turn-lane upgrades near the site?"
+    ],
+    "responds_to": [
+      "sig-48441-reviewed-01"
+    ],
+    "keywords": [
+      "road",
+      "roads",
+      "traffic",
+      "truck",
+      "trucks",
+      "pothole",
+      "potholes",
+      "highway",
+      "intersection",
+      "dust"
+    ],
+    "sources": [],
+    "is_sample": false
+  }
 ]
