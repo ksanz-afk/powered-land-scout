@@ -41,6 +41,7 @@ def build(case):
                 "stance_on_dc", "topic", "topics", "excerpt",
             )
         } | ({"quote": row["quote"].strip()} if row.get("quote", "").strip() else {})
+          | ({"quotes_by_topic": row["quotes_by_topic"]} if row.get("quotes_by_topic") else {})
           | {"fips": fips, "is_sample": False})
     n = len(signals)
     sentiment = [{

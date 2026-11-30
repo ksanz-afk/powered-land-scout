@@ -67,8 +67,10 @@ export type CommunitySignal = {
   /** Every topic the full comment covers (reviewed cases only). */
   topics?: string[];
   excerpt: string;
-  /** Longer quote showing the comment's full reasoning, when reviewed. */
+  /** Short key line from the full comment, when reviewed. */
   quote?: string;
+  /** The line most relevant to each topic (water, jobs, housing, infrastructure). */
+  quotes_by_topic?: Record<string, string>;
   is_sample: boolean;
 };
 

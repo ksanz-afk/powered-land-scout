@@ -63,7 +63,7 @@ function Section({ n, icon, title, children }: { n: number; icon: string; title:
 }
 
 const TOPIC_WORDS: Record<string, RegExp> = {
-  water: /water|drought|aquifer|lake|natural resource|\bwells?\b/i,
+  water: /water|drought|aquifer|lake|gallons|natural resource|\bwells?\b/i,
   jobs: /\bjobs?\b|employ|hir(e|ed|ing)|work(ers|force)?|train|apprentice|career/i,
   housing: /rent|housing|home prices|afford|mortgage/i,
   roads: /road|traffic|truck|highway/i,
@@ -89,13 +89,14 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
   const next = () => ++counter;
   // Only pair a quote with a commitment when the quote's own words raise that topic;
   // the topic tag covers the whole comment, which the short excerpt may not show.
-  const voices: { sig: (typeof signals)[number]; answer: string[] }[] = [];
+  const voices: { sig: (typeof signals)[number]; answer: string[]; line: string }[] = [];
   for (const sig of [...signals].sort((a, b) => Number(b.stance_on_dc === "oppose") - Number(a.stance_on_dc === "oppose"))) {
     const matches = selected.filter((o) => o.category === sig.topic).map((o) => o.commitment);
     const answer = matches.length ? matches : undefined;
     const words = TOPIC_WORDS[sig.topic];
-    if (!answer || !words?.test(sig.quote ?? sig.excerpt) || voices.some((v) => v.sig.topic === sig.topic)) continue;
-    voices.push({ sig, answer });
+    const line = sig.quotes_by_topic?.[sig.topic] ?? sig.quote ?? sig.excerpt;
+    if (!answer || !words?.test(line) || voices.some((v) => v.sig.topic === sig.topic)) continue;
+    voices.push({ sig, answer, line });
     if (voices.length === 2) break;
   }
 
@@ -217,9 +218,9 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
       <Section n={next()} icon="voices" title="What residents want, and what we commit">
         {voices.length > 0 ? (
           <div className="grid gap-5 md:grid-cols-2">
-            {voices.map(({ sig, answer }) => (
+            {voices.map(({ sig, answer, line }) => (
               <figure key={sig.id} className="flex flex-col rounded-[28px] bg-white p-7 shadow-[0_2px_20px_rgba(0,0,0,0.05)] ring-1 ring-black/5">
-                <blockquote className="flex-1 text-lg leading-snug">&ldquo;{sig.quote ?? sig.excerpt}&rdquo;</blockquote>
+                <blockquote className="flex-1 text-xl leading-snug">&ldquo;{line}&rdquo;</blockquote>
                 <figcaption className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5">
                     <span

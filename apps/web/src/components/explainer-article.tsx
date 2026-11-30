@@ -26,7 +26,7 @@ export function ExplainerArticle({ item, signals }: { item: EducationContent; si
                     <span className="size-1.5 rounded-full" style={{ background: stance.color }} aria-hidden />
                     {stance.label}
                   </p>
-                  <blockquote className="mt-1 text-[15px] leading-relaxed">&ldquo;{s.quote ?? s.excerpt}&rdquo;</blockquote>
+                  <blockquote className="mt-1 text-[15px] leading-relaxed">&ldquo;{s.quotes_by_topic?.[item.topic] ?? s.quote ?? s.excerpt}&rdquo;</blockquote>
                   {s.source_url ? (
                     <a href={s.source_url} target="_blank" rel="noreferrer" className="mt-1 inline-block text-xs text-muted-foreground underline underline-offset-2">
                       Original comment ↗
