@@ -56,13 +56,13 @@
       "headline": "Clean-gas campus",
       "with_phrase": "a local emissions offset fund",
       "commitments": [
-        "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs",
+        "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time",
         "Local emissions offset fund: electrify diesel trucks and school buses in nearby neighborhoods",
         "Independent fenceline air monitoring, published in real time",
         "Community health liaison with quarterly public updates",
         "No on-site combustion generation; grid power with battery backup"
       ],
-      "pitch": "Turbines with emissions controls and public monitoring, permitted before they run, plus a fund that cuts other local emissions, answer the air-quality concerns behind past local backlash."
+      "pitch": "Every turbine permitted and controlled before it runs, with emissions published in real time and a fund that cuts other local emissions, answers what residents fought over at Colossus."
     },
     "environment": {
       "headline": "Clean-power campus",
@@ -112,7 +112,7 @@
       "Closed-loop or air-cooled design with near-zero water draw for cooling"
     ],
     "air quality": [
-      "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs"
+      "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time"
     ],
     "energy costs": [
       "Pay the full cost of grid upgrades the project requires"
@@ -256,13 +256,13 @@
       "upfront": 0,
       "annual": 2.0
     },
-    "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs": {
-      "upfront": 9.5,
-      "annual": 1.1
-    },
     "Independent fenceline air monitoring, published in real time": {
       "upfront": 0.5,
       "annual": 0.15
+    },
+    "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time": {
+      "upfront": 9.5,
+      "annual": 1.1
     }
   },
   "commitment_costs_note": "Planning estimates in USD millions. Zero means the cost is covered elsewhere (e.g. grid upgrades in the power-infrastructure capex) or is rate design rather than spending. Emissions controls: selective catalytic reduction plus oxidation catalyst and continuous emissions monitoring on each stack for ~150 MW of turbines (~$9.5M installed, ~$1.1M/yr reagent, catalyst and monitoring); independent fenceline monitors (~$0.5M, ~$0.15M/yr); local offset fund sized at $2M/yr."

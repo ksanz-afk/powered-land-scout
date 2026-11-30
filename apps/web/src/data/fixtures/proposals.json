@@ -519,9 +519,9 @@
       "iss-47157-2"
     ],
     "title": "Clean-gas campus with local job training",
-    "pitch": "Turbines with emissions controls and public monitoring, permitted before they run, plus a fund that cuts other local emissions, answer the air-quality concerns behind past local backlash. An apprenticeship program and public local-hiring targets put the jobs where residents can see them.",
+    "pitch": "Every turbine permitted and controlled before it runs, with emissions published in real time and a fund that cuts other local emissions, answers what residents fought over at Colossus. An apprenticeship program and public local-hiring targets put the jobs where residents can see them.",
     "commitments": [
-      "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs",
+      "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time",
       "Local emissions offset fund: electrify diesel trucks and school buses in nearby neighborhoods",
       "Skilled-trades apprenticeship program with local colleges",
       "Local-hiring target for construction and operations, reported publicly",
@@ -529,7 +529,7 @@
     ],
     "rationale": [
       "187-acre tract scores 94 (strong): 500 kV substation 0.4 mi away, 187 acres.",
-      "Residents rank air quality near gas turbines as a top local issue (salience 50%). Commitment: low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs.",
+      "Residents rank air quality near gas turbines as a top local issue (salience 50%). Commitment: every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time.",
       "Residents rank local jobs and who gets them as a top local issue (salience 36%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "\u201cWater\u201d is one of the most-raised concerns about data centers here. Commitment: closed-loop or air-cooled design with near-zero water draw for cooling."
     ],
@@ -561,7 +561,7 @@
       },
       "commitment_costs": [
         {
-          "commitment": "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs",
+          "commitment": "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time",
           "upfront_musd": 9.5,
           "annual_musd": 1.1
         },
@@ -617,7 +617,7 @@
       "package": {
         "options": [
           {
-            "commitment": "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs",
+            "commitment": "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time",
             "category": "health",
             "upfront_musd": 9.5,
             "annual_musd": 1.1,
@@ -762,7 +762,7 @@
       },
       {
         "risk": "Resident concern about health.",
-        "mitigation": "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs"
+        "mitigation": "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time"
       },
       {
         "risk": "Resident concern about water.",
@@ -786,13 +786,13 @@
       "Local-hiring target for construction and operations, reported publicly",
       "Pay the full cost of grid upgrades the project requires",
       "Accept a large-load tariff so residential rates don't absorb the project",
-      "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs"
+      "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time"
     ],
     "rationale": [
       "216-acre tract scores 94 (strong): 500 kV substation 0.9 mi away, 216 acres.",
       "Residents rank local jobs and who gets them as a top local issue (salience 36%). Commitment: skilled-trades apprenticeship program with local colleges.",
       "Residents rank grid strain and power bills as a top local issue (salience 14%). Commitment: pay the full cost of grid upgrades the project requires.",
-      "\u201cHealth\u201d is one of the most-raised concerns about data centers here. Commitment: low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs."
+      "\u201cHealth\u201d is one of the most-raised concerns about data centers here. Commitment: every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time."
     ],
     "community_fit": 100,
     "economics": {
@@ -842,7 +842,7 @@
           "annual_musd": 0
         },
         {
-          "commitment": "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs",
+          "commitment": "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time",
           "upfront_musd": 9.5,
           "annual_musd": 1.1
         }
@@ -901,7 +901,7 @@
             "selected": true
           },
           {
-            "commitment": "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs",
+            "commitment": "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time",
             "category": "health",
             "upfront_musd": 9.5,
             "annual_musd": 1.1,
@@ -1018,7 +1018,7 @@
       },
       {
         "risk": "Resident concern about health.",
-        "mitigation": "Low-NOx gas turbines with selective catalytic reduction and continuous emissions monitoring, fully permitted before any unit runs"
+        "mitigation": "Every turbine permitted and fitted with emission controls before it runs, with no temporary units; stack emissions published in real time"
       },
       {
         "risk": "Resident concern about water.",

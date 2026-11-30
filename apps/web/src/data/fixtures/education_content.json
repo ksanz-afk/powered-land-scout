@@ -569,16 +569,17 @@
       {
         "heading": "What happened at Colossus",
         "paragraphs": [
-          "xAI announced its Colossus supercomputer in Memphis in June 2024. In April 2025, aerial imaging showed 35 gas turbines at the site, more than double what had been disclosed. The Shelby County Health Department permitted 15 turbines in July 2025.",
+          "xAI announced its Colossus supercomputer in Memphis in June 2024. In April 2025, aerial imaging showed 35 gas turbines at the site, more than double what had been disclosed.",
+          "In July 2025, the Shelby County Health Department permitted 15 turbines, with selective catalytic reduction, a standard emissions control. But more than 30 turbines had already run for over a year without a permit, and advocates say the required controls and monitoring weren't in place.",
           "A NASA analysis cited by TIME found nitrogen dioxide in the area rose about 3% after xAI arrived. In April 2026, the NAACP sued xAI under the Clean Air Act over the turbines."
         ]
       },
       {
         "heading": "What cleaner gas looks like",
         "paragraphs": [
-          "Many large campuses can't get enough power from the grid quickly, so on-site gas is often part of the plan. What matters is how it's run. Selective catalytic reduction, a standard emissions control, removes most of a turbine's nitrogen oxides. Continuous emissions monitoring on each unit shows what actually comes out, and every unit should be permitted before it runs.",
+          "Many large campuses can't get enough power from the grid quickly, so on-site gas is often part of the plan. Emissions controls such as selective catalytic reduction remove most of a turbine's nitrogen oxides, but only if they're installed and running. The commitment that matters is timing and proof: every unit permitted and controlled before it runs, no temporary units, and stack emissions published in real time.",
           "A project can also offset its local impact, for example by funding the switch from diesel trucks and school buses to electric ones in nearby neighborhoods, so the area's total pollution goes down.",
-          "The leading project proposed in this tool commits to low-NOx turbines with selective catalytic reduction and continuous monitoring, permitted before any unit runs, plus a local emissions offset fund. Independent fenceline monitoring and an all-grid option are available as add-ons."
+          "The leading project proposed in this tool commits to exactly that: every turbine permitted and fitted with emission controls before it runs, with no temporary units and stack emissions published in real time, plus a local emissions offset fund. Independent fenceline monitoring and an all-grid option are available as add-ons."
         ]
       }
     ],
@@ -610,6 +611,14 @@
       {
         "label": "SELC, May 2026",
         "url": "https://www.selc.org/news/inside-memphis-fight-against-xai/"
+      },
+      {
+        "label": "TechCrunch, Jul 3, 2025",
+        "url": "https://techcrunch.com/2025/07/03/xai-gets-permits-for-15-natural-gas-generators-at-memphis-data-center"
+      },
+      {
+        "label": "Inside Climate News, Jul 17, 2025",
+        "url": "https://insideclimatenews.org/news/17072025/elon-musk-xai-data-center-gas-turbines-memphis/"
       }
     ],
     "is_sample": false,
