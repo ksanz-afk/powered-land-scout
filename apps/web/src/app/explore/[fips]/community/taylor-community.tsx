@@ -48,13 +48,15 @@ export function TaylorCommunity({ signals, issues, score }: {
           </div>
         </div>
       </Panel>
-      <div className="grid gap-5 md:grid-cols-[0.85fr_1.15fr]">
-        <ScoreTile
-          title={`${signals.length} selected comments from one Abilene Reddit thread`}
-          score={score}
-          tone="community"
-          caption={`${signals.filter((s) => s.stance_on_dc === "support").length} in favor · ${signals.filter((s) => s.stance_on_dc === "oppose").length} opposed`}
-        />
+      <div className="grid items-start gap-5 md:grid-cols-[0.85fr_1.15fr]">
+        <div>
+          <ScoreTile
+            title={`${signals.length} selected comments from one Abilene Reddit thread`}
+            score={score}
+            tone="community"
+            caption={`${signals.filter((s) => s.stance_on_dc === "support").length} in favor · ${signals.filter((s) => s.stance_on_dc === "oppose").length} opposed`}
+          />
+        </div>
         <Panel title="What the commenters mentioned">
           <BarList items={issues.map((issue) => ({
             key: issue.id,

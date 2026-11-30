@@ -47,19 +47,21 @@ export default async function CommunityPage(props: PageProps<"/explore/[fips]/co
         <TaylorCommunity signals={signals} issues={issues} score={score} />
       ) : (
         <>
-          <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
-            <ScoreTile
-              title="Community Sentiment Score"
-              tone="community"
-              score={score}
-              caption={
-                !sentiment
-                  ? "Not analyzed yet."
-                  : sentiment.signal_count === 0
-                    ? "Sample estimate until public signals are collected. 50 is balanced; higher is more supportive."
-                    : `Based on ${sentiment.signal_count} public signals. 50 is balanced; higher is more supportive.`
-              }
-            />
+          <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.4fr]">
+            <div>
+              <ScoreTile
+                title="Community Sentiment Score"
+                tone="community"
+                score={score}
+                caption={
+                  !sentiment
+                    ? "Not analyzed yet."
+                    : sentiment.signal_count === 0
+                      ? "Sample estimate until public signals are collected. 50 is balanced; higher is more supportive."
+                      : `Based on ${sentiment.signal_count} public signals. 50 is balanced; higher is more supportive.`
+                }
+              />
+            </div>
             <Panel title="How residents talk about data centers">
               {sentiment ? (
                 <div className="space-y-6">
