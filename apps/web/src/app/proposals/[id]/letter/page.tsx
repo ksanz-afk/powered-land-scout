@@ -5,6 +5,7 @@ import { notFound } from "next/navigation";
 import { PrintButton } from "@/components/print-button";
 import { getCounty, getProposal, getProposals, getSite } from "@/lib/data";
 import { miles, money } from "@/lib/format";
+import { governingBody, stateName } from "@/lib/places";
 
 export async function generateStaticParams() {
   const proposals = await getProposals();
@@ -46,9 +47,9 @@ export default async function LetterPage(props: PageProps<"/proposals/[id]/lette
       <article className="rounded-[28px] bg-white p-10 text-[16px] leading-relaxed shadow-[0_2px_20px_rgba(0,0,0,0.05)] ring-1 ring-black/5 print:p-0 print:shadow-none print:ring-0">
         <p className="text-muted-foreground">[Date]</p>
         <p className="mt-6">
-          {county.name} Commissioners Court
+          {governingBody(county.name, county.state)}
           <br />
-          {county.name}, {county.state === "TX" ? "Texas" : county.state}
+          {county.name}, {stateName(county.state)}
         </p>
         <p className="mt-6 font-semibold">
           Re: Proposed data center campus at {site.name} ({site.acres?.toLocaleString()} acres)

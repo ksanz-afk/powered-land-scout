@@ -71,6 +71,9 @@ const TOPIC_WORDS: Record<string, RegExp> = {
   electricity: /electric|power bill|utility|rates|grid/i,
   noise: /noise|loud|\bhum\b/i,
   taxes: /tax/i,
+  health: /pollut|\bair\b|breath|asthma|turbine|emission|smog|lung/i,
+  energy_costs: /electric|energy|power|bill|utility|rates|grid/i,
+  infrastructure: /road|traffic|truck|highway|grid/i,
 };
 
 export default async function ProposalPage(props: PageProps<"/proposals/[id]">) {
