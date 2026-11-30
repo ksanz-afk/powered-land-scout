@@ -6,6 +6,7 @@ import { SampleBadge, ScoreBadge } from "@/components/score-badge";
 import { ScoreTile } from "@/components/score-tile";
 import { Panel } from "@/components/section";
 import { SitesMap } from "@/components/sites-map";
+import { Fold } from "@/components/fold";
 import { PublicRecord } from "@/components/public-record";
 import { VerdictCard } from "@/components/verdict-card";
 import { getCountySummary } from "@/lib/county-summary";
@@ -57,6 +58,44 @@ export default async function CountyOverviewPage(props: PageProps<"/explore/[fip
         />
       </div>
 
+      <section className="space-y-5">
+        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+          <div>
+            <h2 className="text-2xl font-semibold">Available parcels</h2>
+            <p className="mt-1 text-sm text-muted-foreground">
+              {sites.length} candidate {sites.length === 1 ? "parcel" : "parcels"} that pass the site filters
+            </p>
+          </div>
+          <Link href={`/explore/${fips}/energy`} className="text-sm text-muted-foreground hover:text-foreground">
+            Energy details →
+          </Link>
+        </div>
+        {sites.length > 0 ? <SitesMap sites={sites} height={380} /> : null}
+        <div className="grid gap-4 sm:grid-cols-2">
+          {sites.slice(0, 3).map((site) => (
+            <Link
+              key={site.id}
+              href={`/sites/${site.id}`}
+              className="flex items-center justify-between gap-4 rounded-3xl bg-white p-5 ring-1 ring-black/5 transition hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
+            >
+              <div className="min-w-0">
+                <p className="truncate font-medium">{site.name}</p>
+                <p className="mt-1 text-sm text-muted-foreground">
+                  {site.acres ?? "?"} acres · {site.substation_kv ?? "?"} kV substation ·{" "}
+                  {site.nearest_substation_km ?? "?"} km
+                </p>
+                <div className="mt-2">
+                  <SampleBadge show={site.is_sample} />
+                </div>
+              </div>
+              <ScoreBadge score={site.score} />
+            </Link>
+          ))}
+        </div>
+      </section>
+
+      <div className="space-y-4">
+        <Fold title="Strengths and watch-outs" hint="Where the parcels score well, and what to watch">
       <div className="grid gap-6 md:grid-cols-2">
         <Panel title="Strengths" subtitle="Where this county's parcels score well">
           <BarList
@@ -85,49 +124,27 @@ export default async function CountyOverviewPage(props: PageProps<"/explore/[fip
           </div>
         </Panel>
       </div>
-
-      <section className="space-y-5">
-        <div className="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
-          <div>
-            <h2 className="text-2xl font-semibold">Available parcels</h2>
-            <p className="mt-1 text-sm text-muted-foreground">
-              {sites.length} candidate {sites.length === 1 ? "parcel" : "parcels"} that pass the site filters
-            </p>
-          </div>
-          <Link href={`/explore/${fips}/energy`} className="text-sm text-muted-foreground hover:text-foreground">
-            Energy details →
-          </Link>
-        </div>
-        {sites.length > 0 ? <SitesMap sites={sites} height={380} /> : null}
-        <div className="grid gap-4 sm:grid-cols-2">
-          {sites.map((site) => (
-            <Link
-              key={site.id}
-              href={`/sites/${site.id}`}
-              className="flex items-center justify-between gap-4 rounded-3xl bg-white p-5 ring-1 ring-black/5 transition hover:shadow-[0_8px_30px_rgba(0,0,0,0.06)]"
-            >
-              <div className="min-w-0">
-                <p className="truncate font-medium">{site.name}</p>
-                <p className="mt-1 text-sm text-muted-foreground">
-                  {site.acres ?? "?"} acres · {site.substation_kv ?? "?"} kV substation ·{" "}
-                  {site.nearest_substation_km ?? "?"} km
-                </p>
-                <div className="mt-2">
-                  <SampleBadge show={site.is_sample} />
-                </div>
-              </div>
-              <ScoreBadge score={site.score} />
-            </Link>
-          ))}
-        </div>
-      </section>
-
-      {county.context?.events?.length ? (
-        <Panel title="Public record" subtitle="Documented events that shape what's possible here">
-          <PublicRecord events={county.context.events} />
-        </Panel>
-      ) : null}
-
+        </Fold>
+        {sites.length > 3 ? (
+          <Fold title={`All ${sites.length} parcels`} hint="Ranked by site score">
+            <ul className="divide-y divide-black/5">
+              {sites.map((site) => (
+                <li key={site.id}>
+                  <Link href={`/sites/${site.id}`} className="flex items-center justify-between gap-4 py-3 hover:underline">
+                    <span>{site.name}</span>
+                    <ScoreBadge score={site.score} />
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </Fold>
+        ) : null}
+        {county.context?.events?.length ? (
+          <Fold title="Public record" hint={`${county.context.events.length} documented events`}>
+            <PublicRecord events={county.context.events} />
+          </Fold>
+        ) : null}
+        <Fold title="Topics residents care about" hint="Local issues beyond data centers">
       <Panel
         title="Topics residents care about"
         subtitle={`${issues.length} local issues · ${proposals.length} potential ${proposals.length === 1 ? "project" : "projects"}`}
@@ -145,6 +162,8 @@ export default async function CountyOverviewPage(props: PageProps<"/explore/[fip
           </Link>
         </div>
       </Panel>
+        </Fold>
+      </div>
     </div>
   );
 }

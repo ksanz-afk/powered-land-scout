@@ -3,6 +3,7 @@ import Link from "next/link";
 import { notFound } from "next/navigation";
 
 import { BarList } from "@/components/bar-list";
+import { Fold, PrintOpensFolds } from "@/components/fold";
 import { CountUp, Reveal } from "@/components/motion";
 import { PackageBuilder } from "@/components/package-builder";
 import { SatelliteMap } from "@/components/satellite-map";
@@ -79,7 +80,7 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
   const voices = signals
     .map((sig) => ({ sig, answer: selected.find((o) => o.category === sig.topic)?.commitment }))
     .sort((a, b) => Number(!!b.answer) - Number(!!a.answer) || Number(b.sig.stance_on_dc === "oppose") - Number(a.sig.stance_on_dc === "oppose"))
-    .slice(0, 4);
+    .slice(0, 2);
 
   return (
     <article className="mx-auto max-w-5xl space-y-14">
@@ -157,7 +158,124 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
         </dl>
       </header>
 
-      <Section n={next()} icon="glance" title="At a glance">
+      <PrintOpensFolds />
+      <Reveal>
+        <dl className="grid gap-px overflow-hidden rounded-[28px] bg-black/5 ring-1 ring-black/5 sm:grid-cols-3">
+          {[
+            { k: "Total investment", v: money(e.capex_musd.total), h: `${e.it_capacity_mw} MW campus` },
+            { k: "Jobs", v: `${e.jobs.permanent} permanent`, h: `~${e.jobs.construction_peak.toLocaleString()} during construction` },
+            { k: "Community package", v: money(e.community_investment_musd), h: `${e.community_share_of_revenue_pct}% of ${e.horizon_years}-year revenue` },
+          ].map((x) => (
+            <div key={x.k} className="bg-white p-6">
+              <dt className="text-sm text-muted-foreground">{x.k}</dt>
+              <dd className="mt-2 text-3xl font-semibold tracking-tight">{x.v}</dd>
+              <dd className="mt-1 text-xs text-muted-foreground">{x.h}</dd>
+            </div>
+          ))}
+        </dl>
+      </Reveal>
+
+      <Section n={next()} icon="site" title="The site">
+
+        {site ? (
+          <SatelliteMap
+            parcel={{ lat: site.lat, lng: site.lng }}
+            substation={
+              site.substation_lat != null && site.substation_lng != null
+                ? { lat: site.substation_lat, lng: site.substation_lng }
+                : null
+            }
+            label={site.name}
+          />
+        ) : null}
+      </Section>
+
+      <Section n={next()} icon="voices" title="What residents want, and what we commit">
+        {voices.length > 0 ? (
+          <div className="grid gap-5 md:grid-cols-2">
+            {voices.map(({ sig, answer }) => (
+              <figure key={sig.id} className="flex flex-col rounded-[28px] bg-white p-7 shadow-[0_2px_20px_rgba(0,0,0,0.05)] ring-1 ring-black/5">
+                <blockquote className="flex-1 text-xl leading-snug">&ldquo;{sig.excerpt}&rdquo;</blockquote>
+                <figcaption className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
+                  <span className="inline-flex items-center gap-1.5">
+                    <span
+                      className="size-2 rounded-full"
+                      style={{ background: sig.stance_on_dc === "oppose" ? "var(--viz-oppose)" : "var(--viz-support)" }}
+                      aria-hidden
+                    />
+                    {sig.stance_on_dc === "oppose" ? "Opposed" : sig.stance_on_dc === "support" ? "Supportive" : "Neutral"}
+                  </span>
+                  <span>· {sig.source.split(" · ")[0]}</span>
+                  {sig.source_url ? (
+                    <a href={sig.source_url} target="_blank" rel="noreferrer" className="underline underline-offset-2">
+                      Original ↗
+                    </a>
+                  ) : null}
+                </figcaption>
+                {answer ? (
+                  <p className="mt-4 rounded-2xl bg-[var(--viz-community-track)] px-4 py-3 text-sm">
+                    <span className="font-medium">This project answers with:</span> {answer}
+                  </p>
+                ) : null}
+              </figure>
+            ))}
+          </div>
+        ) : null}
+
+        <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
+          <Panel title="What it addresses" subtitle="Local issues, by how much residents raise them">
+            <BarList
+              items={e.package.top_issues
+                .filter((i) => selected.some((o) => o.category === i.category))
+                .map((i) => ({
+                  key: i.category,
+                  label: i.issue,
+                  value: i.salience,
+                  note: `${titleCase(i.category)} · ${pct(i.salience)}`,
+                }))}
+              empty="No linked issues."
+            />
+          </Panel>
+          <Panel title="Commitments" subtitle="What the developer would put in writing, with estimated cost">
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Commitment</TableHead>
+                  <TableHead className="text-right">One-time</TableHead>
+                  <TableHead className="text-right">Per year</TableHead>
+                </TableRow>
+              </TableHeader>
+              <TableBody>
+                {e.commitment_costs.map((c) => (
+                  <TableRow key={c.commitment}>
+                    <TableCell className="whitespace-normal">{c.commitment}</TableCell>
+                    <TableCell className="text-right tabular-nums">{c.upfront_musd ? money(c.upfront_musd) : "—"}</TableCell>
+                    <TableCell className="text-right tabular-nums">{c.annual_musd ? money(c.annual_musd) : "—"}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          </Panel>
+        </div>
+            </Section>
+
+      <div className="space-y-4">
+        <Fold title="Site plan" hint="Concept layout: phases, substation link, cooling, community features">
+
+          <SitePlan
+            mw={e.it_capacity_mw}
+            phase1Mw={e.phase1_mw}
+            substationKv={site?.substation_kv ?? null}
+            substationKm={site?.nearest_substation_km ?? null}
+            categories={selected.map((o) => o.category)}
+            commitments={proposal.commitments}
+          />
+                </Fold>
+        <Fold title="Try a different package" hint="Toggle commitments and see fit, cost and payback change">
+          <PackageBuilder pkg={e.package} horizonYears={e.horizon_years} />
+        </Fold>
+        <Fold title="Numbers at a glance" hint="Revenue, payback, local tax, what it means locally, scores">
+
         <StatGrid
           stats={[
             { label: "Total investment", value: money(e.capex_musd.total), hint: "Building, power, land, community" },
@@ -218,117 +336,15 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             caption="Share of top resident issues this project answers."
           />
         </div>
-      </Section>
+              </Fold>
+        <Fold title="Timeline" hint={`First power around year ${Math.ceil(t.first_power_month / 12)}`}>
 
-      <Section n={next()} icon="site" title="The site">
-        {site ? (
-          <SatelliteMap
-            parcel={{ lat: site.lat, lng: site.lng }}
-            substation={
-              site.substation_lat != null && site.substation_lng != null
-                ? { lat: site.substation_lat, lng: site.substation_lng }
-                : null
-            }
-            label={site.name}
-          />
-        ) : null}
-        <Panel title="Concept site plan">
-          <SitePlan
-            mw={e.it_capacity_mw}
-            phase1Mw={e.phase1_mw}
-            substationKv={site?.substation_kv ?? null}
-            substationKm={site?.nearest_substation_km ?? null}
-            categories={selected.map((o) => o.category)}
-            commitments={proposal.commitments}
-          />
-        </Panel>
-      </Section>
-
-      {voices.length > 0 ? (
-        <Section n={next()} icon="voices" title="What residents told us">
-          <div className="grid gap-5 md:grid-cols-2">
-            {voices.map(({ sig, answer }) => (
-              <figure key={sig.id} className="flex flex-col rounded-[28px] bg-white p-7 shadow-[0_2px_20px_rgba(0,0,0,0.05)] ring-1 ring-black/5">
-                <blockquote className="flex-1 text-xl leading-snug">&ldquo;{sig.excerpt}&rdquo;</blockquote>
-                <figcaption className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
-                  <span className="inline-flex items-center gap-1.5">
-                    <span
-                      className="size-2 rounded-full"
-                      style={{ background: sig.stance_on_dc === "oppose" ? "var(--viz-oppose)" : "var(--viz-support)" }}
-                      aria-hidden
-                    />
-                    {sig.stance_on_dc === "oppose" ? "Opposed" : sig.stance_on_dc === "support" ? "Supportive" : "Neutral"}
-                  </span>
-                  <span>· {sig.source.split(" · ")[0]}</span>
-                  {sig.source_url ? (
-                    <a href={sig.source_url} target="_blank" rel="noreferrer" className="underline underline-offset-2">
-                      Original ↗
-                    </a>
-                  ) : null}
-                </figcaption>
-                {answer ? (
-                  <p className="mt-4 rounded-2xl bg-[var(--viz-community-track)] px-4 py-3 text-sm">
-                    <span className="font-medium">This project answers with:</span> {answer}
-                  </p>
-                ) : null}
-              </figure>
-            ))}
-          </div>
-        </Section>
-      ) : null}
-
-      <Section n={next()} icon="package" title="Community package">
-        <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
-          <Panel title="What it addresses" subtitle="Local issues, by how much residents raise them">
-            <BarList
-              items={e.package.top_issues
-                .filter((i) => selected.some((o) => o.category === i.category))
-                .map((i) => ({
-                  key: i.category,
-                  label: i.issue,
-                  value: i.salience,
-                  note: `${titleCase(i.category)} · ${pct(i.salience)}`,
-                }))}
-              empty="No linked issues."
-            />
-          </Panel>
-          <Panel title="Commitments" subtitle="What the developer would put in writing, with estimated cost">
-            <Table>
-              <TableHeader>
-                <TableRow>
-                  <TableHead>Commitment</TableHead>
-                  <TableHead className="text-right">One-time</TableHead>
-                  <TableHead className="text-right">Per year</TableHead>
-                </TableRow>
-              </TableHeader>
-              <TableBody>
-                {e.commitment_costs.map((c) => (
-                  <TableRow key={c.commitment}>
-                    <TableCell className="whitespace-normal">{c.commitment}</TableCell>
-                    <TableCell className="text-right tabular-nums">{c.upfront_musd ? money(c.upfront_musd) : "—"}</TableCell>
-                    <TableCell className="text-right tabular-nums">{c.annual_musd ? money(c.annual_musd) : "—"}</TableCell>
-                  </TableRow>
-                ))}
-              </TableBody>
-            </Table>
-          </Panel>
-        </div>
-              <div className="space-y-3 print:hidden">
-          <h3 className="text-lg font-semibold">Shape the package</h3>
-          <p className="text-sm text-muted-foreground">
-            Toggle commitments to see how community fit, cost and payback change. Uses the same assumptions as above.
-          </p>
-          <PackageBuilder pkg={e.package} horizonYears={e.horizon_years} />
-        </div>
-      </Section>
-
-      <Section n={next()} icon="time" title="Timeline">
         <Panel>
           <TimelineChart timeline={t} />
         </Panel>
-      </Section>
+              </Fold>
+        <Fold title="Financials" hint={`${money(e.capex_musd.total)} investment · ${money(e.annual_musd.revenue)} a year`}>
 
-      <Section n={next()} icon="money" title="Financials">
         <div className="grid gap-6 lg:grid-cols-2">
           <Panel title="Investment" subtitle={`${money(e.capex_musd.total)} total, by component`}>
             <BarList
@@ -360,9 +376,9 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             </Table>
           </Panel>
         </div>
-      </Section>
+              </Fold>
+        <Fold title="Why this site, risks and assumptions" hint="The reasoning, what could go wrong, and every assumption">
 
-      <Section n={next()} icon="why" title="Why this site and these terms">
         <Panel>
           <ol className="space-y-4">
             {proposal.rationale.map((reason, i) => (
@@ -375,9 +391,8 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             ))}
           </ol>
         </Panel>
-      </Section>
+      
 
-      <Section n={next()} icon="risk" title="Risks and mitigations">
         <Panel>
           <Table>
             <TableHeader>
@@ -396,9 +411,8 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             </TableBody>
           </Table>
         </Panel>
-      </Section>
+      
 
-      <Section n={next()} icon="notes" title="Assumptions">
         <div className="rounded-[28px] bg-black/[0.03] p-7 text-sm leading-relaxed text-foreground/75">
           <p className="font-medium text-foreground">{e.basis}</p>
           <ul className="mt-4 list-disc space-y-2 pl-5">
@@ -411,7 +425,8 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             {proposal.is_sample ? "sample" : "real parcel and reviewed community"} data.
           </p>
         </div>
-      </Section>
+              </Fold>
+      </div>
     </article>
   );
 }
