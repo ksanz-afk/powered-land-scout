@@ -22,11 +22,11 @@ export default async function LearnPage() {
         <ElectricityBrief />
       </div>
       <section className="border-t pt-5">
-        <h2 className="mb-3 text-lg font-semibold">Explore a county</h2>
+        <h2 className="mb-3 text-lg font-semibold">Your county</h2>
         <ul className="grid gap-x-8 sm:grid-cols-2">
           {counties.map((county) => (
             <li key={county.fips}>
-              <Link href={`/explore/${county.fips}/community`} className="flex items-center justify-between border-b py-3 text-sm hover:underline">
+              <Link href={`/learn/${county.fips}`} className="flex items-center justify-between border-b py-3 text-sm hover:underline">
                 {county.name}, {county.state}<span aria-hidden="true">→</span>
               </Link>
             </li>

@@ -64,7 +64,13 @@ export type CommunitySignal = {
   published_at: string | null;
   stance_on_dc: Stance;
   topic: string;
+  /** Every topic the full comment covers (reviewed cases only). */
+  topics?: string[];
   excerpt: string;
+  /** Short key line from the full comment, when reviewed. */
+  quote?: string;
+  /** The line most relevant to each topic (water, jobs, housing, infrastructure). */
+  quotes_by_topic?: Record<string, string>;
   is_sample: boolean;
 };
 
@@ -164,5 +170,17 @@ export type EducationContent = {
   topic: string;
   title: string;
   body: string;
+  /** URL slug for the article page. */
+  slug?: string;
+  /** The resident question this article answers. */
+  concern?: string;
+  /** One-line summary shown on cards and under the title. */
+  dek?: string;
+  sections?: { heading: string; paragraphs: string[] }[];
+  /** Questions residents can ask a developer. */
+  ask?: string[];
+  /** Words that route a resident's question to this article. */
+  keywords?: string[];
+  sources?: { label: string; url: string }[];
   is_sample: boolean;
 };

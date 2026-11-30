@@ -8,6 +8,12 @@
                                                   real parcels -> top candidates for one county
     python run.py enrich-substations inputs/x.json S W N E
                                                   fill substation distance/kV from OSM
+    python run.py enrich-queue inputs/taylor_candidates.json --gis ../../data/ercot/GIS_Report_October2026.xlsx
+                                                  fill county_queue_gw from ERCOT's GIS Report
+    python run.py enrich-water inputs/taylor_candidates.json
+                                                  fill water_stress from WRI Aqueduct 4.0 + HydroBASINS
+    python run.py enrich-fiber inputs/taylor_candidates.json --fcc ../../data/fcc/fiber_48441_48221.csv
+                                                  fill fiber_km from FCC fiber-served census blocks
 
 Candidates are dicts of raw features (see docs/scoring-engine.md). The engine
 filters and scores them; output rows match the `sites` table.
@@ -115,6 +121,91 @@ def build_candidates(shp, fips, substations_cache, out, min_acres, max_km, min_k
     print(f"{len(candidates)} parcels passed the screen; kept top {len(chosen)} in {out}")
 
 
+COUNTY_NAMES = ROOT / "data/census/cb_2023_us_county_20m.dbf"
+
+
+def enrich_queue(paths, gis):
+    """Set county_queue_gw (queued generation, GW) on each candidate from ERCOT's GIS Report."""
+    from sources.ercot_queue import queued_mw_by_county
+    from sources.shapefile_lite import read_dbf
+
+    queued = queued_mw_by_county(gis)
+    names = {r["geoid"]: r["name"] for r in read_dbf(COUNTY_NAMES, ["geoid", "name"]) if r}
+    label = Path(gis).stem.replace("_", " ")
+    for path in paths:
+        rows = json.loads(Path(path).read_text())
+        for c in rows:
+            county = names.get(c["fips"], "").title()
+            c["county_queue_gw"] = round(queued.get(county, 0.0) / 1000, 2)
+            note = f"Grid queue from ERCOT {label}."
+            if note not in c.get("notes", ""):
+                c["notes"] = f"{c.get('notes', '').rstrip()} {note}".strip()
+        Path(path).write_text(json.dumps(rows, indent=2) + "\n")
+        print(f"{path}: {len(rows)} candidates; queue {rows[0]['county_queue_gw'] if rows else '-'} GW")
+
+
+AQUEDUCT_CSV = ROOT / "data/aqueduct/Aqueduct40_baseline_annual_y2023m07d05.csv"
+HYDROBASINS = ROOT / "data/hydrobasins/hybas_na_lev06_v1c.shp"
+
+
+def _add_note(c, note):
+    if note not in c.get("notes", ""):
+        c["notes"] = f"{c.get('notes', '').rstrip()} {note}".strip()
+
+
+def _refresh_unsourced(c):
+    """Rewrite the 'not yet sourced' sentence from the features still missing."""
+    import re
+
+    notes = re.sub(r"\s*[^.]*not yet sourced, so (it counts|they count) as neutral\.", "", c.get("notes", ""))
+    missing = [label for key, label in (("fiber_km", "Fiber"), ("water_stress", "water stress"),
+                                        ("flood_zone", "flood risk")) if c.get(key) is None]
+    if missing:
+        names = missing[0] if len(missing) == 1 else ", ".join(missing[:-1]) + " and " + missing[-1]
+        names = names[0].upper() + names[1:]
+        verb = "it counts" if len(missing) == 1 else "they count"
+        notes = f"{notes.rstrip()} {names} not yet sourced, so {verb} as neutral."
+    c["notes"] = notes.strip()
+
+
+def enrich_water(paths):
+    """Set water_stress (Aqueduct 4.0 baseline water stress, 0-5) per candidate."""
+    from sources.aqueduct_water import basins_for, stress_by_basin
+
+    files = {path: json.loads(Path(path).read_text()) for path in paths}
+    rows = [c for rs in files.values() for c in rs]
+    basins = basins_for([(c["lat"], c["lng"]) for c in rows], HYDROBASINS)
+    stress = stress_by_basin(AQUEDUCT_CSV, set(basins.values()))
+    for c in rows:
+        pid = basins.get((c["lat"], c["lng"]))
+        if pid in stress:
+            c["water_stress"] = stress[pid][0]
+            _refresh_unsourced(c)
+            _add_note(c, "Water stress from WRI Aqueduct 4.0 (HydroBASINS level 6).")
+    for path, rs in files.items():
+        Path(path).write_text(json.dumps(rs, indent=2) + "\n")
+        print(f"{path}: water stress {sorted({c.get('water_stress') for c in rs}, key=str)}")
+
+
+def enrich_fiber(paths, fcc_csv):
+    """Set fiber_km: distance to the nearest census block with fiber-to-the-premises service."""
+    from sources.fcc_fiber import block_centers, fiber_blocks, nearest_fiber_km
+
+    blocks = fiber_blocks(fcc_csv)
+    for path in paths:
+        rows = json.loads(Path(path).read_text())
+        fips = {c["fips"] for c in rows}
+        dbfs = [ROOT / f"data/census/tl_2020_{f}_tabblock20.dbf" for f in sorted(fips)]
+        centers = block_centers(dbfs, {b for b in blocks if b[:5] in fips})
+        for c in rows:
+            if centers:
+                c["fiber_km"] = round(nearest_fiber_km(c["lat"], c["lng"], centers), 1)
+                _refresh_unsourced(c)
+                _add_note(c, "Fiber distance to the nearest FCC fiber-served census block (proxy).")
+        Path(path).write_text(json.dumps(rows, indent=2) + "\n")
+        print(f"{path}: fiber km {[c.get('fiber_km') for c in rows]}")
+
+
 def enrich_substations(path, bbox, min_kv, cache=None):
     from sources.geo import nearest
     from sources.osm_substations import fetch_substations
@@ -147,6 +238,14 @@ if __name__ == "__main__":
     b.add_argument("--min-kv", type=float, default=115)
     b.add_argument("--top", type=int, default=8)
     b.add_argument("--flood", action="store_true", help="look up FEMA flood zones for the shortlist")
+    q = sub.add_parser("enrich-queue")
+    q.add_argument("paths", nargs="+")
+    q.add_argument("--gis", required=True, help="ERCOT GIS Report .xlsx")
+    w = sub.add_parser("enrich-water")
+    w.add_argument("paths", nargs="+")
+    fb = sub.add_parser("enrich-fiber")
+    fb.add_argument("paths", nargs="+")
+    fb.add_argument("--fcc", required=True, help="FCC fiber CSV filtered to the counties")
     e = sub.add_parser("enrich-substations")
     e.add_argument("path")
     e.add_argument("bbox", nargs=4, type=float, metavar=("S", "W", "N", "E"))
@@ -160,6 +259,12 @@ if __name__ == "__main__":
     elif args.cmd == "build-candidates":
         build_candidates(args.shp, args.fips, args.substations, args.out, args.min_acres,
                          args.max_km, args.min_kv, args.top, args.flood)
+    elif args.cmd == "enrich-queue":
+        enrich_queue(args.paths, args.gis)
+    elif args.cmd == "enrich-water":
+        enrich_water(args.paths)
+    elif args.cmd == "enrich-fiber":
+        enrich_fiber(args.paths, args.fcc)
     elif args.cmd == "enrich-substations":
         enrich_substations(args.path, args.bbox, args.min_kv, args.cache)
     else:

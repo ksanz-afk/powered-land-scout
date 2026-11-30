@@ -38,9 +38,11 @@ def build(case):
         signals.append({
             key: row[key] for key in (
                 "id", "source", "source_url", "published_at",
-                "stance_on_dc", "topic", "excerpt",
+                "stance_on_dc", "topic", "topics", "excerpt",
             )
-        } | {"fips": fips, "is_sample": False})
+        } | ({"quote": row["quote"].strip()} if row.get("quote", "").strip() else {})
+          | ({"quotes_by_topic": row["quotes_by_topic"]} if row.get("quotes_by_topic") else {})
+          | {"fips": fips, "is_sample": False})
     n = len(signals)
     sentiment = [{
         "fips": fips,

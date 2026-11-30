@@ -72,7 +72,14 @@
       ],
       "topic": "jobs",
       "excerpt": "there are a lot of positives as well.",
-      "coding_reason": "Net-positive local assessment despite acknowledged impacts."
+      "coding_reason": "Net-positive local assessment despite acknowledged impacts.",
+      "quote": "the negatives from the data center are real, they're not as bad as you hear, and there are a lot of positives as well.",
+      "quotes_by_topic": {
+        "water": "the data center uses closed loop water cooling. It will occasionally need water top ups, but it's not the water hog it's made out to be.",
+        "infrastructure": "it comes with a lot of traffic and worn out roads.",
+        "jobs": "all of those people spend money in town, and that creates more jobs.",
+        "housing": "higher rent is an annoying byproduct of that"
+      }
     },
     {
       "id": "sig-48441-reviewed-02",
@@ -86,7 +93,8 @@
       ],
       "topic": "jobs",
       "excerpt": "help educate and employ local students.",
-      "coding_reason": "Defends the local development and anticipated opportunities."
+      "coding_reason": "Defends the local development and anticipated opportunities.",
+      "quote": "I'm sure the data centers are going to be partnering with the LiFT (the tech highschool) and TSTC to help educate and employ local students."
     },
     {
       "id": "sig-48441-reviewed-03",
@@ -101,7 +109,11 @@
       ],
       "topic": "jobs",
       "excerpt": "They hired what they could locally.",
-      "coding_reason": "Defends local hiring and resource use in context; evaluative support, not an explicit vote."
+      "coding_reason": "Defends local hiring and resource use in context; evaluative support, not an explicit vote.",
+      "quote": "They hired what they could locally. The problem is, there aren't near enough available, qualified, local people to fill all of the job openings.",
+      "quotes_by_topic": {
+        "water": "a data center that will use less water per year than a single household"
+      }
     },
     {
       "id": "sig-48441-reviewed-04",
@@ -116,7 +128,11 @@
       ],
       "topic": "jobs",
       "excerpt": "High-paying jobs are being given to locals",
-      "coding_reason": "Describes personal and local benefits; worker affiliation retained."
+      "coding_reason": "Describes personal and local benefits; worker affiliation retained.",
+      "quote": "High-paying jobs are being given to locals, like me for example",
+      "quotes_by_topic": {
+        "water": "they aren't even using water, they use glycol"
+      }
     },
     {
       "id": "sig-48441-reviewed-06",
@@ -129,7 +145,8 @@
       ],
       "topic": "jobs",
       "excerpt": "so that’s why I like the data centers.",
-      "coding_reason": "Explicitly favors the local data centers."
+      "coding_reason": "Explicitly favors the local data centers.",
+      "quote": "It dose bring jobs and could bring in more businesses and other opportunities to the area."
     },
     {
       "id": "sig-48441-reviewed-07",
@@ -143,7 +160,8 @@
       ],
       "topic": "other",
       "excerpt": "No thanks I see no use",
-      "coding_reason": "Rejects local siting and resource use."
+      "coding_reason": "Rejects local siting and resource use.",
+      "quote": "I see no use and think it's a waste or resources… Put these in the middle of nowhere away from anything"
     },
     {
       "id": "sig-48441-reviewed-09",
@@ -158,7 +176,12 @@
       ],
       "topic": "jobs",
       "excerpt": "it's the last thing abilene, or any surrounding towns, needed right now.",
-      "coding_reason": "Rejects the development's perceived local impacts."
+      "coding_reason": "Rejects the development's perceived local impacts.",
+      "quote": "that brought a crapton of people TO abilene to take the jobs they had created that were supposed to be for THE PEOPLE THAT ALREADY LIVE HERE.",
+      "quotes_by_topic": {
+        "housing": "they are bringing in people from outside the city, who are taking up all our rental apartments and houses",
+        "water": "they are USING CLEAN WATER. that HUMANS NEED. for MACHINES."
+      }
     },
     {
       "id": "sig-48441-reviewed-10",
@@ -173,7 +196,11 @@
       ],
       "topic": "water",
       "excerpt": "I don’t believe there are positives for a second.",
-      "coding_reason": "Rejects current siting and incentive tradeoff."
+      "coding_reason": "Rejects current siting and incentive tradeoff.",
+      "quote": "These companies are just taking advantage of the incentives given to them.",
+      "quotes_by_topic": {
+        "water": "Put these data centers in truly remote and unpopulated areas on closed loops"
+      }
     },
     {
       "id": "sig-48441-reviewed-12",
@@ -186,7 +213,8 @@
       ],
       "topic": "water",
       "excerpt": "You guys keep wanting to give away natural resource for data",
-      "coding_reason": "Rejects the local water tradeoff."
+      "coding_reason": "Rejects the local water tradeoff.",
+      "quote": "Even with the closed loop system that the data center in Abilene will use about 10 million gallons a year!"
     },
     {
       "id": "sig-48441-reviewed-13",
@@ -199,7 +227,8 @@
       ],
       "topic": "housing",
       "excerpt": "rent prices should not be soaring as much as they are.",
-      "coding_reason": "Negative assessment of local housing impacts."
+      "coding_reason": "Negative assessment of local housing impacts.",
+      "quote": "rent prices should not be soaring as much as they are… A 1 bedroom apartment… being over $2000 a month?"
     }
   ]
 }

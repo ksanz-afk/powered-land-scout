@@ -25,13 +25,15 @@ export default async function EnergyPage(props: PageProps<"/explore/[fips]/energ
 
   return (
     <div className="space-y-8">
-      <div className="grid gap-6 lg:grid-cols-[1fr_1.4fr]">
-        <ScoreTile
-          title="Energy Score"
-          tone="energy"
-          score={score}
-          caption="Mean of the county's top three parcel scores. Each parcel is scored on the factors at right."
-        />
+      <div className="grid items-start gap-6 lg:grid-cols-[1fr_1.4fr]">
+        <div>
+          <ScoreTile
+            title="Energy Score"
+            tone="energy"
+            score={score}
+            caption="Mean of the county's top three parcel scores. Each parcel is scored on the factors at right."
+          />
+        </div>
         <Panel title="What drives the score" subtitle="Average across this county's parcels; weight in brackets">
           <BarList
             items={factors.map((f) => ({

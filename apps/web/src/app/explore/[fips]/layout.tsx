@@ -18,6 +18,7 @@ export default async function ExploreLayout(props: LayoutProps<"/explore/[fips]"
     { href: `/explore/${fips}`, label: "Overview" },
     { href: `/explore/${fips}/energy`, label: "Energy" },
     { href: `/explore/${fips}/community`, label: "Community" },
+    { href: `/explore/${fips}/project`, label: "Project" },
   ];
 
   return (

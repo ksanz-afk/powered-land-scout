@@ -8,7 +8,6 @@ import { CountUp, Reveal } from "@/components/motion";
 import { PackageBuilder } from "@/components/package-builder";
 import { SatelliteMap } from "@/components/satellite-map";
 import { SitePlan } from "@/components/site-plan";
-import { PrintButton } from "@/components/print-button";
 import { SamplePill } from "@/components/sample-pill";
 import { ScoreTile } from "@/components/score-tile";
 import { Panel } from "@/components/section";
@@ -63,6 +62,17 @@ function Section({ n, icon, title, children }: { n: number; icon: string; title:
   );
 }
 
+const TOPIC_WORDS: Record<string, RegExp> = {
+  water: /water|drought|aquifer|lake|gallons|natural resource|\bwells?\b/i,
+  jobs: /\bjobs?\b|employ|hir(e|ed|ing)|work(ers|force)?|train|apprentice|career/i,
+  housing: /rent|housing|home prices|afford|mortgage/i,
+  roads: /road|traffic|truck|highway/i,
+  schools: /school|student|teacher/i,
+  electricity: /electric|power bill|utility|rates|grid/i,
+  noise: /noise|loud|\bhum\b/i,
+  taxes: /tax/i,
+};
+
 export default async function ProposalPage(props: PageProps<"/proposals/[id]">) {
   const { id } = await props.params;
   const proposal = await getProposal(id);
@@ -77,10 +87,18 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
   const selected = e.package.options.filter((o) => o.selected);
   let counter = 0;
   const next = () => ++counter;
-  const voices = signals
-    .map((sig) => ({ sig, answer: selected.find((o) => o.category === sig.topic)?.commitment }))
-    .sort((a, b) => Number(!!b.answer) - Number(!!a.answer) || Number(b.sig.stance_on_dc === "oppose") - Number(a.sig.stance_on_dc === "oppose"))
-    .slice(0, 2);
+  // Only pair a quote with a commitment when the quote's own words raise that topic;
+  // the topic tag covers the whole comment, which the short excerpt may not show.
+  const voices: { sig: (typeof signals)[number]; answer: string[]; line: string }[] = [];
+  for (const sig of [...signals].sort((a, b) => Number(b.stance_on_dc === "oppose") - Number(a.stance_on_dc === "oppose"))) {
+    const matches = selected.filter((o) => o.category === sig.topic).map((o) => o.commitment);
+    const answer = matches.length ? matches : undefined;
+    const words = TOPIC_WORDS[sig.topic];
+    const line = sig.quotes_by_topic?.[sig.topic] ?? sig.quote ?? sig.excerpt;
+    if (!answer || !words?.test(line) || voices.some((v) => v.sig.topic === sig.topic)) continue;
+    voices.push({ sig, answer, line });
+    if (voices.length === 2) break;
+  }
 
   return (
     <article className="mx-auto max-w-5xl space-y-14">
@@ -111,7 +129,14 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             >
               Draft letter to the county
             </Link>
-            <PrintButton />
+            <a
+              href={`/proposals/${proposal.id}/document?print=1`}
+              target="_blank"
+              rel="noreferrer"
+              className="rounded-full bg-foreground px-4 py-1.5 text-sm font-medium text-background transition hover:opacity-85"
+            >
+              Save as PDF
+            </a>
           </div>
         </div>
         <div className="flex flex-wrap items-center gap-3 text-sm text-muted-foreground">
@@ -193,14 +218,14 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
       <Section n={next()} icon="voices" title="What residents want, and what we commit">
         {voices.length > 0 ? (
           <div className="grid gap-5 md:grid-cols-2">
-            {voices.map(({ sig, answer }) => (
+            {voices.map(({ sig, answer, line }) => (
               <figure key={sig.id} className="flex flex-col rounded-[28px] bg-white p-7 shadow-[0_2px_20px_rgba(0,0,0,0.05)] ring-1 ring-black/5">
-                <blockquote className="flex-1 text-xl leading-snug">&ldquo;{sig.excerpt}&rdquo;</blockquote>
+                <blockquote className="flex-1 text-xl leading-snug">&ldquo;{line}&rdquo;</blockquote>
                 <figcaption className="mt-4 flex flex-wrap items-center gap-2 text-xs text-muted-foreground">
                   <span className="inline-flex items-center gap-1.5">
                     <span
                       className="size-2 rounded-full"
-                      style={{ background: sig.stance_on_dc === "oppose" ? "var(--viz-oppose)" : "var(--viz-support)" }}
+                      style={{ background: sig.stance_on_dc === "oppose" ? "var(--viz-oppose)" : "var(--viz-community)" }}
                       aria-hidden
                     />
                     {sig.stance_on_dc === "oppose" ? "Opposed" : sig.stance_on_dc === "support" ? "Supportive" : "Neutral"}
@@ -214,7 +239,7 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
                 </figcaption>
                 {answer ? (
                   <p className="mt-4 rounded-2xl bg-[var(--viz-community-track)] px-4 py-3 text-sm">
-                    <span className="font-medium">This project answers with:</span> {answer}
+                    <span className="font-medium">This project answers with:</span> {answer.join("; ")}
                   </p>
                 ) : null}
               </figure>
@@ -269,9 +294,15 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             substationKm={site?.nearest_substation_km ?? null}
             categories={selected.map((o) => o.category)}
             commitments={proposal.commitments}
+            acres={site?.acres ?? null}
+            firstPowerMonth={t.first_power_month}
+            fullBuildMonth={t.full_build_month}
+            permanentJobs={e.jobs.permanent}
+            localTaxMusd={e.annual_musd.local_tax}
+            waterHouseholds={e.local_equivalents.find((q) => q.label.includes("water"))?.value ?? null}
           />
                 </Fold>
-        <Fold title="Try a different package" hint="Toggle commitments and see fit, cost and payback change">
+        <Fold title="Customize a package" hint="Toggle commitments and see fit, cost and payback change">
           <PackageBuilder pkg={e.package} horizonYears={e.horizon_years} />
         </Fold>
         <Fold title="Numbers at a glance" hint="Revenue, payback, local tax, what it means locally, scores">
@@ -330,7 +361,7 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
             href={county ? `/explore/${county.fips}/community` : undefined}
           />
           <ScoreTile
-            title="Community Fit"
+            title="Project Community Fit"
             tone="community"
             score={proposal.community_fit}
             caption="Share of top resident issues this project answers."

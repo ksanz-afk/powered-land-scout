@@ -5,12 +5,13 @@ import { usePathname, useSearchParams } from "next/navigation";
 import { useState } from "react";
 
 const STEPS = [
-  { path: "/", title: "Start with a place", body: "Search any county, or follow Taylor County, Texas, through the whole product." },
+  { path: "/", title: "Two ways in", body: "Find powered land from a state map, or derisk a project you already have in mind. We'll follow Taylor County, Texas." },
+  { path: "/derisk/48441", title: "Will it fly?", body: "A verdict, two scores, what residents care about, and the project that would earn a yes, on one page." },
   { path: "/explore/48441", title: "A verdict and two scores", body: "Energy Score for the land and power, Community Sentiment for the people, and a plain-language verdict." },
   { path: "/explore/48441/energy", title: "Real parcels, real substations", body: "Eight parcels screened from 72,654 in the state's 2026 file, scored on substation distance, voltage, size and flood risk." },
   { path: "/explore/48441/community", title: "Real resident voices", body: "Reviewed comments from Abilene: split 50/50, with water and jobs on top." },
-  { path: "/proposals/prop-48441-72151", title: "A costed project proposal", body: "The best parcel paired with what residents care about, with costs, timeline and risks. Try shaping the package." },
-  { path: "/compare", title: "Worth pursuing, or not yet?", body: "Hood County has the same power as Taylor, but its record of opposition says: rebuild trust first." },
+  { path: "/proposals/prop-48441-33606", title: "A costed project proposal", body: "The best parcel paired with what residents care about, with costs, timeline and risks. Try shaping the package." },
+  { path: "/compare", title: "Worth pursuing, or not yet?", body: "Hood County has power as strong as Taylor's, but its record of opposition says: rebuild trust first." },
   { path: "/texas", title: "The whole state", body: "All 254 Texas counties screened for powered land: where to look next." },
 ];
 

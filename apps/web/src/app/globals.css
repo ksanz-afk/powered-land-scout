@@ -156,6 +156,26 @@
   .reveal { opacity: 1 !important; transform: none !important; }
 }
 
+/* Printed proposal document (/proposals/[id]/document): engineering-submittal styling. */
+.doc { color: #111; font-variant-numeric: tabular-nums; }
+.doc-sheet { background: #fff; padding: 0.75in 0.7in; box-shadow: 0 1px 3px rgba(0,0,0,0.08), 0 8px 30px rgba(0,0,0,0.06); }
+.doc-table { width: 100%; border-collapse: collapse; font-size: 9pt; }
+.doc-table th, .doc-table td { text-align: left; vertical-align: top; padding: 5px 8px; border-bottom: 0.75pt solid #c8c8c8; }
+.doc-table th { font-weight: 600; }
+.doc-table tbody th { font-weight: 500; color: #555; }
+.doc-grid thead th { background: #f1f1f1; border-top: 1pt solid #111; border-bottom: 1pt solid #111; font-size: 7.5pt; text-transform: uppercase; letter-spacing: 0.08em; }
+.doc-grid tbody tr:last-child td { border-bottom: 1pt solid #111; }
+.doc-table .num, .doc-table th.text-right { text-align: right; white-space: nowrap; }
+.doc-table tr { break-inside: avoid; }
+.doc-label { font-size: 7pt; text-transform: uppercase; letter-spacing: 0.12em; color: #666; font-weight: 600; }
+.doc-note { margin-top: 6px; font-size: 8pt; color: #666; }
+@media print {
+  main:has(.doc) { padding: 0 !important; max-width: none !important; }
+  .doc-sheet { padding: 0; box-shadow: none; break-inside: auto !important; }
+  .doc h2 { break-after: avoid; }
+  .doc-sheet + .doc-sheet { margin-top: 0.4in !important; }
+}
+
 /* Home map pins */
 .pls-pin { position: relative; display: block; width: 14px; height: 14px; cursor: pointer; }
 .pls-dot { position: absolute; inset: 0; border-radius: 999px; background: #2a78d6; box-shadow: 0 0 0 3px #fff; }

@@ -11,20 +11,63 @@ type Props = {
   substationKm: number | null;
   categories: string[]; // commitment categories in the package
   commitments: string[];
+  acres?: number | null;
+  firstPowerMonth?: number;
+  fullBuildMonth?: number;
+  permanentJobs?: number;
+  localTaxMusd?: number;
+  waterHouseholds?: number | null;
+  /** "drawing": plan and legend only, for the printed proposal's drawing sheet. */
+  variant?: "web" | "drawing";
 };
+
+// Same campus density the proposer uses (pipelines/proposer/economics.json).
+const MW_PER_ACRE = 0.75;
 
 const INK = "#1d1d1f";
 const MUTED = "#6e6e73";
 const BLUE = "#2a78d6";
 const GREEN = "#1baf7a";
 
-export function SitePlan({ mw, phase1Mw, substationKv, substationKm, categories, commitments }: Props) {
+export function SitePlan({
+  mw,
+  phase1Mw,
+  substationKv,
+  substationKm,
+  categories,
+  commitments,
+  acres,
+  firstPowerMonth,
+  fullBuildMonth,
+  permanentJobs,
+  localTaxMusd,
+  waterHouseholds,
+  variant = "web",
+}: Props) {
   const has = (cat: string) => categories.includes(cat);
   const mentions = (word: string) => commitments.some((c) => c.toLowerCase().includes(word));
   const total = Math.min(6, Math.max(2, Math.round(mw / 50)));
   const phase1 = Math.max(1, Math.min(total, Math.round((phase1Mw / mw) * total)));
   const buffer = mentions("sound wall") || mentions("buffer");
   const coolingLoop = mentions("closed-loop");
+  const perBlock = Math.round(mw / total);
+  const campusAcres = Math.round(mw / MW_PER_ACRE / 10) * 10;
+  const openAcres = acres ? Math.max(0, Math.round(acres - campusAcres)) : null;
+  const share = phase1Mw / mw;
+  const years = (m?: number) => (m === undefined ? null : `${+(m / 12).toFixed(1)} years`);
+  const phases = [
+    {
+      name: "Phase 1",
+      mw: phase1Mw,
+      when: years(firstPowerMonth),
+      jobs: permanentJobs !== undefined ? Math.round(permanentJobs * share) : null,
+      tax: localTaxMusd !== undefined ? localTaxMusd * share : null,
+      built: true,
+    },
+    ...(mw > phase1Mw
+      ? [{ name: "Full campus", mw, when: years(fullBuildMonth), jobs: permanentJobs ?? null, tax: localTaxMusd ?? null, built: false }]
+      : []),
+  ];
 
   const features: { label: string; show: boolean }[] = [
     { label: "Public water-use dashboard", show: mentions("water-use dashboard") },
@@ -49,7 +92,9 @@ export function SitePlan({ mw, phase1Mw, substationKv, substationKm, categories,
         <rect x="20" y="40" width="560" height="340" rx="28" fill="#f2f6ef" />
         <rect x="20" y="40" width="560" height="340" rx="28" fill="url(#grass)" />
         <rect x="20" y="40" width="560" height="340" rx="28" fill="none" stroke="#b9cdb2" strokeWidth="2" strokeDasharray="8 6" />
-        <text x="40" y="70" fontSize="13" fill={MUTED} fontWeight="600" letterSpacing="1">PARCEL</text>
+        <text x="40" y="70" fontSize="13" fill={MUTED} fontWeight="600" letterSpacing="1">
+          PARCEL{acres ? ` · ${acres.toLocaleString()} ACRES` : ""}
+        </text>
 
         {/* Buffer */}
         {buffer ? (
@@ -85,7 +130,11 @@ export function SitePlan({ mw, phase1Mw, substationKv, substationKm, categories,
                 ? [0, 1, 2].map((k) => (
                     <rect key={k} x={x + 14 + k * 32} y={y + 18} width="22" height="42" rx="4" fill="#3a3a3f" />
                   ))
-                : null}
+                : (
+                  <text x={x + 57.5} y={y + 44} fontSize="11" fill="#9a9a9f" fontWeight="600" textAnchor="middle">
+                    Phase 2
+                  </text>
+                )}
             </g>
           );
         })}
@@ -93,8 +142,8 @@ export function SitePlan({ mw, phase1Mw, substationKv, substationKm, categories,
           Phase 1 · {phase1Mw} MW
         </text>
         {mw > phase1Mw ? (
-          <text x="505" y="108" fontSize="12" fill={MUTED} fontWeight="600" textAnchor="end">
-            Phase 2 · to {mw} MW
+          <text x={120 + (phase1 % 3) * 135} y={phase1 < 3 ? 108 : 222} fontSize="12" fill={MUTED} fontWeight="600">
+            Phase 2 · +{mw - phase1Mw} MW
           </text>
         ) : null}
 
@@ -104,7 +153,9 @@ export function SitePlan({ mw, phase1Mw, substationKv, substationKm, categories,
             <circle r="22" fill="#e3f4ec" />
             <path d="M-9 -4 a10 10 0 0 1 17 -4 M9 4 a10 10 0 0 1 -17 4" stroke={GREEN} strokeWidth="2.5" fill="none" strokeLinecap="round" />
             <path d="M8 -12 l1 5 -5 0 M-8 12 l-1 -5 5 0" stroke={GREEN} strokeWidth="2.5" fill="none" strokeLinecap="round" />
-            <text x="30" y="5" fontSize="12" fill={GREEN} fontWeight="600">Closed-loop cooling</text>
+            <text x="30" y="5" fontSize="12" fill={GREEN} fontWeight="600">
+              Closed-loop cooling{waterHouseholds ? ` · saves water for ~${waterHouseholds.toLocaleString()} homes` : ""}
+            </text>
           </g>
         ) : null}
 
@@ -133,22 +184,57 @@ export function SitePlan({ mw, phase1Mw, substationKv, substationKm, categories,
         <text x="545" y="190" fontSize="10" fill={MUTED} textAnchor="middle">switchyard</text>
 
       </svg>
-      {features.length > 0 ? (
-        <ul className="flex flex-wrap gap-2">
-          {features.map((f) => (
-            <li
-              key={f.label}
-              className="inline-flex items-center gap-1.5 rounded-full bg-[var(--viz-community-track)] px-3 py-1 text-sm"
-            >
-              <span className="size-1.5 rounded-full bg-[var(--viz-community)]" aria-hidden />
-              {f.label}
-            </li>
-          ))}
-        </ul>
+      <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-xs text-muted-foreground">
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-3 rounded-[3px] bg-[#1d1d1f]" aria-hidden /> Built in Phase 1
+        </span>
+        <span className="inline-flex items-center gap-1.5">
+          <span className="size-3 rounded-[3px] border border-dashed border-[#9a9a9f] bg-white" aria-hidden /> Reserved for Phase 2
+        </span>
+        <span>Each block ≈ {perBlock} MW</span>
+        {openAcres !== null ? (
+          <span>
+            Campus uses ≈{campusAcres.toLocaleString()} of {acres!.toLocaleString()} acres; ≈{openAcres.toLocaleString()} stay open
+          </span>
+        ) : null}
+      </div>
+      {variant === "web" ? (
+        <>
+          <dl className="grid gap-3 sm:grid-cols-2">
+            {phases.map((ph) => (
+              <div key={ph.name} className="rounded-2xl bg-black/[0.03] px-4 py-3">
+                <dt className="text-sm font-semibold">
+                  {ph.name} · {ph.mw} MW{ph.when ? <span className="font-normal text-muted-foreground"> · online in {ph.when}</span> : null}
+                </dt>
+                <dd className="mt-1 text-sm text-muted-foreground">
+                  {[
+                    ph.jobs !== null ? `${ph.jobs} permanent jobs` : null,
+                    ph.tax !== null ? `≈$${ph.tax.toFixed(1)}M local tax a year` : null,
+                  ]
+                    .filter(Boolean)
+                    .join(" · ")}
+                </dd>
+              </div>
+            ))}
+          </dl>
+          {features.length > 0 ? (
+            <ul className="flex flex-wrap gap-2">
+              {features.map((f) => (
+                <li
+                  key={f.label}
+                  className="inline-flex items-center gap-1.5 rounded-full bg-[var(--viz-community-track)] px-3 py-1 text-sm"
+                >
+                  <span className="size-1.5 rounded-full bg-[var(--viz-community)]" aria-hidden />
+                  {f.label}
+                </li>
+              ))}
+            </ul>
+          ) : null}
+          <figcaption className="text-xs text-muted-foreground">
+            Concept plan generated from this proposal. Illustrative, not to scale. Jobs and tax scale with capacity, before abatements.
+          </figcaption>
+        </>
       ) : null}
-      <figcaption className="text-xs text-muted-foreground">
-        Concept plan generated from this proposal. Illustrative, not to scale; building count reflects phasing.
-      </figcaption>
     </figure>
   );
 }

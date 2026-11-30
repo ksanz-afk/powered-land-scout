@@ -2,8 +2,6 @@ import type { Metadata } from "next";
 import Link from "next/link";
 
 import { CompareColumns } from "@/components/compare-columns";
-import { Fold } from "@/components/fold";
-import { QuadrantChart } from "@/components/quadrant-chart";
 import { Panel } from "@/components/section";
 import { Table, TableBody, TableCell, TableHead, TableHeader, TableRow } from "@/components/ui/table";
 import { VerdictPill } from "@/components/verdict-card";
@@ -16,7 +14,6 @@ const PAIR = ["48441", "48221"];
 
 export default async function ComparePage() {
   const all = await getAllCountySummaries();
-  const plotted = all.filter((s) => s.energy !== null && s.community !== null);
 
   return (
     <div className="space-y-14">
@@ -24,8 +21,8 @@ export default async function ComparePage() {
         <p className="text-sm font-medium text-muted-foreground">Compare</p>
         <h1 className="max-w-3xl text-5xl font-semibold leading-[1.05]">Worth pursuing, or not yet?</h1>
         <p className="max-w-2xl text-lg text-muted-foreground">
-          Pick any two counties. Start with Taylor and Hood: the same power, but one community a good project can win
-          over, and one that has already rejected a package like it.
+          Pick any two counties. Start with Taylor and Hood: both have strong power, but one community is open to the
+          right project and the other has already rejected a package like it.
         </p>
       </header>
 
@@ -54,22 +51,10 @@ export default async function ComparePage() {
         <div>
           <h2 className="text-2xl font-semibold">All counties</h2>
           <p className="mt-1 text-sm text-muted-foreground">
-            Energy against community. Top-right is where to go first. Click a county to explore it.
+            Every county&rsquo;s scores and verdict. Click a county to explore it.
           </p>
         </div>
         <Panel>
-          <QuadrantChart
-            points={plotted.map((s) => ({
-              fips: s.county.fips,
-              label: s.county.name.replace(" County", ""),
-              energy: s.energy!,
-              community: s.community!,
-              verdict: s.verdict,
-              provisional: s.provisional,
-            }))}
-          />
-        </Panel>
-        <Fold title="Table view" hint="Every county's scores and verdict">
           <Table>
             <TableHeader>
               <TableRow>
@@ -103,7 +88,7 @@ export default async function ComparePage() {
             </TableBody>
           </Table>
           <p className="mt-3 text-xs text-muted-foreground">* Provisional, from public reporting.</p>
-        </Fold>
+        </Panel>
       </section>
     </div>
   );
