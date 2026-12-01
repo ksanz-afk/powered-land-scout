@@ -13,7 +13,7 @@ export default async function HomePage() {
       <section className="relative flex flex-col items-center pt-10 text-center">
         <div
           aria-hidden
-          className="pointer-events-none absolute -top-20 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(42,120,214,0.14),rgba(27,175,122,0.08)_45%,transparent_70%)]"
+          className="pointer-events-none absolute -top-20 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(232,163,61,0.14),rgba(31,111,100,0.08)_45%,transparent_70%)]"
         />
         <p className="relative text-sm font-medium text-muted-foreground">Powered land for data centers</p>
         <h1 className="relative mt-4 max-w-3xl text-5xl font-semibold leading-[1.05] sm:text-6xl">

@@ -48,7 +48,7 @@ function Section({ n, icon, title, children }: { n: number; icon: string; title:
     <Reveal>
       <section className="space-y-5 break-inside-avoid">
         <h2 className="flex items-center gap-3 text-2xl font-semibold">
-          <span className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#e3edf9] to-[#d5f0e5]">
+          <span className="flex size-9 items-center justify-center rounded-xl bg-gradient-to-br from-[#FBEBD0] to-[#DCEBE8]">
             <svg viewBox="0 0 24 24" className="size-[18px]" fill="none" stroke="#1d1d1f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden>
               <path d={ICONS[icon]} />
             </svg>
@@ -108,11 +108,11 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
       <header className="relative space-y-6 overflow-hidden rounded-[36px] bg-white px-6 py-8 shadow-[0_2px_30px_rgba(0,0,0,0.05)] ring-1 ring-black/5 sm:px-10 sm:py-10 print:rounded-none print:px-0 print:shadow-none print:ring-0">
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(42,120,214,0.18),transparent_65%)] print:hidden"
+          className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(232,163,61,0.18),transparent_65%)] print:hidden"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -bottom-32 left-1/3 size-[380px] rounded-full bg-[radial-gradient(circle,rgba(27,175,122,0.16),transparent_65%)] print:hidden"
+          className="pointer-events-none absolute -bottom-32 left-1/3 size-[380px] rounded-full bg-[radial-gradient(circle,rgba(31,111,100,0.16),transparent_65%)] print:hidden"
         />
         <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
           {county ? (

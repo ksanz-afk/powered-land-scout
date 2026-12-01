@@ -60,7 +60,7 @@ export function StateMap({ geojsonUrl, explorable }: { geojsonUrl: string; explo
           .setHTML(
             `<div style="font:600 13px system-ui">${p.name} County</div>` +
               `<div style="font:12px system-ui;color:#52514e">Grid access ${p.power_index} · ${p.substations_345kv} at 345 kV+ · ${p.substations_115kv} at 115 kV+${String(p.metro) === "true" ? " · metro core" : ""}</div>` +
-              (explorable.includes(String(p.fips)) ? `<div style="font:12px system-ui;color:#2a78d6;margin-top:2px">Analyzed · click to explore</div>` : ""),
+              (explorable.includes(String(p.fips)) ? `<div style="font:12px system-ui;color:#134E4A;margin-top:2px">Analyzed · click to explore</div>` : ""),
           )
           .addTo(map);
       });
