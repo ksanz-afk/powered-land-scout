@@ -21,6 +21,7 @@ export function LearnHeader({ county, intro }: { county: County; intro: string }
         tabs={[
           { href: `/learn/${county.fips}`, label: "Learning center" },
           { href: `/learn/${county.fips}/have-your-say`, label: "Have your say" },
+          { href: `/learn/${county.fips}/careers`, label: "Careers" },
         ]}
       />
     </header>
