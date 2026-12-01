@@ -1,4 +1,6 @@
-# Powered Land Scout
+# Bridgeline
+
+Formerly Powered Land Scout; the repository and live URL keep the original name.
 
 Prototype software that helps data center developers find sites worth
 pursuing. It combines three signals:

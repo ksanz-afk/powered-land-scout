@@ -1,6 +1,6 @@
 import { ImageResponse } from "next/og";
 
-export const alt = "Powered Land Scout: find powered land communities will support";
+export const alt = "Bridgeline: the deal that gets a town to yes";
 export const size = { width: 1200, height: 630 };
 export const contentType = "image/png";
 
@@ -19,9 +19,9 @@ export default function OpengraphImage() {
           color: "#1d1d1f",
         }}
       >
-        <div style={{ fontSize: 28, color: "#6e6e73", display: "flex" }}>Powered Land Scout</div>
+        <div style={{ fontSize: 28, color: "#6e6e73", display: "flex" }}>Bridgeline</div>
         <div style={{ fontSize: 76, fontWeight: 600, letterSpacing: -2, lineHeight: 1.05, marginTop: 24, display: "flex" }}>
-          Powered land communities will support.
+          The deal that gets a town to yes.
         </div>
         <div style={{ display: "flex", gap: 16, marginTop: 56 }}>
           <div style={{ height: 14, width: 360, borderRadius: 999, background: "#134E4A", display: "flex" }} />
