@@ -15,7 +15,7 @@ export default async function HomePage() {
           aria-hidden
           className="pointer-events-none absolute -top-20 left-1/2 h-[420px] w-[820px] -translate-x-1/2 rounded-full bg-[radial-gradient(ellipse_at_center,rgba(232,163,61,0.26),rgba(31,111,100,0.16)_45%,transparent_70%)]"
         />
-        <p className="relative text-sm font-medium text-muted-foreground">Powered land for data centers</p>
+        <p className="relative text-sm font-medium text-muted-foreground">The deal that gets a town to yes</p>
         <h1 className="relative mt-4 max-w-3xl text-5xl font-semibold leading-[1.05] sm:text-6xl">
           What would you like to do?
         </h1>
