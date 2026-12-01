@@ -108,11 +108,11 @@ export default async function ProposalPage(props: PageProps<"/proposals/[id]">) 
       <header className="relative space-y-6 overflow-hidden rounded-[36px] bg-white px-6 py-8 shadow-[0_2px_30px_rgba(0,0,0,0.05)] ring-1 ring-black/5 sm:px-10 sm:py-10 print:rounded-none print:px-0 print:shadow-none print:ring-0">
         <div
           aria-hidden
-          className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(232,163,61,0.18),transparent_65%)] print:hidden"
+          className="pointer-events-none absolute -right-24 -top-24 size-[420px] rounded-full bg-[radial-gradient(circle,rgba(232,163,61,0.32),transparent_65%)] print:hidden"
         />
         <div
           aria-hidden
-          className="pointer-events-none absolute -bottom-32 left-1/3 size-[380px] rounded-full bg-[radial-gradient(circle,rgba(31,111,100,0.16),transparent_65%)] print:hidden"
+          className="pointer-events-none absolute -bottom-32 left-1/3 size-[380px] rounded-full bg-[radial-gradient(circle,rgba(31,111,100,0.26),transparent_65%)] print:hidden"
         />
         <div className="flex flex-wrap items-center justify-between gap-3 print:hidden">
           {county ? (
