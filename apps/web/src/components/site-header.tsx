@@ -9,7 +9,7 @@ export function SiteHeader() {
             <span className="size-3 rounded-full bg-[#134E4A]" />
             <span className="size-2 rounded-full bg-[#E8A33D]" />
           </span>
-          Powered Land Scout
+          Bridgeline
         </Link>
         <nav className="flex items-center gap-4 text-[13px] text-muted-foreground sm:gap-6">
           <Link href="/" className="transition-colors hover:text-foreground">

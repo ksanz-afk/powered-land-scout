@@ -33,7 +33,7 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
 
   const e = proposal.economics;
   const t = proposal.timeline;
-  const docNo = `PLS-${site.fips}-${site.id.split("-").pop()!.toUpperCase()}-PP`;
+  const docNo = `BL-${site.fips}-${site.id.split("-").pop()!.toUpperCase()}-PP`;
   const stateLabel = stateName(county.state);
   const body = governingBody(county.name, county.state);
   const selected = e.package.options.filter((o) => o.selected);
@@ -151,7 +151,7 @@ export default async function ProposalDocument(props: PageProps<"/proposals/[id]
           <div>
             <p className="doc-label">Prepared by</p>
             <p className="mt-1 font-medium">Project developer (to be named)</p>
-            <p>Prepared with Powered Land Scout</p>
+            <p>Prepared with Bridgeline</p>
           </div>
         </div>
 

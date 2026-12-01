@@ -12,7 +12,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 
 export const metadata: Metadata = {
   metadataBase: new URL("https://powered-land-scout.vercel.app"),
-  title: { default: "Powered Land Scout", template: "%s · Powered Land Scout" },
+  title: { default: "Bridgeline", template: "%s · Bridgeline" },
   description:
     "Find powered land for data centers, understand what nearby communities care about, and shape projects they can support.",
 };
@@ -28,7 +28,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         </div>
         <footer className="border-t border-black/5">
           <p className="mx-auto max-w-6xl px-5 py-6 text-xs text-muted-foreground sm:px-8">
-            Powered Land Scout prototype. Demo data: sites, signals and projects marked &ldquo;Sample&rdquo; are
+            Bridgeline prototype. Demo data: sites, signals and projects marked &ldquo;Sample&rdquo; are
             illustrative. Map data &copy; OpenStreetMap contributors.
           </p>
         </footer>
