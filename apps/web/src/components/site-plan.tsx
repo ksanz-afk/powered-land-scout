@@ -28,8 +28,8 @@ const MW_PER_ACRE = 0.75;
 
 const INK = "#1d1d1f";
 const MUTED = "#6e6e73";
-const BLUE = "#2a78d6";
-const GREEN = "#1baf7a";
+const BLUE = "#C9831F"; // power
+const GREEN = "#1F6F64";
 
 export function SitePlan({
   mw,
@@ -154,7 +154,7 @@ export function SitePlan({
         {/* Cooling */}
         {coolingLoop ? (
           <g transform="translate(150 348)">
-            <circle r="22" fill="#e3f4ec" />
+            <circle r="22" fill="#DCEBE8" />
             <path d="M-9 -4 a10 10 0 0 1 17 -4 M9 4 a10 10 0 0 1 -17 4" stroke={GREEN} strokeWidth="2.5" fill="none" strokeLinecap="round" />
             <path d="M8 -12 l1 5 -5 0 M-8 12 l-1 -5 5 0" stroke={GREEN} strokeWidth="2.5" fill="none" strokeLinecap="round" />
             <text x="30" y="5" fontSize="12" fill={GREEN} fontWeight="600">
@@ -177,7 +177,7 @@ export function SitePlan({
         {/* Substation and connection */}
         <path d="M 560 160 C 620 160, 630 90, 690 90" stroke={BLUE} strokeWidth="3" fill="none" strokeDasharray="7 6" />
         <g transform="translate(700 64)">
-          <rect x="0" y="0" width="64" height="52" rx="10" fill="#e3edf9" stroke={BLUE} strokeWidth="2" />
+          <rect x="0" y="0" width="64" height="52" rx="10" fill="#FBEBD0" stroke={BLUE} strokeWidth="2" />
           <path d="M34 10 l-10 18 h9 l-4 14 l12 -20 h-9 z" fill={BLUE} />
         </g>
         <text x="732" y="140" fontSize="12" fill={BLUE} fontWeight="600" textAnchor="middle">Substation</text>

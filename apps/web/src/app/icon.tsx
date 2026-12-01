@@ -17,8 +17,8 @@ export default function Icon() {
           borderRadius: 14,
         }}
       >
-        <div style={{ width: 22, height: 22, borderRadius: 999, background: "#2a78d6", display: "flex" }} />
-        <div style={{ width: 10, height: 10, borderRadius: 999, background: "#1baf7a", marginLeft: 4, display: "flex" }} />
+        <div style={{ width: 22, height: 22, borderRadius: 999, background: "#134E4A", display: "flex" }} />
+        <div style={{ width: 10, height: 10, borderRadius: 999, background: "#E8A33D", marginLeft: 4, display: "flex" }} />
       </div>
     ),
     size,

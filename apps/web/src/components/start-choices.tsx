@@ -18,7 +18,7 @@ export function StartChoices({ counties }: { counties: Option[] }) {
   return (
     <div className="grid gap-6 md:grid-cols-2">
       <div className={card}>
-        <span className="flex size-11 items-center justify-center rounded-2xl bg-[#e3edf9]" aria-hidden>
+        <span className="flex size-11 items-center justify-center rounded-2xl bg-[#FBEBD0]" aria-hidden>
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="#1d1d1f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2zM9 4v14M15 6v14" />
           </svg>
@@ -46,7 +46,7 @@ export function StartChoices({ counties }: { counties: Option[] }) {
       </div>
 
       <div className={card}>
-        <span className="flex size-11 items-center justify-center rounded-2xl bg-[#d5f0e5]" aria-hidden>
+        <span className="flex size-11 items-center justify-center rounded-2xl bg-[#DCEBE8]" aria-hidden>
           <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="#1d1d1f" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
             <path d="M12 3 5 6v6c0 4.5 3 7.5 7 9 4-1.5 7-4.5 7-9V6z" />
             <path d="m9 12 2 2 4-4" />

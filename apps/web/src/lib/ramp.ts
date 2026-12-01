@@ -1,8 +1,8 @@
-// Sequential single hue (blue), light -> dark, for statewide grid access.
+// Sequential single hue (deck green), light -> dark, for statewide grid access.
 export const POWER_RAMP: [number, string][] = [
-  [0, "#eef3fa"],
-  [20, "#c6dbf3"],
-  [40, "#8fb6e8"],
-  [60, "#4f8ed9"],
-  [80, "#1b5aa8"],
+  [0, "#EEF4F2"],
+  [20, "#C9DFDA"],
+  [40, "#8FBDB3"],
+  [60, "#4C8F84"],
+  [80, "#134E4A"],
 ];

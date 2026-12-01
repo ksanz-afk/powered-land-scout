@@ -24,8 +24,8 @@ export default function OpengraphImage() {
           Powered land communities will support.
         </div>
         <div style={{ display: "flex", gap: 16, marginTop: 56 }}>
-          <div style={{ height: 14, width: 360, borderRadius: 999, background: "#2a78d6", display: "flex" }} />
-          <div style={{ height: 14, width: 240, borderRadius: 999, background: "#1baf7a", display: "flex" }} />
+          <div style={{ height: 14, width: 360, borderRadius: 999, background: "#134E4A", display: "flex" }} />
+          <div style={{ height: 14, width: 240, borderRadius: 999, background: "#E8A33D", display: "flex" }} />
         </div>
       </div>
     ),

@@ -6,8 +6,8 @@ export function SiteHeader() {
       <div className="mx-auto flex h-12 max-w-6xl items-center justify-between px-5 sm:px-8">
         <Link href="/" className="flex items-center gap-2 text-[15px] font-semibold tracking-tight">
           <span className="flex items-center gap-[3px]" aria-hidden>
-            <span className="size-3 rounded-full bg-[var(--viz-energy)]" />
-            <span className="size-2 rounded-full bg-[var(--viz-community)]" />
+            <span className="size-3 rounded-full bg-[#134E4A]" />
+            <span className="size-2 rounded-full bg-[#E8A33D]" />
           </span>
           Powered Land Scout
         </Link>

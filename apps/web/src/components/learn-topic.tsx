@@ -1,8 +1,8 @@
 import { BookOpen, Briefcase, Droplets, Home, Landmark, Truck, Volume2, Wind, Zap, type LucideIcon } from "lucide-react";
 
 const TOPICS: Record<string, { label: string; icon: LucideIcon; tint: string; ink: string }> = {
-  water: { label: "Water", icon: Droplets, tint: "#e6f0fb", ink: "#2a78d6" },
-  jobs: { label: "Jobs", icon: Briefcase, tint: "#e3f4ec", ink: "#178a62" },
+  water: { label: "Water", icon: Droplets, tint: "#E7EEF1", ink: "#3F6F86" },
+  jobs: { label: "Jobs", icon: Briefcase, tint: "#DCEBE8", ink: "#1F6F64" },
   housing: { label: "Housing", icon: Home, tint: "#f6efe3", ink: "#8a6a35" },
   infrastructure: { label: "Roads", icon: Truck, tint: "#eeeeef", ink: "#55555a" },
   noise: { label: "Noise", icon: Volume2, tint: "#f3eefb", ink: "#7650ad" },

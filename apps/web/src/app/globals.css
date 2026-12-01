@@ -130,15 +130,15 @@
 }
 /* Data-viz roles (dataviz reference palette). Text never wears these. */
 :root {
-  --viz-energy: #2a78d6;
-  --viz-energy-track: #dbe8f8;
-  --viz-community: #1baf7a;
-  --viz-community-track: #d5f0e5;
-  --viz-support: #2a78d6;
+  --viz-energy: #E8A33D;
+  --viz-energy-track: #FBEBD0;
+  --viz-community: #1F6F64;
+  --viz-community-track: #DCEBE8;
+  --viz-support: #1F6F64;
   --viz-neutral: #d9d8d4;
   --viz-oppose: #e34948;
-  --viz-bar: #2a78d6;
-  --viz-bar-track: #eef3fa;
+  --viz-bar: #1F6F64;
+  --viz-bar-track: #EAF1EF;
 }
 
 @layer base {
@@ -178,8 +178,8 @@
 
 /* Home map pins */
 .pls-pin { position: relative; display: block; width: 14px; height: 14px; cursor: pointer; }
-.pls-dot { position: absolute; inset: 0; border-radius: 999px; background: #2a78d6; box-shadow: 0 0 0 3px #fff; }
-.pls-pulse { position: absolute; inset: -10px; border-radius: 999px; background: rgba(42, 120, 214, 0.25); animation: pls-pulse 2.4s ease-out infinite; }
+.pls-dot { position: absolute; inset: 0; border-radius: 999px; background: #134E4A; box-shadow: 0 0 0 3px #fff; }
+.pls-pulse { position: absolute; inset: -10px; border-radius: 999px; background: rgba(232, 163, 61, 0.35); animation: pls-pulse 2.4s ease-out infinite; }
 .pls-label { position: absolute; left: 20px; top: 50%; transform: translateY(-50%); white-space: nowrap; background: rgba(255,255,255,0.92); border-radius: 999px; padding: 3px 10px; font: 600 12px var(--font-sans), system-ui; color: #1d1d1f; box-shadow: 0 2px 10px rgba(0,0,0,0.08); }
 @keyframes pls-pulse { 0% { transform: scale(0.5); opacity: 0.9; } 100% { transform: scale(1.6); opacity: 0; } }
 @media (prefers-reduced-motion: reduce) { .pls-pulse { animation: none; } }

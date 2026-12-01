@@ -63,12 +63,12 @@ export function SatelliteMap({
         `<span style="background:rgba(255,255,255,.92);border-radius:999px;padding:2px 10px;font:600 12px system-ui;color:#1d1d1f;white-space:nowrap">${text}</span>`;
       return el;
     };
-    new maplibregl.Marker({ element: pin("#1baf7a", label), anchor: "left" })
+    new maplibregl.Marker({ element: pin("#1F6F64", label), anchor: "left" })
       .setLngLat([parcel.lng, parcel.lat])
       .addTo(map);
 
     if (substation) {
-      new maplibregl.Marker({ element: pin("#2a78d6", "Substation"), anchor: "left" })
+      new maplibregl.Marker({ element: pin("#C9831F", "Substation"), anchor: "left" })
         .setLngLat([substation.lng, substation.lat])
         .addTo(map);
       map.on("load", () => {
